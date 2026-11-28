@@ -396,6 +396,40 @@ old=norm(open(BACKUP).read()); new=norm(open(LIVE_LOCAL).read())
 
 ---
 
+## Sisa pekerjaan: 13 demo di `sites/` (diukur 28 Nov 2026)
+
+Ini pekerjaan berikutnya. Angka di bawah = **jumlah elemen teks yang gagal WCAG AA** dari
+`contrast.js` (sampling piksel latar asli), diukur 320/390/768/1440. `overflow=0` di semua.
+
+| Prioritas | Demo | fails | Masalah utama |
+|---|---|---|---|
+| **P1** | `05-crypto-web3` | **61-66** | 14 gradient, 15 emoji ikon, teks putih di latar terang |
+| **P1** | `02-startup` | **59-63** | 8 gradient, `background-clip:text` ×3, blob dekoratif |
+| **P1** | `06-klinik` | **58-59** | 23 emoji (termasuk ⭐⭐⭐⭐⭐ dan 🟢), 153 elemen teks, `btn-primary` di latar putih 1.06:1 |
+| **P2** | `07-wedding` | **35-38** | 16 emoji, hero foto tanpa scrim |
+| **P2** | `03-creative-agency` | **13-24** | 13 gradient; override massal justru memperburuk, sudah di-revert |
+| **P3** | `01-restoran` | **13-14** | sisa setelah repair; butuh sentuhan per-elemen |
+| **P3** | properti / grand-hotel / hukum-pratama / edu-academy / yayasan-harapan | **13-14** | keluarga template yang sama |
+| **selesai** | `04-toko-online` | **0** | sudah bersih (copy + tema) |
+| **belum diaudit** | `maju-bersama` | ? | tidak punya `<style>` (CSS inline/eksternal) — skrip repair tidak menyentuh, perlu cara lain. 24 smallTap, 28 emoji |
+
+**Temuan struktural:** `properti-premium`, `edu-academy`, `yayasan-harapan`, `grand-hotel`,
+`hukum-pratama` punya blok `<style>` **byte-identik** (md5 `4544fe2d…`, kecuali properti
+`e347e422…`). Jadi 5 "demo berbeda" sebenarnya satu template dengan teks berbeda — mata
+pengunjung akan melihat pengulangan. Kalau mau dirapikan, pertimbangkan memberi tiap demo
+makrostruktur sendiri (bukan cuma ganti warna/teks).
+
+**Yang sudah dicoba dan hasilnya:** blok override tema (`gen/fix_demo_themes.py`, idempoten,
+ditambahkan di akhir `<style>`) menurunkan 8 demo: 01 53→13, 07 86→35, properti 54→14,
+grand-hotel 53→14, hukum-pratama 53→14, 06 65→59, 05 63→61. **Tapi `03-creative-agency`
+naik 24→34** karena markupnya beda — sudah di-revert ke HEAD. Pelajaran: override massal
+hanya aman untuk keluarga template yang markupnya sama; demo dengan struktur sendiri harus
+diedit satu per satu.
+
+Alat: `demo_triage.js` (scan cepat semua demo), `gen/fix_demo_themes.py` (repair tema).
+
+---
+
 ## Catatan konten yang belum dibereskan
 
 - `04-toko-online.html` masih copy restoran untuk toko batik: "Reservasi Meja", "booking meja untuk makan di tempat", "catering", `alt="Rendang"`, `alt="Soto"`, "Google Maps Embed Placeholder". **Butuh keputusan user** — jangan diubah sendiri.

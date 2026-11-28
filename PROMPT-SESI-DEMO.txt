@@ -1,0 +1,53 @@
+LANJUT REDESIGN ralies.biz.id — SESI BARU (demo `sites/`)
+
+BACA DULU: C:/Users/raman/LYID-BOTS/web-dev-portfolio/HANDOFF.md
+Bagian "Sisa pekerjaan: 13 demo di sites/" berisi peringkat + angka gagal per demo.
+13 halaman utama SUDAH SELESAI (13/13 LIVE) — jangan disentuh kecuali ada bug baru.
+
+KERJAKAN SESI INI, urutan ini, sampai deploy:
+
+1. sites/05-crypto-web3.html  (61-66 gagal)
+   sites/02-startup.html      (59-63 gagal)
+   sites/06-klinik.html       (58-59 gagal)
+   Ketiganya P1: 14 gradient, 23 emoji ikon, teks putih di latar terang.
+
+2. sites/07-wedding.html      (35-38 gagal)
+   sites/03-creative-agency.html (13-24 gagal — pernah naik jadi 34 waktu di-override massal,
+   sudah di-revert; jangan pakai cara override untuk yang ini)
+
+3. sites/01-restoran.html + 5 keluarga template
+   (properti-premium, grand-hotel, hukum-pratama, edu-academy, yayasan-harapan) — 13-14 gagal
+   sisa. Kelimanya berbagi <style> byte-identik, jadi kalau dirapikan sekalian: beri tiap
+   demo makrostruktur sendiri supaya tidak terlihat seperti 5 salinan.
+
+4. sites/maju-bersama/index.html — BELUM PERNAH DIAUDIT, tidak punya <style> (CSS inline).
+   24 smallTap, 28 emoji, 0 gradient. Perlu pendekatan berbeda dari yang lain.
+
+ATURAN PER DEMO (sama seperti 13 halaman utama):
+1. Backup ke _backup-<tanggal>/ dulu — zero deletion
+2. Audit awal: PAGES=sites/<x> PREFIX=BEFORE WIDTHS=320,390,768,1440
+3. Perbaiki: kontras (teks putih di latar terang = masalah utama), emoji → bentuk CSS/teks,
+   gradient → solid, `transition:all` → properti eksplisit, tap target ≥44px
+4. Audit akhir di 4 lebar → target overflow=0 fails=0 smallTap=0
+5. Cek visual (vision_analyze) 390 + 1440
+6. vercel --prod --yes → md5 production == local → audit live
+
+PITFALL WAJIB (sudah terbukti, jangan diulang):
+- unset PLAYWRIGHT_BROWSERS_PATH sebelum audit
+- JANGAN pipe audit ke tail — redirect ke log, baca file JSON-nya
+- python http.server TIDAK punya cleanUrls: untuk demo di dalam folder pakai
+  `sites/<nama>/index.html`, yang flat pakai `sites/<nama>.html`. Tanpa suffix = 404 lokal
+  (production beda, vercel.json punya cleanUrls:true — jangan "perbaiki" href-nya)
+- Jangan tulis hex terlarang di komentar CSS (grep anti-slop jadi false fail)
+- overflow:hidden pada kontainer dekoratif = scroll container palsu → clip
+- Hitbox 44px tak terlihat tetap terbaca kecil → beri border/bg
+- Override massal HANYA aman untuk demo yang markup-nya sama. Yang struktur sendiri
+  (03-creative-agency) diedit satu per satu.
+- (opsional) pakai `gen/fix_demo_themes.py` sebagai titik awal, lalu kembangkan
+
+ATURAN: jangan ubah copy/harga publik tanpa laporan. Jangan karang testimoni/angka.
+Bahasa Indonesia untuk obrolan, konten web tetap Indonesia.
+Butuh keputusan? Pakai skill council-deliberation, putuskan sendiri.
+
+Kalau selesai: laporkan tabel fails sebelum→sesudah per demo + md5 production,
+lalu update HANDOFF.md bagian "Sisa pekerjaan: 13 demo".
