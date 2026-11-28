@@ -10,17 +10,17 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 
 | Halaman | Palet | Status | Audit |
 |---|---|---|---|
-| `index.html` | Tanah Liat | ✅ LIVE | 8 lebar, 0 overflow, 0 kontras gagal |
-| `pricing-card.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal |
-| `lyid-scripts.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px |
+| `index.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, motion |
+| `pricing-card.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, motion |
+| `lyid-scripts.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, motion |
 | `lyid-academic.html` | lama | ⬜ belum | 0 gambar, 14 emoji |
 | `order.html` | lama | ⬜ belum | form order |
 | `order-academic.html` | lama | ⬜ belum | form order akademik |
 | `blog.html` | lama | ⬜ belum | 10 artikel |
 | `case-studies.html` | lama | ⬜ belum | 3 case study |
 | `community.html` | lama | ⬜ belum | stats |
-| `company.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, Tailwind CDN dicabut |
-| `setup-guide.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px |
+| `company.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, CDN dicabut, motion |
+| `setup-guide.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, motion (tanpa lift) |
 | `waitlist.html` | lama | ⬜ belum | 1 layar penuh |
 | `mini-app.html` | lama | ⬜ belum | 0 media query |
 | `04-toko-online.html` | setengah warm | ⚠️ P0 fixed, copy masih template restoran |
@@ -140,6 +140,53 @@ Halaman paling biru (12× `#3b82f6`) dan satu-satunya yang masih memuat **Tailwi
 - **Hitbox 44px yang tidak terlihat tetap terbaca sebagai target kecil.** Kalau target perlu besar, beri border/background supaya terlihat.
 - **`overflow-x:auto` pada `pre` bukan solusi** untuk kode panjang di mobile — `pre-wrap` lebih baik karena tidak menyembunyikan apa pun.
 - Halaman tanpa `<table>` akan membuat skrip tap-target crash (`getComputedStyle(null)`). Pakai `tap_any.js` dengan guard.
+
+---
+
+## Motion system — diputuskan council 28 Nov 2026 (berlaku semua halaman)
+
+**Verdict:** CSS-first, tanpa library runtime. Ledger: `~/LYID-BOTS/_decisions/LEDGER.md`.
+
+Alasannya bukan "library jelek", tapi temuan rank-1: `.rise` punya CSS + IntersectionObserver
+tapi **0 elemen memakainya di 5 halaman**, dan situs punya **0 `@keyframes`**. Menambah
+Lenis/GSAP di atas itu akan menyamarkan dead code, bukan memperbaiki motion.
+
+Riset yang dipakai (semua dicek, bukan diasumsikan):
+- `animation-timeline` = **Baseline 2026, "newly available" sejak Okt 2026** (MDN) → aman sebagai *enhancement*, belum sebagai fondasi.
+- Cross-document view transitions: Chrome 126+, Safari 18.2+, **Firefox partial** (caniuse) → dipakai dengan `@view-transition` yang otomatis diabaikan Firefox.
+- npm: lenis 1.3.29 MIT · motion 14.14.0 MIT · animejs 4.5.0 MIT · gsap 3.15.1 — semuanya tersedia, **sengaja tidak dipakai**.
+
+### Cara pakai `assets/motion.css`
+Satu file, di-link di `<head>` setiap halaman. Tidak ada JS yang ikut.
+
+| Class | Untuk apa | Jangan dipakai di |
+|---|---|---|
+| `.m-rise` | satu reveal per section (judul section saja) | body text, setiap kartu |
+| `.m-lift` | kartu yang memang bisa diklik (hover 3px + border + shadow) | halaman dokumen (`setup-guide`) |
+| `.m-underline` | link nav/footer (garis tumbuh dari kiri) | tombol solid |
+| `.m-progress-wrap` + `.m-progress` | bar progres baca, anak pertama `<main>` | halaman 1 layar |
+
+Token: `--dur-micro:120ms` · `--dur-short:220ms` · `--dur-long:420ms` ·
+`--ease-out`/`--ease-in`/`--ease-in-out`. **Durasi mentah (`.18s` dsb) tidak boleh muncul lagi.**
+
+### Kontrak yang tidak boleh dilanggar
+1. Tidak ada rule yang menetapkan `opacity:0` sebagai base state. Kalau browser tak mendukung, konten **tampil**.
+2. Tidak ada JS di file ini. Reveal jalan dengan JS mati (sudah diuji: wheel-scroll tetap reveal).
+3. `prefers-reduced-motion` menang atas semuanya, plus safety-net `opacity:1 !important` untuk `.m-rise`.
+4. Hanya `transform` dan `opacity` yang dianimasikan.
+
+### Angka yang terukur (bukan perkiraan)
+- Reveal span: **280px of scroll** pada viewport 900px. Pakai `cover 12% → cover 42%`.
+  **Jangan pakai `entry 8% → 55%`**: untuk heading 82px itu hanya ~24px scroll dan tak terasa —
+  sudah diukur dan diganti.
+- Card lift: `translateY(-3px)` terkonfirmasi dari computed transform.
+- Progress bar: 0 di atas → 1.000 di dasar.
+- 5 halaman × 7 lebar: `overflow=0 fails=0`, `smallTap=0`, `hScrollers=0` (lokal & production).
+
+### Regresi aksesibilitas yang ketemu saat audit motion (sudah diperbaiki)
+- `index.html`: burger di-flex-shrink jadi **15px** di 320px dan terdorong 7px keluar viewport oleh CTA → `.nav-cta` disembunyikan di bawah 460px + `flex:0 0 auto` pada burger.
+- `index.html`: brand 39px, nav link 41px, footer link 29px lebar → semua 44px.
+- `pricing-card.html`: link kontak 23px tinggi → 44px; `.hd`/`.sheet` `overflow:hidden` → `clip` (hidden membuat scroll container palsu).
 
 ---
 
