@@ -1,2 +1,5 @@
 .vercel
 .env*
+
+# dev-only harness, never deployed
+motion-test.html
