@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C6BH106VBQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C6BH106VBQ');</script>
+<meta charset="UTF-8">
+<meta name="description" content="Grand Hotel Bali — Pengalaman Kemewahan Tropis">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="Grand Hotel Bali — Pengalaman Kemewahan Tropis">
+<meta property="og:description" content="Grand Hotel Bali — Pengalaman Kemewahan Tropis">
+<meta property="og:type" content="website">
+<title>Grand Hotel Bali — Pengalaman Kemewahan Tropis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --p2:#e9edf1; --line:#d5dce2; --line2:#bcc7d1;
+  --ink:#141b22; --ink2:#3f4a55; --muted:#5a6672;
+  --accent:#26456b; --accent-d:#1b3350; --wash:#e3eaf2;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --dur:200ms; --ease:cubic-bezier(.16,1,.3,1); --maxw:1120px;
+}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+dl,dd,dt{margin:0}
+a{color:var(--accent-d)}
+:is(a,button,input,select,textarea,summary):focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s5)}
+@media(min-width:768px){.wrap{padding:0 var(--s6)}}
+
+.nav{position:sticky;top:0;z-index:120;background:var(--bg);
+  border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  min-height:68px;padding:8px 0;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;
+  font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:-.025em;color:var(--ink)}
+.logo-mark{width:28px;height:28px;flex:0 0 auto;border-radius:7px;background:var(--accent);
+  color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:15px;
+  font-weight:600;letter-spacing:0}
+.nav-links{display:none;gap:2px;align-items:center}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;
+  border-radius:8px;color:var(--ink2);font-size:14.5px;font-weight:500;text-decoration:none;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nav-links a:hover{background:var(--wash);color:var(--accent-d)}
+.btn-nav{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 19px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;
+  font-weight:600;text-decoration:none;flex:0 0 auto;
+  transition:background-color var(--dur) var(--ease)}
+.btn-nav:hover{background:var(--accent-d)}
+.hamburger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  background:none;border:1px solid var(--line2);border-radius:8px;cursor:pointer;
+  padding:10px;min-height:44px;min-width:44px;z-index:130}
+.hamburger span{display:block;width:19px;height:2px;background:var(--ink);border-radius:2px;
+  transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px)}
+@media(min-width:900px){.nav-links{display:flex}.hamburger{display:none}}
+@media(max-width:899px){
+  .nav-links{display:none;width:100%;flex-direction:column;gap:0;
+    border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+  .nav-links.active{display:flex}
+  .nav-links a{display:flex;width:100%;min-height:48px;padding:0 6px}
+}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:12px 25px;border-radius:8px;border:1px solid transparent;
+  font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease)}
+.btn--solid{background:var(--accent);color:#fff}
+.btn--solid:hover{background:var(--accent-d)}
+.btn--line{border-color:var(--line2);color:var(--ink);background:var(--surface)}
+.btn--line:hover{border-color:var(--accent);background:var(--wash)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+
+.section{padding:var(--s6) 0;border-bottom:1px solid var(--line)}
+@media(min-width:768px){.section{padding:var(--s7) 0}}
+.section--tint{background:var(--surface)}
+.section:last-of-type{border-bottom:none}
+.sec-head{display:grid;gap:var(--s2);margin-bottom:var(--s5);max-width:62ch}
+.sec-head h2{font-size:clamp(1.45rem,3.2vw,2rem);font-weight:500;letter-spacing:-.026em}
+.sec-head p{color:var(--ink2);font-size:15.5px;line-height:1.6}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent-d);display:block;margin-bottom:6px}
+
+.tag{display:inline-flex;align-items:center;min-height:24px;padding:2px 9px;border-radius:5px;
+  background:var(--wash);border:1px solid var(--line2);color:var(--accent-d);
+  font-size:11px;font-weight:700;letter-spacing:.04em}
+
+.inp{width:100%;min-height:48px;padding:11px 13px;font-family:inherit;font-size:16px;
+  color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:8px;
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
+.inp::placeholder{color:var(--muted);opacity:1}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--wash)}
+.fg{min-width:0}
+.fg label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.form-grid{display:grid;gap:var(--s3)}
+@media(min-width:560px){.form-grid--2{grid-template-columns:1fr 1fr}}
+
+.contact-list{display:grid;gap:0}
+.ci{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;
+  padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2);
+  line-height:1.55}
+.ci:last-child{border-bottom:none}
+.ci .k{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent-d);padding-top:3px}
+.map{border:1px dashed var(--line2);border-radius:9px;background:var(--p2);
+  padding:var(--s5) var(--s4);margin-top:var(--s3);font-size:13px;color:var(--muted);
+  text-align:left}
+
+.foot{padding:var(--s5) 0;border-top:1px solid var(--line2);background:var(--p2)}
+.foot-in{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;
+  justify-content:space-between}
+.foot p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px}
+.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  min-width:44px;padding:0 10px;border-radius:6px;color:var(--ink2);font-size:13.5px;
+  text-decoration:none;transition:color var(--dur) var(--ease)}
+.foot-links a:hover{color:var(--accent-d)}
+.wa-row{margin-top:var(--s4)}
+.wa-row .btn{width:100%}
+@media(min-width:520px){.wa-row .btn{width:auto}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+.hero{position:relative;padding:calc(var(--s8) + 24px) 0 var(--s7);overflow:clip;
+  background:#101820}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.46}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:rgba(10,17,25,.60)}
+.hero-in{position:relative;z-index:2;display:grid;gap:var(--s5)}
+@media(min-width:900px){.hero{padding:calc(var(--s8) + 40px) 0 var(--s8)}
+  .hero-in{grid-template-columns:minmax(0,1fr) 300px;gap:var(--s7);align-items:end}}
+.hero h1{font-family:var(--serif);font-size:clamp(2.2rem,6vw,3.7rem);font-weight:400;
+  letter-spacing:-.035em;line-height:1.03;color:#fff;margin-bottom:var(--s3)}
+.hero h1 em{font-style:italic;color:#e9d9b8;display:block}
+.hero-sub{font-size:16.5px;line-height:1.6;color:#e2e8ee;max-width:44ch;
+  margin-bottom:var(--s5)}
+.hero .btn--line{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.08)}
+.hero .btn--line:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.ratecard{background:var(--surface);border:1px solid var(--line2);border-radius:10px;
+  padding:var(--s4)}
+.ratecard h2{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-d);margin-bottom:var(--s3);padding-bottom:10px;
+  border-bottom:1px solid var(--line)}
+.ratecard dl{display:grid;gap:8px}
+.ratecard div{display:flex;justify-content:space-between;gap:var(--s3);font-size:13px}
+.ratecard dt{color:var(--muted)}
+.ratecard dd{font-weight:600;color:var(--ink);text-align:right}
+.rooms{display:grid;gap:1px;background:var(--line2);border:1px solid var(--line2);
+  border-radius:12px;overflow:clip}
+@media(min-width:640px){.rooms{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.rooms{grid-template-columns:repeat(4,1fr)}}
+.room{background:var(--surface);display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+.room-ph{aspect-ratio:16/11;overflow:clip;background:var(--p2)}
+.room-ph img{width:100%;height:100%;object-fit:cover}
+.room-body{padding:var(--s4);display:grid;gap:6px;align-content:start}
+.room-body h3{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.room-body p{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.room-specs{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.room-specs span{font-size:10.5px;font-weight:600;color:var(--ink2);background:var(--p2);
+  border-radius:4px;padding:2px 7px}
+.room-rate{padding:var(--s3) var(--s4) var(--s4);border-top:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.room-rate b{font-family:var(--serif);font-size:19px;font-weight:500;color:var(--accent-d);
+  letter-spacing:-.02em}
+.room-rate span{font-size:11.5px;color:var(--muted)}
+.about{display:grid;gap:var(--s5)}
+@media(min-width:860px){.about{grid-template-columns:minmax(0,1fr) 360px;gap:var(--s7);
+  align-items:center}}
+.about-tx h2{font-size:clamp(1.4rem,3.2vw,1.95rem);font-weight:500;margin-bottom:var(--s3)}
+.about-tx p{font-size:15px;line-height:1.68;color:var(--ink2);margin-bottom:var(--s3)}
+.about-ph{aspect-ratio:3/2;border-radius:10px;overflow:clip;background:var(--p2)}
+.about-ph img{width:100%;height:100%;object-fit:cover}
+.two{display:grid;gap:var(--s6)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7)}}
+
+.quote{display:grid;gap:var(--s2);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.quote:last-child{border-bottom:none}
+.quote p{font-family:var(--serif);font-size:18px;line-height:1.5;letter-spacing:-.012em;
+  color:var(--ink);max-width:60ch}
+.quote .who{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.quote .mono{width:28px;height:28px;flex:0 0 auto;border-radius:50%;background:var(--p2);
+  border:1px solid var(--line2);display:grid;place-items:center;font-size:10.5px;
+  font-weight:700;color:var(--ink2)}
+.quote .who b{color:var(--ink);font-weight:600;font-size:13px}
+.stats{display:grid;gap:1px;background:var(--line2);border:1px solid var(--line2);
+  border-radius:10px;overflow:clip}
+@media(min-width:520px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--surface);padding:var(--s4)}
+.stat b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;
+  color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.form-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+<a href="#kamar" class="skip">Skip to content</a>
+<nav class="nav" aria-label="Utama">
+<div class="wrap nav-in">
+  <a href="#" class="logo"><span class="logo-mark" aria-hidden="true">GH</span> Grand Hotel Bali</a>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/">Portfolio</a></li>
+    <li><a href="#kamar">Kamar</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#ulasan">Ulasan</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <a href="https://wa.me/6287897299985" class="btn-nav" target="_blank" rel="noopener">Booking Now</a>
+</div>
+</nav>
+<section class="hero">
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600&q=80" alt="Pemandangan resort" width="1600" height="1067"></div>
+<div class="hero-scrim"></div>
+<div class="wrap hero-in">
+  <div>
+    <h1>Kemewahan Tropis<em>Liburan Impian</em></h1>
+    <p class="hero-sub">Resort mewah di Bali dengan akses pantai pribadi, fine dining, spa, dan infinity pool.</p>
+    <div class="btn-row">
+      <a href="#kamar" class="btn btn--solid">Lihat Kamar</a>
+      <a href="#jadwal" class="btn btn--line">Reservasi Meja</a>
+      <a href="https://wa.me/6287897299985" class="btn btn--line" target="_blank" rel="noopener">Order via WhatsApp</a>
+    </div>
+  </div>
+  <div class="ratecard">
+    <h2>Sekilas</h2>
+    <dl>
+      <div><dt>Tipe kamar</dt><dd>4</dd></div>
+      <div><dt>Rating Google</dt><dd>4.9</dd></div>
+      <div><dt>Resepsionis</dt><dd>24 Jam</dd></div>
+      <div><dt>Lokasi</dt><dd>Badung, Bali</dd></div>
+    </dl>
+  </div>
+</div>
+</section>
+<section class="section" id="kamar">
+<div class="wrap">
+  <div class="sec-head"><h2>Tipe Kamar</h2><p>Pilihan akomodasi terbaik untuk liburan Anda</p></div>
+  <div class="rooms">
+    <div class="room">
+      <div class="room-ph"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80" alt="Deluxe Ocean View" loading="lazy" width="600" height="413"></div>
+      <div class="room-body">
+        <span class="tag">Popular</span><h3>Deluxe Ocean View</h3>
+        <p>Kamar 35m² dengan view laut. King bed, balcony, rainforest shower.</p>
+        <div class="room-specs"><span>Luas: 35 m²</span><span>Bed: King</span><span>View: Laut</span><span>Extra: Balcony</span></div>
+      </div>
+      <div class="room-rate"><b>Rp 1.800.000</b><span>per malam</span></div>
+    </div><div class="room">
+      <div class="room-ph"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Premium Suite" loading="lazy" width="600" height="413"></div>
+      <div class="room-body">
+        <span class="tag">Luxury</span><h3>Premium Suite</h3>
+        <p>Suite 55m² dengan living room, private pool, butler service 24 jam.</p>
+        <div class="room-specs"><span>Luas: 55 m²</span><span>Living: Ya</span><span>Pool: Private</span><span>Butler: 24 jam</span></div>
+      </div>
+      <div class="room-rate"><b>Rp 3.500.000</b><span>per malam</span></div>
+    </div><div class="room">
+      <div class="room-ph"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Family Room" loading="lazy" width="600" height="413"></div>
+      <div class="room-body">
+        <span class="tag">Family</span><h3>Family Room</h3>
+        <p>Kamar keluarga 45m². 2 queen bed, kids area, connecting room available.</p>
+        <div class="room-specs"><span>Luas: 45 m²</span><span>Bed: 2 Queen</span><span>Kids: Area</span><span>Connecting: Tersedia</span></div>
+      </div>
+      <div class="room-rate"><b>Rp 2.200.000</b><span>per malam</span></div>
+    </div><div class="room">
+      <div class="room-ph"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80" alt="Presidential Villa" loading="lazy" width="600" height="413"></div>
+      <div class="room-body">
+        <span class="tag">Presidential</span><h3>Presidential Villa</h3>
+        <p>Villa 120m² private. Infinity pool, personal chef, helicopter pad.</p>
+        <div class="room-specs"><span>Luas: 120 m²</span><span>Pool: Infinity</span><span>Chef: Personal</span><span>Pad: Helicopter</span></div>
+      </div>
+      <div class="room-rate"><b>Rp 8.000.000</b><span>per malam</span></div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="section section--tint" id="tentang">
+<div class="wrap about">
+  <div class="about-tx">
+    <h2>Tentang Grand Hotel Bali</h2>
+    <p>Didirikan tahun 2019, Grand Hotel Bali hadir untuk menghadirkan pengalaman menginap 5 bintang yang tak terlupakan. Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari.</p><p>Tim kami terdiri dari 200+ profesional hotelier yang berdedikasi untuk kenyamanan Anda.</p>
+    <div class="stats"><div class="stat"><b>15+</b><span>Tahun Pengalaman</span></div><div class="stat"><b>200+</b><span>Tipe Kamar</span></div><div class="stat"><b>4.9</b><span>Rating Google</span></div></div>
+  </div>
+  <div class="about-ph"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80" alt="Suasana hotel" loading="lazy" width="800" height="533"></div>
+</div>
+</section>
+<section class="section" id="ulasan">
+<div class="wrap">
+  <div class="sec-head"><h2>Apa Kata Mereka</h2><p>Ulasan dari pelanggan setia kami</p></div>
+  <div class="quotes"><blockquote class="quote">
+      <p>"Liburan terbaik yang pernah saya alami! Pelayanan prima dan pemandangan menakjubkan."</p>
+      <footer class="who"><span class="mono" aria-hidden="true">KW</span>
+        <span><b>Keluarga Wijaya</b> — Tamu Setia</span></footer>
+    </blockquote>
+<blockquote class="quote">
+      <p>"Spa nya luar biasa! Setelah sehari beraktivitas, terasa segar kembali."</p>
+      <footer class="who"><span class="mono" aria-hidden="true">IS</span>
+        <span><b>Ibu Sinta</b> — Wisatawan</span></footer>
+    </blockquote>
+<blockquote class="quote">
+      <p>"Fine dining nya amazing! Chefs nya kreatif dan bahan-bahannya premium."</p>
+      <footer class="who"><span class="mono" aria-hidden="true">PA</span>
+        <span><b>Pak Andi</b> — Food Critic</span></footer>
+    </blockquote></div>
+</div>
+</section>
+<section class="section section--tint" id="kontak">
+<div class="wrap two">
+  <div>
+    <div class="sec-head"><h2>Reservasi</h2><p>Booking kamar dan konsultasi perjalanan Anda</p></div>
+    <h3 style="font-size:14px;font-weight:700;margin-bottom:var(--s2)">Informasi Kontak</h3>
+    <div class="contact-list "><div class="ci"><span class="k">Alamat</span><span>Jl. Pantai Kuta No. 1, Badung, Bali</span></div><div class="ci"><span class="k">Telepon</span><span>+62 878 9729 9985</span></div><div class="ci"><span class="k">Email</span><span>info@grandhotelbali.id</span></div><div class="ci"><span class="k">Jam</span><span>24 Jam</span></div></div>
+<div class="map">Google Maps Embed Placeholder</div>
+  </div>
+  <div>
+    <div class="sec-head"><h2>Kirim Pesan</h2></div>
+    <form class="form-grid" id="contactForm">
+        <div class="form-grid form-grid--2">
+          <div class="fg"><label for="contact-name">Nama Lengkap</label>
+            <input class="inp" type="text" id="contact-name" placeholder="Nama Lengkap" required autocomplete="name"></div>
+          <div class="fg"><label for="contact-email">Email</label>
+            <input class="inp" type="email" id="contact-email" placeholder="Email" required autocomplete="email"></div>
+        </div>
+        <div class="fg"><label for="contact-wa">No. WhatsApp</label>
+          <input class="inp" type="tel" id="contact-wa" placeholder="No. WhatsApp" autocomplete="tel" inputmode="tel"></div>
+        <div class="fg"><label for="contact-msg">Pesan Anda</label>
+          <textarea class="inp" id="contact-msg" placeholder="Pesan Anda (reservasi, catering, dll)"></textarea></div>
+        <button type="submit" class="btn btn--solid">Kirim Pesan</button>
+        <p class="form-note">Form demo: tidak ada server yang menyimpan data. Setelah dikirim, isian diteruskan ke WhatsApp.</p>
+      </form>
+  </div>
+</div>
+</section>
+
+<section class="section" id="jadwal">
+<div class="wrap two">
+  <div>
+    <div class="sec-head"><h2>Reservasi Online</h2><p>Booking meja untuk makan di tempat. Konfirmasi via WhatsApp.</p></div>
+    <div class="map" style="margin-top:0">Konfirmasi jadwal dikirim lewat WhatsApp.</div>
+  </div>
+  <div><form class="form-grid" id="schedForm">
+        <div class="form-grid form-grid--2">
+          <div class="fg"><label for="sched-name">Nama Lengkap</label>
+            <input class="inp" type="text" id="sched-name" placeholder="Nama Lengkap" autocomplete="name"></div>
+          <div class="fg"><label for="sched-wa">No. WhatsApp</label>
+            <input class="inp" type="tel" id="sched-wa" placeholder="No. WhatsApp" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <div class="form-grid form-grid--2">
+          <div class="fg"><label for="sched-date">Tanggal</label>
+            <input class="inp" type="date" id="sched-date" autocomplete="on"></div>
+          <div class="fg"><label for="sched-time">Jam Kedatangan</label>
+            <select class="inp" id="sched-time"><option>Jam Kedatangan</option><option>11:00</option><option>12:00</option><option>13:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option></select></div>
+        </div>
+        <div class="fg"><label for="sched-size">Jumlah Orang</label>
+          <select class="inp" id="sched-size"><option>Jumlah Orang</option><option>1-2 orang</option><option>3-4 orang</option><option>5-6 orang</option><option>7-10 orang</option><option>10+ orang (private room)</option></select></div>
+        <button type="submit" class="btn btn--solid">Reservasi via WhatsApp</button>
+        <p class="form-note">Form demo: tidak ada server yang menyimpan data. Setelah dikirim, isian diteruskan ke WhatsApp.</p>
+      </form></div>
+</div>
+</section>
+<footer class="foot">
+<div class="wrap">
+  <div class="foot-in">
+    <p>Grand Hotel Bali<br>© 2026 Grand Hotel Bali. Dibuat oleh LYID Web Development</p>
+    <nav class="foot-links" aria-label="Tautan">
+      <a href="/">Portfolio</a>
+      <a href="#kamar">Kamar</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#ulasan">Ulasan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+  <div class="wa-row">
+    <a href="https://wa.me/6287897299985?text=Halo%2C%20saya%20mau%20konsultasi" class="btn btn--solid" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
+</div>
+</footer>
+<script>
+(function(){
+  var b=document.querySelector('.hamburger'),n=document.querySelector('.nav-links');
+  b.addEventListener('click',function(){var o=n.classList.toggle('active');
+    b.classList.toggle('active',o);b.setAttribute('aria-expanded',String(o));});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'&&n.classList.contains('active')){
+    n.classList.remove('active');b.classList.remove('active');b.setAttribute('aria-expanded','false');}});
+})();
+</script>
+</body>
+</html>

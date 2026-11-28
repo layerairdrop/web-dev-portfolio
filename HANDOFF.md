@@ -23,7 +23,7 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 | `setup-guide.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, motion (tanpa lift) |
 | `waitlist.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, **muat 1 layar di 6 viewport** |
 | `mini-app.html` | Tanah Liat | ✅ LIVE | 7 lebar (280-1440), 0 overflow, 0 kontras gagal, 0 tap <44px, **0 media query** |
-| `04-toko-online.html` | setengah warm | ⚠️ P0 fixed, copy masih template restoran |
+| `04-toko-online.html` | setengah warm | ✅ LIVE, copy bersih, 0 emoji/gradient/`transition:all`, 0 tap <44px |
 | 12 demo `sites/` | lihat bagian bawah | ✅ LIVE, 0 fails di 4 lebar + live |
 
 ---
@@ -411,13 +411,13 @@ diukur 320/390/768/1440. Semua **overflow=0**. Kolom md5 = production == local, 
 | `07-wedding` | 38/38/37/35 | **0** | `78dc5e7aef7a4b000ecc55940ef3f47d` |
 | `03-creative-agency` | 13-24 | **0** | `af742ee794cb0cab56713e76539e000a` |
 | `01-restoran` | 14 | **0** | `0d43baf00b23d6d11b806e4c2b5db919` |
-| `properti-premium/` | 14 | **0** | `84afc665a72433a7d9322a6f5af71214` |
-| `grand-hotel/` | 14 | **0** | `d26d26838fc366ad637c2805ef1b4873` |
-| `hukum-pratama/` | 14 | **0** | `e425203de4b0df61e4dd5ab2dc4baa94` |
-| `edu-academy/` | 14 | **0** | `4108b4aed9471421ff1ad3f1b2570e8e` |
-| `yayasan-harapan/` | 13 | **0** | `e9dd30ca9882f309c8ab0cbe3ac57f62` |
+| `properti-premium/` | 14 | **0** | `c8f2aaec513117bfdf608945096c130a` |
+| `grand-hotel/` | 14 | **0** | `cb90569ffec2f9d45813904ccbbc0fa6` |
+| `hukum-pratama/` | 14 | **0** | `bc83135fcb7be21d3335d0fbefb750f0` |
+| `edu-academy/` | 14 | **0** | `0cf8cee3e68ad3ac239cf184a854ecff` |
+| `yayasan-harapan/` | 13 | **0** | `2f8be4ac50ff848ff53133c918c4d0fe` |
 | `maju-bersama/` | 23 + 24 smallTap | **0 + 0** | `456122c763b0db8cfcd8b6c0ffa2db6f` |
-| `04-toko-online` | 0 | **0** (tidak disentuh) | (sudah live) |
+| `04-toko-online` | 0 | **0** | `688a40dd…` (root) / `f929ca75…` (`sites/`) |
 
 Sub-halaman `maju-bersama` (berbagi `style.css`) semua **0 fails**: tentang, layanan, produk,
 galeri, kontak. `style.css` md5 `d5d446d05f5013f4a84d1cc99dc11aa0`.
@@ -492,11 +492,7 @@ kembalikan setelah sempat terlewat: `<title>` asli 4 demo, "Order via WhatsApp" 
 "Informasi Kontak" (5 demo), "Proses Kreatif Kami" (03), tag kamar hotel, dan tombol
 "Reservasi Meja" di hukum + yayasan.
 
-**Sisa bug copy yang SENGAJA tidak diubah** (butuh keputusan user, sudah dilaporkan sebelumnya):
-`properti-premium` masih memuat "Kami menggunakan bahan-bahan segar dari pasar lokal setiap
-hari" dan tombol "Reservasi Meja" di situs properti. Semua 5 template mewarisi kalimat itu.
-`hukum-pratama` juga masih punya section "Reservasi Online — Booking meja untuk makan di
-tempat" yang tidak masuk akal untuk firma hukum.
+**Bug copy warisan restoran: SUDAH DIBERESKAN 28 Nov 2026** (lihat bagian "copy fix 5 template + `04-toko-online`" di atas). Kelima template kini punya kalimat, tombol hero, judul section, dan label form sesuai bidangnya. Tombol "Reservasi Meja" di `properti-premium` memang tidak pernah ada — hero-nya sudah "Jadwalkan Survei".
 
 ### Alat baru di folder audit
 
@@ -517,10 +513,67 @@ tempat" yang tidak masuk akal untuk firma hukum.
 
 ---
 
-## Catatan konten yang belum dibereskan
+## Catatan halaman selesai — copy fix 5 template + `04-toko-online` (28 Nov 2026)
 
-- `04-toko-online.html` masih copy restoran untuk toko batik: "Reservasi Meja", "booking meja untuk makan di tempat", "catering", `alt="Rendang"`, `alt="Soto"`, "Google Maps Embed Placeholder". **Butuh keputusan user** — jangan diubah sendiri.
-- Demo `sites/properti-premium/` juga kena bug yang sama (tombol "Reservasi Meja" di situs properti) — sekarang kelihatan besar di hero index. **Keempat template lain juga mewarisi** "Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari" dan section "Reservasi Online — Booking meja untuk makan di tempat". Tidak diubah sesi ini karena copy butuh keputusan user; sudah dicatat di bagian demo di atas.
+Sesi ini **hanya teks**. Layout, palet, CSS, class, struktur, harga, dan anchor `id="jadwal"` tidak disentuh.
+
+### Perubahan per file
+
+| File | Kalimat "bahan-bahan segar…" jadi | Tombol hero | `<h2>` #jadwal | Label jam (2×) | Label jumlah (2×) | Opsi jumlah |
+|---|---|---|---|---|---|---|
+| `properti-premium` | Setiap unit kami survei sendiri sebelum masuk daftar, supaya spesifikasi dan legalitasnya sesuai iklan. | *(tetap "Jadwalkan Survei")* | *(tetap)* | *(tetap "Jam Survei")* | *(tetap "Jumlah Pengunjung")* | *(tetap)* |
+| `grand-hotel` | Kami meninjau setiap kamar secara berkala, dari kebersihan linen sampai detail kamar mandi. | Reservasi Meja → **Pesan Kamar** | Reservasi Online → **Reservasi Kamar** | Jam Kedatangan → **Jam Check-in** | Jumlah Orang → **Jumlah Tamu** | 1 tamu / 2 tamu / 3-4 tamu / 5-6 tamu / Rombongan 7+ tamu |
+| `hukum-pratama` | Setiap perkara ditangani langsung oleh advokat di bidangnya, bukan dilimpahkan ke pihak lain. | Reservasi Meja → **Jadwalkan Konsultasi** | Reservasi Online → **Jadwalkan Konsultasi** | Jam Kedatangan → **Jam Konsultasi** | Jumlah Orang → **Bidang Hukum** | Hukum Korporasi / Perdata / Intelektual / Pidana / Belum yakin |
+| `edu-academy` | Materi kursus kami perbarui mengikuti praktik industri, dan tiap kelas punya mentor yang membimbing langsung. | Reservasi Meja → **Konsultasi Kursus** | Reservasi Online → **Konsultasi Kursus** | Jam Kedatangan → **Jam Konsultasi** | Jumlah Orang → **Jumlah Peserta** | 1-6 peserta, Rombongan 7+ peserta |
+| `yayasan-harapan` | Setiap program kami jalankan bersama warga setempat, dari perencanaan sampai pendampingan. | Reservasi Meja → **Jadi Relawan** | Reservasi Online → **Daftar Relawan** | Jam Kedatangan → **Jam Kegiatan** | Jumlah Orang → **Jumlah Relawan** | 1-6 relawan, Rombongan 7+ relawan |
+
+Paragraf `<p>` #jadwal ditulis ulang per bidang (mis. hotel "Pilih tanggal menginap dan jam kedatangan", hukum "…konsultasi awal dengan advokat kami", yayasan "…kegiatan yang bisa Anda bantu"). Tombol submit form ("Reservasi via WhatsApp") **tidak diubah** — masih netral untuk semua bidang.
+
+### `04-toko-online.html` (+ `sites/04-toko-online.html`, dua-duanya live)
+
+Copy-nya ternyata **sudah bersih** (catatan lama di HANDOFF basi: tidak ada "Reservasi Meja"/"catering"/`alt="Rendang"` di file). Yang benar-benar ada cuma sisa visual:
+
+- 4 emoji ikon kontak `📍📞📧🕐` → label teks **Alamat / Telepon / Email / Jam** di `<span class="icon">` yang sama, dengan `min-width:66px` supaya sejajar.
+- 2 gradient hero (`linear-gradient` plat + `radial-gradient` overlay) → `background:#2b1f18` solid; `.hero::before` dicabut.
+- `transition:all .25s` di `.btn-outline` → `transition:background-color .25s,border-color .25s`.
+- Bonus aksesibilitas: `.back-chip`, `.nav-links a`, `.btn-wa` dapat `min-height:44px` (+`min-width:44px` untuk nav) — sebelumnya 42px/18px, dilaporkan `tap_pages.js`.
+
+### Verifikasi (angka, bukan klaim)
+
+- **Kontras 4 lebar (320/390/768/1440), lokal:** 20/20 baris untuk 5 template → `overflow=0 fails=0`. Setelah deploy diulang di production: **identik**. Tambah `sites/04-toko-online` → 24/24 `fails=0`.
+- **Tap target:** `tap_pages.js` 5 template → `TAP: ALL CLEAN`. `04-toko` awalnya `worst=6` (back-chip 42px, nav 18px, btn-wa 42px) → setelah perbaikan **`ALL CLEAN`** (0 di 8 baris).
+- **Gate anti-slop:** 5 template `[0,0,0,0,0,0]` + `ovHidden=0 rawDur=0` → **ALL CLEAN**. `gates_demos.py` versi lama melaporkan 23 hard failure, **semuanya dari `sites/maju-bersama/style.css`** (`rawDur=23`) yang tidak disentuh sesi ini — pre-existing, dibiarkan.
+- **Hanya teks yang berubah:** md5 `<style>` dan `<script>` **identik dengan baseline** di kelima file (`9eb3961b…`, `23d573dd…`, `86f29736…`, `622aa2a7…`, `1755f21d…` untuk CSS; `e433f94d…` untuk JS). Multiset tag, class attribute, dan `id=` juga identik — satu-satunya selisih teks adalah kalimat/label yang memang ditargetkan.
+- **Harga:** multiset `Rp …` identik per file (properti 4, hotel 4, hukum 4 (`Rp 5jt/3jt/4jt/8jt`), edu 4, yayasan 0 token harga, toko 4).
+- **Emoji di teks pengganti:** 0 (kelima template sudah 0 sebelum & sesudah).
+- **Deploy:** `vercel --prod --yes` dua kali (template dulu, lalu toko). `prod_md5.py` → **20/20 match, 0 mismatch**.
+
+### md5 production setelah copy fix
+
+| File | md5 |
+|---|---|
+| `sites/properti-premium/index.html` | `c8f2aaec513117bfdf608945096c130a` |
+| `sites/grand-hotel/index.html` | `cb90569ffec2f9d45813904ccbbc0fa6` |
+| `sites/hukum-pratama/index.html` | `bc83135fcb7be21d3335d0fbefb750f0` |
+| `sites/edu-academy/index.html` | `0cf8cee3e68ad3ac239cf184a854ecff` |
+| `sites/yayasan-harapan/index.html` | `2f8be4ac50ff848ff53133c918c4d0fe` |
+| `04-toko-online.html` | `688a40dd9e4484628b25cf5656f50ecc` |
+| `sites/04-toko-online.html` | `f929ca75f519a7b4e32228ebb571d25a` |
+
+Backup: `_backup-2026-11-28-copyfix/` (5 `__index.pre.html` + 2 `04-toko-online__*.pre.html` + `_baseline.json` + `_diff.json`).
+Skrip: `gen/copyfix_apply.py` (ganti teks, assert tiap pola muncul tepat 1×), `gen/copyfix_verify.py` (7 lapis cek: css/js/harga/tag/class/id/diff-teks), `gen/toko_copyfix.py`.
+
+### Pelajaran yang bisa dipakai ulang
+
+- **Ganti teks di file ber-CRLF wajib pakai `newline=''`.** `open(..., 'w')` tanpa itu menulis ulang seluruh file jadi LF dan membuat hash `<style>` berubah walau isinya sama — verifikasi "hanya teks yang berubah" akan gagal palsu.
+- **Multiset tag ikut jadi bukti struktur.** Mengganti opsi dropdown jadi 4 pilihan (bukan 5) menurunkan jumlah `<option>` dan ketahuan sebagai perubahan struktur. Solusinya menambah satu opsi netral ("Belum yakin"), bukan mengabaikan gate.
+- **`gates_demos.py` menghitung satu file yang tidak ada di daftar halaman yang diedit.** Kalau ringkasan bilang "23 hard failure" sementara tabel semua nol, breakdown per-page harus dicetak — sumbernya `sites/maju-bersama/style.css`, bukan halaman yang baru diubah.
+- **`prod_md5.py` perlu daftar FILES yang disesuaikan.** Untuk demo folder, URL production pakai trailing slash (`/sites/grand-hotel/`); untuk demo flat, **tanpa** `.html` (`/04-toko-online`).
+- **`04-toko-online.html` ada dua salinan live** (`/04-toko-online` dan `/sites/04-toko-online`), md5-nya beda karena blok SEO (`canonical`, `hreflang`, `robots`) hanya ada di versi `sites/`. Perbaikan visual harus diterapkan ke **keduanya**, kalau tidak salah satu URL ketinggalan.
+
+---
+
+## Catatan konten yang belum dibereskan
 - **Semua 13 demo di index hidup (diverifikasi 28 Nov 2026).** Catatan sebelumnya di sesi ini sempat menyebut 7 kartu 404 karena di disk file-nya `sites/01-restoran.html` sedangkan href-nya `sites/01-restoran`. Itu **salah**: `vercel.json` berisi `{"cleanUrls": true}`, jadi `/sites/01-restoran` dipetakan ke `.html` oleh Vercel. Cek langsung: ke-13 URL (`01-restoran` … `hukum-pratama`, dengan dan tanpa `.html`) membalas **200**, dan judul aslinya muncul benar (Sajiku Kitchen, Everafter Studio, PT Maju Bersama, dst). **Tidak ada yang perlu diperbaiki** — jangan mengubah href atau me-rename file.
 - **Discord invite: satu URL untuk semua halaman → `https://discord.gg/ZK2NVkfSNn`.** Dua invite lama sudah mati: `discord.gg/h4mrYDdq9` dan `discord.gg/layerairdrop` sama-sama 404/Unknown Invite. Yang baru diverifikasi live via `GET https://discord.com/api/v10/invites/ZK2NVkfSNn?with_counts=true` → guild **LayerAirdrop ID**, 10 member, 4 online, channel `🖐️-welcome`. Sudah dipasang di `community.html` (1), `company.html` (3), `sites/company/index.html` (3), `sites/company.html` (3).
 - **`sites/hukum-pratama/index.html` judulnya rusak (sudah diperbaiki).** `<title>`, `og:title`, `og:description`, dan JSON-LD `name` berisi gabungan tiga string: *"Pratama Pratama Pratama & Rekan — Kain Batik Premium Indonesia Rekan — Firma Hukum Jakarta Rekan — Firma Hukum Jakarta"* — nama terduplikasi dan frasa dari demo batik ikut masuk. Diganti jadi **"Pratama & Rekan — Firma Hukum Jakarta"** (nama yang memang dipakai 11× di body), dan deskripsi JSON-LD ditulis ulang jadi kalimat sungguhan. Ini bug generik template demo, bukan dari redesign — **kalau bikin demo baru, cek `<title>` tidak terduplikasi** (bandingkan dengan `maju-bersama`, `grand-hotel`, `edu-academy` yang bersih).

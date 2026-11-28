@@ -1,0 +1,164 @@
+{
+  "properti-premium": {
+    "removed": [
+      "Didirikan tahun 2019, Nusantara Premium hadir untuk menghadirkan hunian premium di lokasi strategis Indonesia. Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari."
+    ],
+    "added": [
+      "Didirikan tahun 2019, Nusantara Premium hadir untuk menghadirkan hunian premium di lokasi strategis Indonesia. Setiap unit kami survei sendiri sebelum masuk daftar, supaya spesifikasi dan legalitasnya sesuai iklan."
+    ],
+    "css": true,
+    "js": true,
+    "rp": true,
+    "tag": true,
+    "cls": true,
+    "id": true
+  },
+  "grand-hotel": {
+    "removed": [
+      "Reservasi Meja",
+      "Didirikan tahun 2019, Grand Hotel Bali hadir untuk menghadirkan pengalaman menginap 5 bintang yang tak terlupakan. Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari.",
+      "Reservasi Online",
+      "Booking meja untuk makan di tempat. Konfirmasi via WhatsApp.",
+      "Jam Kedatangan",
+      "Jam Kedatangan",
+      "Jumlah Orang",
+      "Jumlah Orang",
+      "1-2 orang",
+      "3-4 orang",
+      "5-6 orang",
+      "7-10 orang",
+      "10+ orang (private room)"
+    ],
+    "added": [
+      "Pesan Kamar",
+      "Didirikan tahun 2019, Grand Hotel Bali hadir untuk menghadirkan pengalaman menginap 5 bintang yang tak terlupakan. Kami meninjau setiap kamar secara berkala, dari kebersihan linen sampai detail kamar mandi.",
+      "Reservasi Kamar",
+      "Pilih tanggal menginap dan jam kedatangan. Konfirmasi via WhatsApp.",
+      "Jam Check-in",
+      "Jam Check-in",
+      "Jumlah Tamu",
+      "Jumlah Tamu",
+      "1 tamu",
+      "2 tamu",
+      "3-4 tamu",
+      "5-6 tamu",
+      "Rombongan 7+ tamu"
+    ],
+    "css": true,
+    "js": true,
+    "rp": true,
+    "tag": true,
+    "cls": true,
+    "id": true
+  },
+  "hukum-pratama": {
+    "removed": [
+      "Reservasi Meja",
+      "Didirikan tahun 2019, Pratama & Rekan hadir untuk menghadirkan layanan hukum berkualitas tinggi untuk klien. Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari.",
+      "Reservasi Online",
+      "Booking meja untuk makan di tempat. Konfirmasi via WhatsApp.",
+      "Jam Kedatangan",
+      "Jam Kedatangan",
+      "Jumlah Orang",
+      "Jumlah Orang",
+      "1-2 orang",
+      "3-4 orang",
+      "5-6 orang",
+      "7-10 orang",
+      "10+ orang (private room)"
+    ],
+    "added": [
+      "Jadwalkan Konsultasi",
+      "Didirikan tahun 2019, Pratama & Rekan hadir untuk menghadirkan layanan hukum berkualitas tinggi untuk klien. Setiap perkara ditangani langsung oleh advokat di bidangnya, bukan dilimpahkan ke pihak lain.",
+      "Jadwalkan Konsultasi",
+      "Pilih tanggal dan jam untuk konsultasi awal dengan advokat kami. Konfirmasi via WhatsApp.",
+      "Jam Konsultasi",
+      "Jam Konsultasi",
+      "Bidang Hukum",
+      "Bidang Hukum",
+      "Belum yakin"
+    ],
+    "css": true,
+    "js": true,
+    "rp": true,
+    "tag": true,
+    "cls": true,
+    "id": true
+  },
+  "edu-academy": {
+    "removed": [
+      "Reservasi Meja",
+      "Didirikan tahun 2019, EduAcademy hadir untuk menghadirkan pendidikan berkualitas untuk siapa saja di mana saja. Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari.",
+      "Reservasi Online",
+      "Booking meja untuk makan di tempat. Konfirmasi via WhatsApp.",
+      "Jam Kedatangan",
+      "Jam Kedatangan",
+      "Jumlah Orang",
+      "Jumlah Orang",
+      "1-2 orang",
+      "3-4 orang",
+      "5-6 orang",
+      "7-10 orang",
+      "10+ orang (private room)"
+    ],
+    "added": [
+      "Konsultasi Kursus",
+      "Didirikan tahun 2019, EduAcademy hadir untuk menghadirkan pendidikan berkualitas untuk siapa saja di mana saja. Materi kursus kami perbarui mengikuti praktik industri, dan tiap kelas punya mentor yang membimbing langsung.",
+      "Konsultasi Kursus",
+      "Pilih tanggal dan jam untuk konsultasi kursus dengan mentor. Konfirmasi via WhatsApp.",
+      "Jam Konsultasi",
+      "Jam Konsultasi",
+      "Jumlah Peserta",
+      "Jumlah Peserta",
+      "1 peserta",
+      "2 peserta",
+      "3-4 peserta",
+      "5-6 peserta",
+      "Rombongan 7+ peserta"
+    ],
+    "css": true,
+    "js": true,
+    "rp": true,
+    "tag": true,
+    "cls": true,
+    "id": true
+  },
+  "yayasan-harapan": {
+    "removed": [
+      "Reservasi Meja",
+      "Didirikan tahun 2019, Yayasan Harapan Bangsa hadir untuk menghadirkan perubahan positif di Indonesia melalui pendidikan dan kesehatan. Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari.",
+      "Reservasi Online",
+      "Booking meja untuk makan di tempat. Konfirmasi via WhatsApp.",
+      "Jam Kedatangan",
+      "Jam Kedatangan",
+      "Jumlah Orang",
+      "Jumlah Orang",
+      "1-2 orang",
+      "3-4 orang",
+      "5-6 orang",
+      "7-10 orang",
+      "10+ orang (private room)"
+    ],
+    "added": [
+      "Jadi Relawan",
+      "Didirikan tahun 2019, Yayasan Harapan Bangsa hadir untuk menghadirkan perubahan positif di Indonesia melalui pendidikan dan kesehatan. Setiap program kami jalankan bersama warga setempat, dari perencanaan sampai pendampingan.",
+      "Daftar Relawan",
+      "Pilih tanggal dan jam kegiatan yang bisa Anda bantu. Konfirmasi via WhatsApp.",
+      "Jam Kegiatan",
+      "Jam Kegiatan",
+      "Jumlah Relawan",
+      "Jumlah Relawan",
+      "1 relawan",
+      "2 relawan",
+      "3-4 relawan",
+      "5-6 relawan",
+      "Rombongan 7+ relawan"
+    ],
+    "css": true,
+    "js": true,
+    "rp": true,
+    "tag": true,
+    "cls": true,
+    "id": true
+  }
+}
