@@ -139,11 +139,15 @@ Halaman paling biru (12× `#3b82f6`) dan satu-satunya yang masih memuat **Tailwi
 |---|---|
 | `order.html` | `cc91d32d2135036b2d0b6a630e3f5976` |
 | `order-academic.html` | `4ba45667c19aa2ee62b71a9b6dbeeb52` |
-| `community.html` | `13522ae3aefae0abe4a9e0874f99bb56` |
+| `community.html` | `084da54d178c9ac766711db7488174e5` |
 | `case-studies.html` | `89b81a95dff2596dcdee91da0120e216` |
 | `blog.html` | `afa6ed519a5bf46278bf9dd26c6879f8` |
 | `waitlist.html` | `eb2589ce2edac22b624846d465b7343f` |
 | `mini-app.html` | `a408ab8d16b7e15ad1315772fd00069c` |
+
+`company.html` `05d5e5323a3e50c0856c2ca2bf051050` dan `sites/hukum-pratama/index.html`
+`5d7d36f76913ec55b25e886f088d426b` juga == production setelah perbaikan Discord + judul.
+(`community.html` berubah dari `13522ae3…` ke `084da54d…` karena swap invite Discord.)
 
 Verifikasi: `curl -sL https://www.ralies.biz.id/<nama-tanpa-.html>` lalu `md5sum` — hasilnya
 identik dengan file lokal untuk ketujuhnya. Audit production (320/390/768/1440) juga
@@ -396,8 +400,9 @@ old=norm(open(BACKUP).read()); new=norm(open(LIVE_LOCAL).read())
 
 - `04-toko-online.html` masih copy restoran untuk toko batik: "Reservasi Meja", "booking meja untuk makan di tempat", "catering", `alt="Rendang"`, `alt="Soto"`, "Google Maps Embed Placeholder". **Butuh keputusan user** — jangan diubah sendiri.
 - Demo `sites/properti-premium/` juga kena bug yang sama (tombol "Reservasi Meja" di situs properti) — sekarang kelihatan besar di hero index.
-- **7 demo site pertama rusak dari halaman index.** `index.html` menautkan `sites/01-restoran` … `sites/07-wedding` (tanpa `.html`), tapi di disk file-nya `sites/01-restoran.html` dst — jadi 7 dari 13 kartu demo 404. Enam demo terakhir (`maju-bersama`, `properti-premium`, `edu-academy`, `yayasan-harapan`, `grand-hotel`, `hukum-pratama`) berupa direktori dan hidup. **Belum diperbaiki** — perlu keputusan: rename file jadi direktori, atau ubah 7 `href` itu.
-- `community.html` memakai Discord invite `discord.gg/h4mrYDdq9` (dari memory), sedangkan `company.html` memakai `discord.gg/layerairdrop`. Keduanya **tidak bisa diverifikasi** dari luar (Discord API balas 404 / 403 untuk invite & widget tanpa auth). Perlu dicek manual mana yang aktif.
+- **Semua 13 demo di index hidup (diverifikasi 28 Nov 2026).** Catatan sebelumnya di sesi ini sempat menyebut 7 kartu 404 karena di disk file-nya `sites/01-restoran.html` sedangkan href-nya `sites/01-restoran`. Itu **salah**: `vercel.json` berisi `{"cleanUrls": true}`, jadi `/sites/01-restoran` dipetakan ke `.html` oleh Vercel. Cek langsung: ke-13 URL (`01-restoran` … `hukum-pratama`, dengan dan tanpa `.html`) membalas **200**, dan judul aslinya muncul benar (Sajiku Kitchen, Everafter Studio, PT Maju Bersama, dst). **Tidak ada yang perlu diperbaiki** — jangan mengubah href atau me-rename file.
+- **Discord invite: satu URL untuk semua halaman → `https://discord.gg/ZK2NVkfSNn`.** Dua invite lama sudah mati: `discord.gg/h4mrYDdq9` dan `discord.gg/layerairdrop` sama-sama 404/Unknown Invite. Yang baru diverifikasi live via `GET https://discord.com/api/v10/invites/ZK2NVkfSNn?with_counts=true` → guild **LayerAirdrop ID**, 10 member, 4 online, channel `🖐️-welcome`. Sudah dipasang di `community.html` (1), `company.html` (3), `sites/company/index.html` (3), `sites/company.html` (3).
+- **`sites/hukum-pratama/index.html` judulnya rusak (sudah diperbaiki).** `<title>`, `og:title`, `og:description`, dan JSON-LD `name` berisi gabungan tiga string: *"Pratama Pratama Pratama & Rekan — Kain Batik Premium Indonesia Rekan — Firma Hukum Jakarta Rekan — Firma Hukum Jakarta"* — nama terduplikasi dan frasa dari demo batik ikut masuk. Diganti jadi **"Pratama & Rekan — Firma Hukum Jakarta"** (nama yang memang dipakai 11× di body), dan deskripsi JSON-LD ditulis ulang jadi kalimat sungguhan. Ini bug generik template demo, bukan dari redesign — **kalau bikin demo baru, cek `<title>` tidak terduplikasi** (bandingkan dengan `maju-bersama`, `grand-hotel`, `edu-academy` yang bersih).
 - 5 stub redirect (`all-demos`, `bot-scripts`, `harga`, `portofolio`, `proses`) masih ada di sitemap.
 - Belum ada testimonial/trust signal nyata — jangan dikarang. Kalau nanti ada pelanggan yang setuju dikutip, tambahkan di `case-studies.html` bagian bawah.
 - `blog.html` menampilkan 10 artikel yang semuanya ada di `blog/`, tapi tanggalnya (15 Jun – 5 Jul 2026) tidak diverifikasi terhadap commit git. Kalau tanggal penting, cek `git log -- blog/`.
