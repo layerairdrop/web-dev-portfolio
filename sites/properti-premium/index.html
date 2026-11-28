@@ -157,7 +157,7 @@ footer p{font-size:.85rem;color:rgba(255,255,255,.5)}
   .section{padding:60px 0}
   .section-title{font-size:1.6rem}
   .menu-grid,.testi-grid{grid-template-columns:1fr}
-  .reservasi-row{grid-template-columns:1fr!important}
+  .survei-row{grid-template-columns:1fr!important}
 }
 
 /* === Premium Animations === */
@@ -173,6 +173,57 @@ footer p{font-size:.85rem;color:rgba(255,255,255,.5)}
 /* iOS FADE-IN FIX */
 .fade-in{opacity:1!important;transform:none!important;transition:opacity .6s ease,transform .6s ease}
 .fade-in.visible{opacity:1!important;transform:none!important}
+
+
+
+
+
+/* ---- LYID theme repair (appended 28 Nov 2026) ---- */
+/* These files declare a light background (--bg:#fffbf5) but colour headings and
+ * body text for a dark band. Every rule below re-points a dark-surface colour at
+ * the light palette; nothing here changes layout, copy, or price. */
+:root{
+  --muted:#575757;
+  --line:#e8dccd;
+  --ink-2:#4a4a4a;
+}
+body{color:var(--text)}
+.hero h1,.section-title,.menu-body h3,.about-text h2,.testi-author,
+.stat h3,.contact h2,.page-title{color:var(--text)}
+.hero p,.section-sub,.menu-body p,.about-text p,.testi-card p,.testi-role,
+.stat p,.footer p,footer p{color:var(--ink-2)}
+.menu-card,.stat,.testi-card{background:var(--surface);border-color:var(--line)}
+.about-img{border-color:var(--line)}
+.btn-outline{border:2px solid var(--line);color:var(--text);background:var(--surface);backdrop-filter:none}
+.btn-outline:hover{background:#f3ece2;border-color:#d9cbb8}
+.btn-primary,.btn-wa{background:var(--accent);color:#fff;box-shadow:none}
+.btn-primary:hover,.btn-wa:hover{background:#b8480a;opacity:1}
+.nav-links li.nav-pill.active a{background:var(--accent);box-shadow:none}
+.nav-links li.nav-pill a:hover{background:#f3ece2}
+/* secondary surfaces these templates also painted for a dark band */
+.map-wrap{background:#f3ece2;color:var(--ink-2);border:1px dashed #d9cbb8}
+.contact-item,.contact-item a,.contact-item span{color:var(--ink-2)}
+.contact-item .icon{color:var(--accent)}
+.hero-badge{color:#1e7a45;background:#e8f6ec;border-color:#b9e2c6}
+.testi-stars{color:#8a6a1f}
+.logo{color:var(--text)}
+.btn-wa{background:var(--accent);color:#fff}
+.btn-primary{background:var(--accent);color:#fff}
+/* hero band: text sits on a photo, so give it a scrim and keep it light on purpose */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;
+  background:rgba(28,22,18,.62)}
+.hero > .container,.hero > *{position:relative;z-index:1}
+.hero h1,.hero h2{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.hero p{color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+/* contact block heading + tags */
+h3{color:var(--text)}
+.menu-tag{background:#f0e2d2;color:#7a3a18;border:1px solid #e0cbb2}
+/* slop markers */
+.menu-card,.stat,.testi-card,.nav-links a,.nav-links li.nav-pill a,
+.btn-primary,.btn-outline,.hamburger span{transition-property:background-color,border-color,color,transform,box-shadow}
+.nav-links li.nav-pill.active a,.btn-primary{background-image:none}
+/* ---- end theme repair ---- */
 </style>
 
 <script type="application/ld+json">
@@ -211,7 +262,7 @@ footer p{font-size:.85rem;color:rgba(255,255,255,.5)}
   <p>Hunian premium di lokasi strategis Indonesia. Hanya pilihan terbaik untuk kehidupan modern.</p>
   <div class="hero-btns">
     <a href="#menu" class="btn-primary">Lihat Properti</a>
-    <a href="#reservasi" class="btn-outline" style="border-color:var(--green);color:var(--green)">Reservasi Meja</a>
+    <a href="#survei" class="btn-outline" style="border-color:var(--green);color:var(--green)">Jadwalkan Survei</a>
     <a href="https://wa.me/6287897299985" class="btn-outline" target="_blank" rel="noopener">Order via WhatsApp</a>
   </div>
 </div>
@@ -223,7 +274,7 @@ footer p{font-size:.85rem;color:rgba(255,255,255,.5)}
   <p class="section-sub">Pilihan properti eksklusif yang kami rekomendasikan</p>
   <div class="menu-grid">
     <div class="menu-card">
-      <div class="menu-img"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80" alt="Rendang" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
+      <div class="menu-img"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80" alt="Fasad rumah Nusantara Premium" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
       <div class="menu-body">
         <span class="menu-tag">Featured</span>
         <h3>Villa Modern Nusantara</h3>
@@ -232,7 +283,7 @@ footer p{font-size:.85rem;color:rgba(255,255,255,.5)}
       </div>
     </div>
     <div class="menu-card">
-      <div class="menu-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" alt="Soto" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
+      <div class="menu-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" alt="Ruang keluarga dengan pencahayaan alami" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
       <div class="menu-body">
         <span class="menu-tag">Premium</span>
         <h3>Penthouse Skyline</h3>
@@ -320,36 +371,36 @@ footer p{font-size:.85rem;color:rgba(255,255,255,.5)}
       <label for="contact-name" class="sr-only">Nama Lengkap</label><input type="text" id="contact-name" placeholder="Nama Lengkap" required style="font-size:16px">
       <label for="contact-email" class="sr-only">Email</label><input type="email" id="contact-email" placeholder="Email" required style="font-size:16px">
       <label for="contact-wa" class="sr-only">No. WhatsApp</label><input type="tel" id="contact-wa" placeholder="No. WhatsApp" style="font-size:16px">
-      <label for="contact-msg" class="sr-only">Pesan Anda</label><textarea id="contact-msg" placeholder="Pesan Anda (reservasi, catering, dll)" style="font-size:16px"></textarea>
+      <label for="contact-msg" class="sr-only">Pesan Anda</label><textarea id="contact-msg" placeholder="Pesan Anda (unit, lokasi, atau jadwal survei)" style="font-size:16px"></textarea>
       <button type="submit">Kirim Pesan</button>
     </form>
   </div>
 </div>
 </section>
 
-<section class="section" id="reservasi" style="background:#fef3e2">
+<section class="section" id="survei" style="background:#fef3e2">
 <div class="container">
-  <h2 class="section-title">Reservasi Online</h2>
-  <p class="section-sub">Booking meja untuk makan di tempat. Konfirmasi via WhatsApp.</p>
+  <h2 class="section-title">Jadwalkan Survei</h2>
+  <p class="section-sub">Pilih tanggal dan jam untuk melihat unit langsung. Konfirmasi via WhatsApp.</p>
   <div style="max-width:600px;margin:0 auto;display:grid;gap:12px">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <label for="rname" class="sr-only">Nama Lengkap</label><input type="text" id="rname" placeholder="Nama Lengkap" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
       <label for="rwa" class="sr-only">No. WhatsApp</label><input type="tel" id="rwa" placeholder="No. WhatsApp" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
     </div>
-    <div class="reservasi-row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+    <div class="survei-row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
       <label for="rdate" class="sr-only">Tanggal</label><input type="date" id="rdate" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
-      <label for="rtime" class="sr-only">Jam Kedatangan</label><select id="rtime" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
-        <option>Jam Kedatangan</option>
+      <label for="rtime" class="sr-only">Jam Survei</label><select id="rtime" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
+        <option>Jam Survei</option>
         <option>11:00</option><option>12:00</option><option>13:00</option>
         <option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
       </select>
-      <label for="rpeople" class="sr-only">Jumlah Orang</label><select id="rpeople" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
-        <option>Jumlah Orang</option>
-        <option>1-2 orang</option><option>3-4 orang</option><option>5-6 orang</option>
-        <option>7-10 orang</option><option>10+ orang (private room)</option>
+      <label for="rpeople" class="sr-only">Jumlah Pengunjung</label><select id="rpeople" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
+        <option>Jumlah Pengunjung</option>
+        <option>1 orang</option><option>2 orang</option><option>3-4 orang</option>
+        <option>5+ orang (keluarga)</option>
       </select>
     </div>
-    <button onclick="window.open('https://wa.me/6287897299985?text=Reservasi:%20Nama%3A%20'+document.getElementById('rname').value+'%20Tgl%3A%20'+document.getElementById('rdate').value+'%20Jam%3A%20'+document.getElementById('rtime').value+'%20Orang%3A%20'+document.getElementById('rpeople').value)" style="padding:14px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit">Reservasi via WhatsApp</button>
+    <button onclick="window.open('https://wa.me/6287897299985?text=Jadwal%20Survei:%20Nama%3A%20'+document.getElementById('rname').value+'%20Tgl%3A%20'+document.getElementById('rdate').value+'%20Jam%3A%20'+document.getElementById('rtime').value+'%20Orang%3A%20'+document.getElementById('rpeople').value)" style="padding:14px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit">Jadwalkan Survei</button>
   </div>
 </div>
 </section>

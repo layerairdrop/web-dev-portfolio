@@ -162,6 +162,57 @@ footer p{font-size:.85rem;color:var(--muted)}
 /* iOS FADE-IN FIX */
 .fade-in{opacity:1!important;transform:none!important;transition:opacity .6s ease,transform .6s ease}
 .fade-in.visible{opacity:1!important;transform:none!important}
+
+
+
+
+
+/* ---- LYID theme repair (appended 28 Nov 2026) ---- */
+/* These files declare a light background (--bg:#fffbf5) but colour headings and
+ * body text for a dark band. Every rule below re-points a dark-surface colour at
+ * the light palette; nothing here changes layout, copy, or price. */
+:root{
+  --muted:#575757;
+  --line:#e8dccd;
+  --ink-2:#4a4a4a;
+}
+body{color:var(--text)}
+.hero h1,.section-title,.menu-body h3,.about-text h2,.testi-author,
+.stat h3,.contact h2,.page-title{color:var(--text)}
+.hero p,.section-sub,.menu-body p,.about-text p,.testi-card p,.testi-role,
+.stat p,.footer p,footer p{color:var(--ink-2)}
+.menu-card,.stat,.testi-card{background:var(--surface);border-color:var(--line)}
+.about-img{border-color:var(--line)}
+.btn-outline{border:2px solid var(--line);color:var(--text);background:var(--surface);backdrop-filter:none}
+.btn-outline:hover{background:#f3ece2;border-color:#d9cbb8}
+.btn-primary,.btn-wa{background:var(--accent);color:#fff;box-shadow:none}
+.btn-primary:hover,.btn-wa:hover{background:#b8480a;opacity:1}
+.nav-links li.nav-pill.active a{background:var(--accent);box-shadow:none}
+.nav-links li.nav-pill a:hover{background:#f3ece2}
+/* secondary surfaces these templates also painted for a dark band */
+.map-wrap{background:#f3ece2;color:var(--ink-2);border:1px dashed #d9cbb8}
+.contact-item,.contact-item a,.contact-item span{color:var(--ink-2)}
+.contact-item .icon{color:var(--accent)}
+.hero-badge{color:#1e7a45;background:#e8f6ec;border-color:#b9e2c6}
+.testi-stars{color:#8a6a1f}
+.logo{color:var(--text)}
+.btn-wa{background:var(--accent);color:#fff}
+.btn-primary{background:var(--accent);color:#fff}
+/* hero band: text sits on a photo, so give it a scrim and keep it light on purpose */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;
+  background:rgba(28,22,18,.62)}
+.hero > .container,.hero > *{position:relative;z-index:1}
+.hero h1,.hero h2{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.hero p{color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+/* contact block heading + tags */
+h3{color:var(--text)}
+.menu-tag{background:#f0e2d2;color:#7a3a18;border:1px solid #e0cbb2}
+/* slop markers */
+.menu-card,.stat,.testi-card,.nav-links a,.nav-links li.nav-pill a,
+.btn-primary,.btn-outline,.hamburger span{transition-property:background-color,border-color,color,transform,box-shadow}
+.nav-links li.nav-pill.active a,.btn-primary{background-image:none}
+/* ---- end theme repair ---- */
 </style>
 
 <script type="application/ld+json">
