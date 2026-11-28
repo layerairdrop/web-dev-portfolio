@@ -1,362 +1,370 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Harga &amp; Paket — LYID Services | Web Development &amp; Bot Automation</title>
+<meta name="description" content="Daftar harga LYID Services: 19 airdrop script mulai Rp 65K, custom bot Rp 300K–12jt, website Rp 500K–50jt+. Free konsultasi.">
+<meta property="og:title" content="Harga &amp; Paket — LYID Services">
+<meta property="og:description" content="Airdrop scripts, custom bot, dan web development. Harga transparan.">
+<meta property="og:image" content="https://www.ralies.biz.id/LYID_OG_LOGO.png">
+<meta property="og:url" content="https://www.ralies.biz.id/pricing-card">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.ralies.biz.id/pricing-card">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C6BH106VBQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C6BH106VBQ');</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LYID — Automation & Development Services</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+/* Hallmark · macrostructure: Price Sheet / Ledger · genre: editorial-warm · theme: Tanah Liat
+ * before: 18 emoji icons, 26 font sizes <1rem, 4 gradients, blue+purple+green+pink+gold mixed
+ * after : 0 emoji, 1 accent (terracotta), named 4pt scale, mascot as real element
+ */
 :root{
-  --bg:#09090b;--surface:#111113;--card:#18181b;--border:#27272a;
-  --text:#e4e4e7;--muted:#71717a;
-  --blue:#3b82f6;--purple:#8b5cf6;--green:#22c55e;--cyan:#06b6d4;
-  --gold:#f59e0b;--pink:#ec4899;
-  --radius:16px;--shadow:0 8px 32px rgba(0,0,0,.5)
+  --paper:#fcf5ef; --paper-2:#f7ece1; --surface:#fefaf7;
+  --line:#e4d8cb; --line-2:#d3c2b1;
+  --ink:#251c16; --ink-2:#5a4f48; --muted:#6c635d;
+  --accent:#a35433; --accent-d:#863f25; --accent-wash:#f6e7dc;
+  --font-display:'Newsreader',Georgia,'Times New Roman',serif;
+  --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;
+  --s6:32px; --s7:48px; --s8:64px;
+  --radius:10px; --radius-lg:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --maxw:800px;
 }
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding:var(--s5) var(--s4) var(--s7)
+}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.018em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent-d)}
+:is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 
-.card{
-  max-width:520px;margin:0 auto;min-height:100vh;
-  background:var(--bg);padding:0;position:relative;overflow:hidden;
+.sheet{
+  max-width:var(--maxw);margin:0 auto;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-lg);overflow:clip
 }
 
-/* HEADER */
-.header{
-  text-align:center;padding:32px 24px 24px;
-  background:linear-gradient(135deg,rgba(59,130,246,.12) 0%,rgba(139,92,246,.12) 100%);
-  border-bottom:1px solid var(--border);position:relative;
+/* ---------- header ---------- */
+.hd{
+  background:var(--ink);color:#f7efe6;
+  padding:var(--s6) var(--s5);
+  position:relative;overflow:clip   /* clip, not hidden: no phantom scroll container */
 }
-.header::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,.1),transparent 70%);pointer-events:none}
-.header-badge{display:inline-block;background:var(--card);border:1px solid var(--border);padding:4px 14px;border-radius:999px;font-size:.7rem;color:var(--muted);margin-bottom:12px;letter-spacing:.05em}
-.header h1{font-size:1.5rem;font-weight:900;letter-spacing:-.02em;margin-bottom:4px}
-.header h1 span{background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.header p{font-size:.8rem;color:var(--muted)}
-.header .by{font-size:.7rem;color:var(--muted);margin-top:8px;opacity:.7}
+.hd-mark{
+  position:absolute;right:-16px;bottom:-14px;
+  width:172px;opacity:.92;pointer-events:none
+}
+.hd-mark img{width:100%}
+.hd-sub,.hd-kicker,.hd h1,.hd-by{max-width:calc(100% - 150px)}
+@media(max-width:560px){
+  .hd-mark{width:118px;right:-14px;bottom:-8px;opacity:.9}
+  .hd-sub,.hd-kicker,.hd h1,.hd-by{max-width:calc(100% - 104px)}
+}
+.hd-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:#e8b98a;margin-bottom:var(--s4);position:relative;z-index:1
+}
+.hd-kicker::before{content:"";width:22px;height:1px;background:#e8b98a;display:block}
+.hd h1{
+  font-size:clamp(1.72rem,6.4vw,2.85rem);line-height:1.04;letter-spacing:-.03em;
+  color:#f9f3ec;position:relative;z-index:1;margin-bottom:var(--s3);
+  overflow-wrap:anywhere;min-width:0
+}
+.hd h1 em{font-style:italic;color:#e8b98a}
+.hd-sub{font-size:15px;color:#c9bbac;position:relative;z-index:1;max-width:34ch;line-height:1.5}
+.hd-by{
+  margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid #3a2c22;
+  font-size:12.5px;color:#a2907f;position:relative;z-index:1
+}
 
-/* SECTION */
-.section{padding:20px 24px;border-bottom:1px solid var(--border)}
-.section-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.section-icon{font-size:1rem}
-.section-title{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.section-title.accent-blue{color:var(--blue)}
-.section-title.accent-purple{color:var(--purple)}
-.section-title.accent-green{color:var(--green)}
-.section-title.accent-gold{color:var(--gold)}
-.section-title.accent-pink{color:var(--pink)}
+/* ---------- section ---------- */
+.sec{padding:var(--s5) var(--s5) var(--s6);border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:none}
+.sec-hd{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s4);padding-top:var(--s5)}
+.sec-hd h2{font-size:1.06rem;font-family:var(--font-body);font-weight:700;letter-spacing:.01em;text-transform:uppercase;font-size:12.5px;color:var(--accent-d)}
+.sec-hd .rule{flex:1;height:1px;background:var(--line);transform:translateY(-3px)}
+.sec-note{font-size:13px;color:var(--muted);margin:-6px 0 var(--s4);line-height:1.5}
 
-/* ITEM ROW */
-.item{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(39,39,42,.5)}
-.item:last-child{border:none}
-.item-left{flex:1}
-.item-name{font-size:.82rem;font-weight:600;margin-bottom:2px}
-.item-desc{font-size:.7rem;color:var(--muted);line-height:1.4}
-.item-right{text-align:right;flex-shrink:0;margin-left:12px}
-.item-price{font-size:.85rem;font-weight:700}
-.item-price.highlight{color:var(--green)}
-.item-note{font-size:.65rem;color:var(--muted)}
+/* ---------- featured / single row ---------- */
+.feat{
+  display:grid;gap:var(--s4);
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:var(--s4)
+}
+@media(min-width:560px){.feat{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:var(--s5)}}
+.feat h3{font-size:1.22rem;margin-bottom:var(--s3)}
+.tags{display:flex;flex-wrap:wrap;gap:5px 6px}
+.tag{
+  font-size:11.5px;font-weight:500;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line);
+  padding:3px 9px;border-radius:5px;white-space:nowrap
+}
+.feat-price{text-align:left}
+@media(min-width:560px){.feat-price{text-align:right}}
+.big{font-family:var(--font-display);font-size:1.62rem;font-weight:500;letter-spacing:-.022em;line-height:1.05;white-space:nowrap}
+.big--accent{color:var(--accent-d)}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.price-pair{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line-2)}
 
-/* TIER CARD */
-.tier-grid{display:grid;gap:8px}
-.tier{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s}
-.tier:hover{border-color:var(--blue)}
-.tier:active{transform:scale(.98)}
-.tier-left{flex:1}
-.tier-name{font-size:.8rem;font-weight:700;margin-bottom:2px}
-.tier-desc{font-size:.68rem;color:var(--muted);line-height:1.3}
-.tier-right{text-align:right;flex-shrink:0;margin-left:12px}
-.tier-price{font-size:.82rem;font-weight:700}
-.tier-time{font-size:.65rem;color:var(--muted)}
+/* ---------- tier rows ---------- */
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{
+  display:grid;gap:2px var(--s4);
+  grid-template-columns:minmax(0,1fr) auto;
+  padding:var(--s3) 0;border-bottom:1px solid var(--line);align-items:baseline
+}
+.row:last-child{border-bottom:none}
+.row-name{font-size:15px;font-weight:600;letter-spacing:-.005em}
+.row-desc{grid-column:1/-1;font-size:12.5px;color:var(--muted);line-height:1.5}
+.row-right{text-align:right;white-space:nowrap}
+.row-price{font-family:var(--font-display);font-size:1.06rem;font-weight:500;letter-spacing:-.015em}
+.row-time{font-size:11.5px;color:var(--muted);margin-top:1px}
 
-/* CHECK */
-.check{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);margin-bottom:3px}
-.check::before{content:"✓";color:var(--green);font-weight:700;font-size:.7rem}
+/* ---------- bundle ---------- */
+.bundles{display:grid;gap:var(--s3)}
+.bundle{
+  display:grid;gap:var(--s2) var(--s4);grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;padding:var(--s4);border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--paper-2)
+}
+.bundle-name{font-size:15px;font-weight:600;letter-spacing:-.005em}
+.bundle-desc{grid-column:1/-1;font-size:12.5px;color:var(--muted);line-height:1.5}
+.bundle-right{text-align:right;white-space:nowrap}
+.bundle-price{font-family:var(--font-display);font-size:1.32rem;font-weight:500;letter-spacing:-.02em}
+.save{
+  display:inline-block;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--accent-d);background:var(--accent-wash);border:1px solid #eccfba;
+  padding:2px 8px;border-radius:4px
+}
 
-/* BUNDLE CARD */
-.bundle{background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(139,92,246,.08));border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.bundle-left{flex:1}
-.bundle-name{font-size:.82rem;font-weight:700;margin-bottom:2px}
-.bundle-desc{font-size:.68rem;color:var(--muted)}
-.bundle-right{text-align:right;flex-shrink:0;margin-left:12px}
-.bundle-price{font-size:.9rem;font-weight:800;color:var(--green)}
-.bundle-save{font-size:.6rem;color:var(--gold);font-weight:600}
+/* ---------- why ---------- */
+.why{display:grid;gap:0 var(--s5)}
+@media(min-width:520px){.why{grid-template-columns:1fr 1fr}}
+.why li{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:13.5px;color:var(--ink-2);padding:8px 0;border-bottom:1px solid var(--line);list-style:none
+}
+.why li::before{
+  content:"";flex:0 0 auto;width:9px;height:5px;margin-top:7px;
+  border-left:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);
+  transform:rotate(-45deg)
+}
+.why{margin:0;padding:0}
 
-/* WHY */
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.why-item{display:flex;align-items:center;gap:6px;font-size:.72rem}
-.why-item .icon{font-size:.8rem}
+/* ---------- contact ---------- */
+.contact{padding:var(--s5);background:var(--ink);color:#e5d8cb}
+.contact-grid{display:grid;gap:var(--s4)}
+@media(min-width:560px){.contact-grid{grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:start}}
+.qr{
+  background:#f7efe6;padding:9px;border-radius:8px;width:124px;flex:0 0 auto
+}
+.qr img{width:100%;border-radius:3px}
+.contact h2{
+  font-size:12px;font-family:var(--font-body);font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:#e8b98a;margin-bottom:var(--s3)
+}
+.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.contact li{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:0}
+.contact .k{flex:0 0 74px;color:#a2907f;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase}
+.contact a{display:inline-flex;align-items:center;min-height:44px;color:#f2e9df;
+  text-decoration:none;border-bottom:1px solid #4a3a2e}
+.contact a:hover{color:#fff;border-bottom-color:#e8b98a}
 
-/* QR + CONTACT */
-.footer-section{padding:20px 24px;border-top:1px solid var(--border);background:var(--surface)}
-.footer-grid{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
-.qr-box{background:#fff;border-radius:10px;padding:8px;width:100px;height:100px;display:flex;align-items:center;justify-content:center}
-.qr-box img{width:100%;height:100%;image-rendering:pixelated}
-.contact-info{display:flex;flex-direction:column;gap:8px}
-.contact-item{display:flex;align-items:center;gap:8px;font-size:.78rem}
-.contact-item .icon{font-size:.9rem;width:20px;text-align:center}
-.contact-item a{color:var(--blue);text-decoration:none}
-.contact-item .label{color:var(--muted);font-size:.65rem}
+/* ---------- bottom cta ---------- */
+.cta{padding:var(--s5);border-top:1px solid var(--line);background:var(--paper-2)}
+.cta strong{
+  display:block;font-family:var(--font-display);font-size:1.28rem;font-weight:500;
+  letter-spacing:-.02em;margin-bottom:6px;color:var(--ink)
+}
+.cta p{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.copy{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line-2);font-size:11px;color:var(--muted);letter-spacing:.02em}
 
-/* BOTTOM CTA */
-.bottom-cta{text-align:center;padding:16px 24px 24px;border-top:1px solid var(--border)}
-.cta-text{font-size:.7rem;color:var(--muted);margin-bottom:6px;line-height:1.5}
-.cta-text strong{color:var(--text)}
-.copyright{font-size:.6rem;color:#444;margin-top:8px}
-.mascot{position:absolute;pointer-events:none;z-index:-1;opacity:.1}
-.mascot img{width:100%;height:auto}
-.mascot-pkg{right:-50px;top:-10px;width:200px}
-.mascot-why{left:-50px;top:0;width:200px}
-.mascot-faq{right:-40px;bottom:-10px;width:180px}
-.section{position:relative;overflow:visible}
-.section>*:not(.mascot){position:relative;z-index:1}
-.footer-section>*:not(.mascot){position:relative;z-index:1}
-@media(max-width:428px){.mascot-pkg{opacity:.05;width:120px}.mascot-why{opacity:.05;width:100px}.mascot-faq{opacity:.05;width:100px}}
+/* ---------- mascot: real, visible, at the end ---------- */
+.persona{
+  display:grid;gap:var(--s4);align-items:center;
+  padding:var(--s5);border-top:1px solid var(--line);background:var(--surface)
+}
+@media(min-width:520px){.persona{grid-template-columns:112px minmax(0,1fr);gap:var(--s5)}}
+.persona img{width:112px;justify-self:center}
+@media(max-width:519px){.persona img{width:88px}}
+.persona blockquote{
+  margin:0;font-family:var(--font-display);font-size:1.06rem;line-height:1.45;
+  letter-spacing:-.012em;color:var(--ink)
+}
+.persona cite{
+  display:block;margin-top:8px;font-style:normal;font-family:var(--font-body);
+  font-size:12px;color:var(--muted);letter-spacing:.02em
+}
 
-/* SCAN BADGE */
-.scan-badge{display:inline-flex;align-items:center;gap:4px;background:var(--green);color:#fff;padding:4px 10px;border-radius:999px;font-size:.65rem;font-weight:600;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
 </style>
+<link rel="stylesheet" href="/assets/motion.css">
 </head>
 <body>
 
-<div class="card">
+<main class="sheet">
 
-<!-- HEADER -->
-<div class="header">
-  <div class="header-badge">AUTOMATION & DEVELOPMENT SERVICES</div>
-  <h1><span>LYID</span> SERVICES</h1>
-  <p>Solusi Otomasi & Pengembangan Digital untuk Bisnis Anda</p>
-  <div class="by">by @rmndkyl | Layer Airdrop ID</div>
-</div>
+  <header class="hd">
+    <div class="hd-mark" aria-hidden="true"><img src="/Mascot-Images/MASCOT-HOLDING-PACKAGE.webp" alt="" width="210" height="210" loading="eager"></div>
+    <div class="hd-kicker">Automation &amp; Development Services</div>
+    <h1>LYID <em>Services</em></h1>
+    <p class="hd-sub">Solusi Otomasi &amp; Pengembangan Digital untuk Bisnis Anda</p>
+    <div class="hd-by">by @rmndkyl | Layer Airdrop ID</div>
+  </header>
 
-<!-- AIRDROP SCRIPTS -->
-<div class="section">
-  <div class="section-head">
-    <span class="section-icon">🤖</span>
-    <span class="section-title accent-blue">AIRDROP SCRIPTS</span>
-  </div>
-  <div class="item">
-    <div class="item-left">
-      <div class="item-name">13+ Premium Scripts</div>
-      <div class="item-desc">
-        <span class="check">Free Updates</span>
-        <span class="check">Fully Automated</span>
-        <span class="check">Full Source Code</span>
-        <span class="check">Multi-wallet Support</span>
-        <span class="check">Daily Auto-Run</span>
-        <span class="check">Proxy Rotation</span>
+  <section class="sec">
+    <div class="sec-hd"><h2>Airdrop Scripts</h2><span class="rule"></span></div>
+    <div class="feat">
+      <div>
+        <h3>19 Premium Scripts</h3>
+        <div class="tags">
+          <span class="tag">Free Updates</span>
+          <span class="tag">Fully Automated</span>
+          <span class="tag">Full Source Code</span>
+          <span class="tag">Multi-wallet Support</span>
+          <span class="tag">Daily Auto-Run</span>
+          <span class="tag">Proxy Rotation</span>
+        </div>
+      </div>
+      <div class="feat-price">
+        <div class="big big--accent">Rp 65K–150K</div>
+        <div class="sub">sekali bayar · per script</div>
+        <div class="price-pair">
+          <div class="big">Rp 300K<span style="font-size:.62em">/bln</span></div>
+          <div class="sub">langganan bulanan</div>
+        </div>
       </div>
     </div>
-    <div class="item-right">
-      <div class="item-price highlight">Rp 95K</div>
-      <div class="item-note">Bundle Hemat</div>
-      <div class="item-price" style="margin-top:4px;font-size:.75rem">Rp 200K/bln</div>
-      <div class="item-note">Subscription</div>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- CUSTOM BOT -->
-<div class="section">
-  <div class="section-head">
-    <span class="section-icon">◆</span>
-    <span class="section-title accent-purple">CUSTOM BOT DEVELOPMENT</span>
-  </div>
-  <div class="tier-grid">
-    <div class="tier">
-      <div class="tier-left">
-        <div class="tier-name">Simple Bot</div>
-        <div class="tier-desc">Telegram / Discord Basic · Fitur Standar</div>
+  <section class="sec">
+    <div class="sec-hd"><h2>Custom Bot Development</h2><span class="rule"></span></div>
+    <div class="rows">
+      <div class="row">
+        <div class="row-name">Simple Bot</div>
+        <div class="row-right"><div class="row-price">Rp 300K–800K</div><div class="row-time">2–3 hari</div></div>
+        <div class="row-desc">Telegram / Discord Basic · Fitur Standar</div>
       </div>
-      <div class="tier-right">
-        <div class="tier-price">Rp 300K - 800K</div>
-        <div class="tier-time">2-3 Days</div>
+      <div class="row">
+        <div class="row-name">Medium Bot</div>
+        <div class="row-right"><div class="row-price">Rp 1.2jt–3jt</div><div class="row-time">1–2 minggu</div></div>
+        <div class="row-desc">Payment Gateway · API Integration</div>
       </div>
-    </div>
-    <div class="tier">
-      <div class="tier-left">
-        <div class="tier-name">Medium Bot</div>
-        <div class="tier-desc">Payment Gateway · API Integration</div>
-      </div>
-      <div class="tier-right">
-        <div class="tier-price">Rp 1.2jt - 3jt</div>
-        <div class="tier-time">1-2 Weeks</div>
+      <div class="row">
+        <div class="row-name">Complex Bot</div>
+        <div class="row-right"><div class="row-price">Rp 5jt–12jt</div><div class="row-time">1–2 bulan</div></div>
+        <div class="row-desc">All Integration · Trading / Multi-Platform</div>
       </div>
     </div>
-    <div class="tier">
-      <div class="tier-left">
-        <div class="tier-name">Complex Bot</div>
-        <div class="tier-desc">All Integration · Trading / Multi-Platform</div>
-      </div>
-      <div class="tier-right">
-        <div class="tier-price">Rp 5jt - 12jt</div>
-        <div class="tier-time">1-2 Months</div>
-      </div>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- WEB DEVELOPMENT -->
-<div class="section">
-  <div class="section-head">
-    <span class="section-icon">🌐</span>
-    <span class="section-title accent-green">WEB DEVELOPMENT</span>
-  </div>
-  <p style="font-size:.7rem;color:var(--muted);margin-bottom:12px">Website Modern, Responsive & SEO Friendly</p>
-  <div class="tier-grid">
-    <div class="tier">
-      <div class="tier-left">
-        <div class="tier-name">Landing Page</div>
-        <div class="tier-desc">1-3 Halaman · Desain Premium · Mobile Responsive · SEO Basic</div>
+  <section class="sec">
+    <div class="sec-hd"><h2>Web Development</h2><span class="rule"></span></div>
+    <p class="sec-note">Website Modern, Responsive &amp; SEO Friendly</p>
+    <div class="rows">
+      <div class="row">
+        <div class="row-name">Landing Page</div>
+        <div class="row-right"><div class="row-price">Rp 500K–1.5jt</div><div class="row-time">3–7 hari</div></div>
+        <div class="row-desc">1-3 Halaman · Desain Premium · Mobile Responsive · SEO Basic</div>
       </div>
-      <div class="tier-right">
-        <div class="tier-price">Rp 500K - 1.5jt</div>
-        <div class="tier-time">3-7 Days</div>
+      <div class="row">
+        <div class="row-name">Company Profile</div>
+        <div class="row-right"><div class="row-price">Rp 2.5jt–5jt</div><div class="row-time">1–3 minggu</div></div>
+        <div class="row-desc">5-10 Halaman · Custom Design · CMS · SEO On-Page</div>
       </div>
-    </div>
-    <div class="tier">
-      <div class="tier-left">
-        <div class="tier-name">Company Profile</div>
-        <div class="tier-desc">5-10 Halaman · Custom Design · CMS · SEO On-Page</div>
+      <div class="row">
+        <div class="row-name">E-Commerce</div>
+        <div class="row-right"><div class="row-price">Rp 3.5jt–10jt</div><div class="row-time">2–4 minggu</div></div>
+        <div class="row-desc">Toko Online Lengkap · Payment Gateway · Manajemen Produk</div>
       </div>
-      <div class="tier-right">
-        <div class="tier-price">Rp 2.5jt - 5jt</div>
-        <div class="tier-time">1-3 Weeks</div>
+      <div class="row">
+        <div class="row-name">Custom Web App</div>
+        <div class="row-right"><div class="row-price">Rp 10jt–50jt+</div><div class="row-time">1–3 bulan</div></div>
+        <div class="row-desc">SaaS / Platform · Fitur Custom · API &amp; Database</div>
       </div>
     </div>
-    <div class="tier">
-      <div class="tier-left">
-        <div class="tier-name">E-Commerce</div>
-        <div class="tier-desc">Toko Online Lengkap · Payment Gateway · Manajemen Produk</div>
-      </div>
-      <div class="tier-right">
-        <div class="tier-price">Rp 3.5jt - 10jt</div>
-        <div class="tier-time">2-4 Weeks</div>
-      </div>
-    </div>
-    <div class="tier">
-      <div class="tier-left">
-        <div class="tier-name">Custom Web App</div>
-        <div class="tier-desc">SaaS / Platform · Fitur Custom · API & Database</div>
-      </div>
-      <div class="tier-right">
-        <div class="tier-price">Rp 10jt - 50jt+</div>
-        <div class="tier-time">1-3 Months</div>
-      </div>
-    </div>
-  </div>
-  <div style="margin-top:10px;text-align:center">
-    <div class="scan-badge">📸 Scan untuk Lihat Demo</div>
-    <div style="font-size:.65rem;color:var(--muted)">ralies.biz.id</div>
-  </div>
-</div>
+  </section>
 
-<!-- BUNDLES -->
-<div class="section">
-  <div class="mascot mascot-pkg"><img src="Mascot-Images/MASCOT-HOLDING-PACKAGE.webp" alt="LYID mascot holding package" loading="lazy"></div>
-  <div class="section-head">
-    <span class="section-icon">🎁</span>
-    <span class="section-title accent-gold">PAKET HEMAT</span>
-  </div>
-  <div class="bundle">
-    <div class="bundle-left">
-      <div class="bundle-name">Crypto Business</div>
-      <div class="bundle-desc">3 Scripts + Landing Page + Telegram Bot</div>
+  <section class="sec">
+    <div class="sec-hd"><h2>Paket Hemat</h2><span class="rule"></span></div>
+    <div class="bundles">
+      <div class="bundle m-lift">
+        <div class="bundle-name">Crypto Business</div>
+        <div class="bundle-right"><div class="bundle-price">Rp 2.5jt</div><span class="save">HEMAT 1.3jt</span></div>
+        <div class="bundle-desc">3 Scripts + Landing Page + Telegram Bot</div>
+      </div>
+      <div class="bundle m-lift">
+        <div class="bundle-name">E-Commerce Complete</div>
+        <div class="bundle-right"><div class="bundle-price">Rp 3.5jt</div><span class="save">HEMAT 2jt</span></div>
+        <div class="bundle-desc">Toko Online + WhatsApp Bot + IG Bot</div>
+      </div>
+      <div class="bundle m-lift">
+        <div class="bundle-name">Startup Package</div>
+        <div class="bundle-right"><div class="bundle-price">Rp 4jt</div><span class="save">HEMAT 2jt</span></div>
+        <div class="bundle-desc">6 Bot Medium + Website + Hosting</div>
+      </div>
     </div>
-    <div class="bundle-right">
-      <div class="bundle-price">Rp 2.5jt</div>
-      <div class="bundle-save">HEMAT 1.3jt</div>
-    </div>
-  </div>
-  <div class="bundle">
-    <div class="bundle-left">
-      <div class="bundle-name">E-Commerce Complete</div>
-      <div class="bundle-desc">Toko Online + WhatsApp Bot + IG Bot</div>
-    </div>
-    <div class="bundle-right">
-      <div class="bundle-price">Rp 3.5jt</div>
-      <div class="bundle-save">HEMAT 2jt</div>
-    </div>
-  </div>
-  <div class="bundle">
-    <div class="bundle-left">
-      <div class="bundle-name">Startup Package</div>
-      <div class="bundle-desc">6 Bot Medium + Website + Hosting</div>
-    </div>
-    <div class="bundle-right">
-      <div class="bundle-price">Rp 4jt</div>
-      <div class="bundle-save">HEMAT 2jt</div>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- WHY CHOOSE ME -->
-<div class="section">
-  <div class="mascot mascot-why"><img src="Mascot-Images/MASCOT-CONFIDENT-STANDING.webp" alt="LYID mascot confident" loading="lazy"></div>
-  <div class="section-head">
-    <span class="section-icon">⭐</span>
-    <span class="section-title accent-pink">WHY CHOOSE ME?</span>
-  </div>
-  <div class="why-grid">
-    <div class="why-item"><span class="icon">✓</span> Harga Terjangkau</div>
-    <div class="why-item"><span class="icon">✓</span> Full Source Code</div>
-    <div class="why-item"><span class="icon">✓</span> Dokumentasi Lengkap</div>
-    <div class="why-item"><span class="icon">✓</span> Support After Sales</div>
-    <div class="why-item"><span class="icon">✓</span> Fast Response</div>
-    <div class="why-item"><span class="icon">✓</span> Portfolio Terbukti</div>
-    <div class="why-item"><span class="icon">✓</span> Flexible Payment</div>
-  </div>
-</div>
+  <section class="sec">
+    <div class="sec-hd"><h2>Why Choose Me</h2><span class="rule"></span></div>
+    <ul class="why">
+      <li>Harga Terjangkau</li>
+      <li>Full Source Code</li>
+      <li>Dokumentasi Lengkap</li>
+      <li>Support After Sales</li>
+      <li>Fast Response</li>
+      <li>Portfolio Terbukti</li>
+      <li>Flexible Payment</li>
+    </ul>
+  </section>
 
-<!-- FOOTER: QR + CONTACT -->
-<div class="footer-section" style="position:relative;overflow:visible">
-  <div class="mascot mascot-faq"><img src="Mascot-Images/MASCOT-THINKING.webp" alt="LYID mascot thinking" loading="lazy"></div>
-  <div class="footer-grid">
+  <section class="persona">
+    <img src="/Mascot-Images/MASCOT-CONFIDENT-STANDING.webp" alt="Maskot LYID" width="112" height="112" loading="lazy">
     <div>
-      <div class="scan-badge">📸 Scan QR</div>
-      <div class="qr-box">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://ralies.biz.id&bgcolor=ffffff&color=09090b" alt="QR Code Portfolio">
-      </div>
+      <blockquote>Semua harga di atas sudah termasuk source code dan dokumentasi. Nggak ada biaya tersembunyi.</blockquote>
+      <cite>— LYID Services</cite>
     </div>
-    <div class="contact-info">
-      <div style="font-size:.8rem;font-weight:700;margin-bottom:4px">Kontak & Portofolio</div>
-      <div class="contact-item">
-        <span class="icon">💬</span>
-        <div><a href="https://wa.me/6287897299985">+62 878-9729-9985</a><div class="label">WhatsApp</div></div>
+  </section>
+
+  <section class="contact">
+    <h2>Kontak &amp; Portofolio</h2>
+    <div class="contact-grid">
+      <div class="qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data=https://ralies.biz.id&amp;bgcolor=ffffff&amp;color=251c16" alt="QR code menuju ralies.biz.id" width="124" height="124">
       </div>
-      <div class="contact-item">
-        <span class="icon">✈️</span>
-        <div><a href="https://t.me/rmndkyl">@rmndkyl</a><div class="label">Telegram</div></div>
-      </div>
-      <div class="contact-item">
-        <span class="icon">📢</span>
-        <div><a href="https://t.me/layerairdrop">@layerairdrop</a><div class="label">Channel</div></div>
-      </div>
-      <div class="contact-item">
-        <span class="icon">💻</span>
-        <div><a href="https://github.com/rmndkyl/lyid-scripts">github.com/rmndkyl</a><div class="label">GitHub</div></div>
-      </div>
-      <div class="contact-item">
-        <span class="icon">🌐</span>
-        <div><a href="https://ralies.biz.id">ralies.biz.id</a><div class="label">Web Portfolio</div></div>
-      </div>
+      <ul>
+        <li><span class="k">WhatsApp</span><a href="https://wa.me/6287897299985">+62 878-9729-9985</a></li>
+        <li><span class="k">Telegram</span><a href="https://t.me/rmndkyl">@rmndkyl</a></li>
+        <li><span class="k">Channel</span><a href="https://t.me/layerairdrop">@layerairdrop</a></li>
+        <li><span class="k">GitHub</span><a href="https://github.com/rmndkyl/lyid-scripts">github.com/rmndkyl</a></li>
+        <li><span class="k">Website</span><a href="https://ralies.biz.id">ralies.biz.id</a></li>
+      </ul>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- BOTTOM CTA -->
-<div class="bottom-cta">
-  <div class="cta-text">
-    <strong>START YOUR PROJECT NOW!</strong><br>
-    Konsultasi Gratis · DP 50% untuk Mulai Proyek · Garansi Bug Fixing · Pengerjaan Cepat & Aman
-  </div>
-  <div class="copyright">LAYER AIRDROP ID © 2024 — All Rights Reserved</div>
-</div>
+  <section class="cta">
+    <strong>Start Your Project Now</strong>
+    <p>Konsultasi Gratis · DP 50% untuk Mulai Proyek · Garansi Bug Fixing · Pengerjaan Cepat &amp; Aman</p>
+    <div class="copy">Layer Airdrop ID © 2026 — All Rights Reserved</div>
+  </section>
 
-</div>
+</main>
 
 </body>
 </html>

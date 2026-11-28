@@ -1,0 +1,132 @@
+/* LYID motion layer — Tanah Liat
+ * Decided 2026-11-28 by council (Rams + Meadows + Taleb), verdict: CSS-first, no runtime library.
+ * Rationale: the old .rise pattern shipped CSS + IntersectionObserver but was applied to
+ * ZERO elements on 5 pages, and the site had 0 @keyframes. Adding a library would have
+ * dressed up dead code. See ~/LYID-BOTS/_decisions/LEDGER.md.
+ *
+ * CONTRACT — every rule below must degrade to "static but fully visible":
+ *   1. Nothing sets opacity:0 as a base state. If a browser lacks a feature, it shows content.
+ *   2. JS is never required. No script ships with this file.
+ *   3. prefers-reduced-motion wins over everything.
+ *   4. Only transform and opacity animate. Never width/height/top/left/margin/padding.
+ *
+ * Reuse: <link rel="stylesheet" href="/assets/motion.css"> in <head>, then add
+ *   .m-rise        one reveal per section (heads only — not every card)
+ *   .m-lift        card hover lift (border + 3px rise)
+ *   .m-progress    reading-progress bar child of a position:relative wrapper
+ */
+
+:root{
+  /* timing canon: 3 buckets, exits ~70% of enters */
+  --dur-micro:120ms;   /* press, toggle tick, colour shift        */
+  --dur-short:220ms;   /* hover lift, small state change          */
+  --dur-long:420ms;    /* modal, accordion, larger content shift  */
+
+  --ease-out:cubic-bezier(.16,1,.3,1);      /* entering — decelerate into place */
+  --ease-in:cubic-bezier(.7,0,.84,0);       /* exiting  — accelerate away       */
+  --ease-in-out:cubic-bezier(.65,0,.35,1);  /* state toggles                    */
+}
+
+/* ------------------------------------------------------------------ *
+ * 1. Cross-document page transitions (2 lines, huge perceived win)
+ *    Chrome 126+ / Safari 18.2+ fade between pages. Firefox ignores it
+ *    and navigates normally — no fallback needed, nothing breaks.
+ * ------------------------------------------------------------------ */
+@view-transition{ navigation:auto; }
+
+@media (prefers-reduced-motion: no-preference){
+  ::view-transition-old(root),
+  ::view-transition-new(root){ animation-duration:var(--dur-short); }
+}
+
+/* ------------------------------------------------------------------ *
+ * 2. One reveal per section, scroll-linked, CSS only.
+ *    Guarded by @supports: browsers without view() timelines simply
+ *    never see a hidden state, so content is visible immediately.
+ *    application is deliberately narrow (.m-rise on section heads only).
+ * ------------------------------------------------------------------ */
+@keyframes m-rise-in{
+  from{ opacity:0; transform:translate3d(0,14px,0); }
+  to  { opacity:1; transform:none; }
+}
+
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .m-rise{
+      animation:m-rise-in linear both;
+      animation-timeline:view();
+      /* `entry` is proportional to the ELEMENT's own height: for a 50px heading
+       * `entry 8% -> 55%` is only ~24px of scroll and the reveal is imperceptible.
+       * `cover` spans the element's full travel through the viewport (~viewport
+       * height + element), so 12% -> 42% gives ~290px of scroll at 900px tall —
+       * enough for the eye to register the movement. Measured, not guessed. */
+      animation-range:cover 12% cover 42%;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 3. Interaction polish — one signal per element, never stacked
+ * ------------------------------------------------------------------ */
+
+/* press feedback: fast in, quick out. Only where a transform is safe. */
+@media (hover:hover) and (prefers-reduced-motion: no-preference){
+  .m-lift{
+    transition:transform var(--dur-short) var(--ease-out),
+               border-color var(--dur-short) var(--ease-out),
+               box-shadow var(--dur-short) var(--ease-out);
+  }
+  .m-lift:hover{
+    transform:translateY(-3px);
+    border-color:var(--line-2, #d3c2b1);
+    box-shadow:0 14px 30px -18px rgba(63,42,28,.34);
+  }
+  .m-lift:active{
+    transform:translateY(-1px);
+    transition-duration:var(--dur-micro);
+  }
+}
+
+/* nav + footer link underline that grows from the left on hover.
+   drawn with a background-size transition so no layout moves. */
+.m-underline{
+  background-image:linear-gradient(var(--accent, #a35433), var(--accent, #a35433));
+  background-repeat:no-repeat;
+  background-position:0 100%;
+  background-size:0% 1px;
+  transition:background-size var(--dur-short) var(--ease-out),
+             color var(--dur-short) var(--ease-out);
+}
+.m-underline:hover{ background-size:100% 1px; }
+
+/* ------------------------------------------------------------------ *
+ * 4. Reading progress — long pages only, scroll-driven, zero JS
+ * ------------------------------------------------------------------ */
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion: no-preference){
+    .m-progress-wrap{ position:sticky; top:0; z-index:90; height:2px; }
+    .m-progress{
+      height:2px; transform-origin:0 50%;
+      background:var(--accent, #a35433);
+      animation:m-progress-grow linear both;
+      animation-timeline:scroll(root block);
+    }
+    @keyframes m-progress-grow{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 5. Reduced motion is a first-class state, not an afterthought.
+ *    Collapse everything to a near-instant opacity change; keep the
+ *    functional state changes (colour, border) intact.
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  /* explicit safety net: no reveal rule may leave anything invisible */
+  .m-rise{ opacity:1 !important; transform:none !important; }
+}

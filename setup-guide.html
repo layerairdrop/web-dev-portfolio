@@ -215,6 +215,7 @@ code{font-family:var(--font-mono);font-size:.94em;background:var(--paper-2);
     transition-duration:.01ms !important;scroll-behavior:auto !important}
 }
 </style>
+<link rel="stylesheet" href="/assets/motion.css">
 </head>
 <body>
 <a href="#main" class="skip">Langsung ke konten</a>
@@ -226,17 +227,18 @@ code{font-family:var(--font-mono);font-size:.94em;background:var(--paper-2);
       <span>LYID<small>Setup Guide</small></span>
     </a>
     <div class="nav-links">
-      <a href="#step-1">Download</a>
-      <a href="#step-2">Install</a>
-      <a href="#step-3">Configure</a>
-      <a href="#step-4">Run</a>
-      <a href="#step-5">Verify</a>
+      <a href="#step-1" class="m-underline">Download</a>
+      <a href="#step-2" class="m-underline">Install</a>
+      <a href="#step-3" class="m-underline">Configure</a>
+      <a href="#step-4" class="m-underline">Run</a>
+      <a href="#step-5" class="m-underline">Verify</a>
     </div>
     <a href="/lyid-scripts.html" class="nav-cta">Daftar Bot</a>
   </div>
 </nav>
 
 <main id="main">
+<div class="m-progress-wrap" aria-hidden="true"><div class="m-progress"></div></div>
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -270,7 +272,7 @@ code{font-family:var(--font-mono);font-size:.94em;background:var(--paper-2);
 <div class="wrap steps">
 
   <section class="step" id="step-1">
-    <div class="step-head">
+    <div class="step-head m-rise">
       <span class="step-n" aria-hidden="true">1</span>
       <h2>Download &amp; Extract</h2>
     </div>
@@ -287,7 +289,7 @@ code{font-family:var(--font-mono);font-size:.94em;background:var(--paper-2);
   </section>
 
   <section class="step" id="step-2">
-    <div class="step-head">
+    <div class="step-head m-rise">
       <span class="step-n" aria-hidden="true">2</span>
       <h2>Install Dependencies</h2>
     </div>
@@ -306,7 +308,7 @@ npm install</pre>
   </section>
 
   <section class="step" id="step-3">
-    <div class="step-head">
+    <div class="step-head m-rise">
       <span class="step-n" aria-hidden="true">3</span>
       <h2>Configure</h2>
     </div>
@@ -327,7 +329,7 @@ npm install</pre>
   </section>
 
   <section class="step" id="step-4">
-    <div class="step-head">
+    <div class="step-head m-rise">
       <span class="step-n" aria-hidden="true">4</span>
       <h2>Run Bot</h2>
     </div>
@@ -350,7 +352,7 @@ pm2 restart my-bot  # restart jika error</pre>
   </section>
 
   <section class="step" id="step-5">
-    <div class="step-head">
+    <div class="step-head m-rise">
       <span class="step-n" aria-hidden="true">5</span>
       <h2>Verify &amp; Monitor</h2>
     </div>
