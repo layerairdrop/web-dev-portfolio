@@ -6,14 +6,14 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 
 ---
 
-## Status: 5 dari 13 halaman selesai
+## Status: 6 dari 13 halaman selesai
 
 | Halaman | Palet | Status | Audit |
 |---|---|---|---|
 | `index.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, motion |
 | `pricing-card.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, motion |
 | `lyid-scripts.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, motion |
-| `lyid-academic.html` | lama | ⬜ belum | 0 gambar, 14 emoji |
+| `lyid-academic.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, motion, testimoni palsu dibuang |
 | `order.html` | lama | ⬜ belum | form order |
 | `order-academic.html` | lama | ⬜ belum | form order akademik |
 | `blog.html` | lama | ⬜ belum | 10 artikel |
@@ -187,6 +187,24 @@ Token: `--dur-micro:120ms` · `--dur-short:220ms` · `--dur-long:420ms` ·
 - `index.html`: burger di-flex-shrink jadi **15px** di 320px dan terdorong 7px keluar viewport oleh CTA → `.nav-cta` disembunyikan di bawah 460px + `flex:0 0 auto` pada burger.
 - `index.html`: brand 39px, nav link 41px, footer link 29px lebar → semua 44px.
 - `pricing-card.html`: link kontak 23px tinggi → 44px; `.hd`/`.sheet` `overflow:hidden` → `clip` (hidden membuat scroll container palsu).
+
+---
+
+## Catatan halaman selesai — `lyid-academic.html` (28 Nov 2026)
+
+Bukan sekadar ganti palet: halaman ini punya **testimoni palsu** dan struktur yang salah untuk isinya.
+
+**Yang diubah:**
+- Palet Tanah Liat. 21 nilai warna turun jadi satu aksen. 3 gradient + 1 `@keyframes pulse` infinite hilang.
+- **Makrostruktur baru: Tariff Sheet (baris bertarif), bukan grid kartu.** Isinya menu 8 layanan dengan harga — grid kartu ikon memaksa mata memindai 7 kotak untuk membandingkan harga. Baris tabel lebih cepat dibaca dan tidak mengulang pola `index`/`company`.
+- 17 emoji dibuang: ikon layanan → teks, `☰` → burger CSS, `←`/`↗` → teks, `◆`/`•` → garis CSS.
+- Tabel surcharge tadinya `display:block; overflow-x:auto` (scroll tersembunyi untuk tabel 2 kolom!). Sekarang tabel sungguhan.
+- Kartu paket skripsi **tidak punya CTA sama sekali** — ditambah 3 tombol ke WhatsApp yang sama dengan deep-link yang sudah ada.
+
+**Bug konten yang DILAPORKAN, bukan diam-diam diubah:**
+Blok testimoni menampilkan kutipan `"Alhamdulillah skripsi selesai tepat waktu..."` yang diatribusikan ke pelanggan, dengan label kecil `— Contoh testimoni (placeholder)`. Itu karangan yang dipajang seperti ulasan asli. Diganti dengan notice jujur yang menyatakan belum ada testimoni. **Satu-satunya teks yang hilang dari halaman** dibanding backup adalah kutipan itu — semua harga (12/12) dan 10 link WhatsApp identik.
+
+**Verifikasi:** 7 lebar `overflow=0 fails=0`, `smallTap=0`. Production md5 `7edd476674130f8adc46c5092ca042b7` == local.
 
 ---
 

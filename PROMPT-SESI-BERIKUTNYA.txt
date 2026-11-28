@@ -1,0 +1,61 @@
+LANJUT REDESIGN ralies.biz.id — SESI BARU
+
+BACA DULU: C:/Users/raman/LYID-BOTS/web-dev-portfolio/HANDOFF.md
+(design system Tanah Liat, aturan anti-slop, cara pakai maskot, motion system,
+alat audit contrast.js + pitfall-nya, status per halaman)
+
+SUDAH LIVE (6/13): index, pricing-card, lyid-scripts, setup-guide, company, lyid-academic
+SISA 7: order.html, order-academic.html, blog.html, case-studies.html,
+        community.html, waitlist.html, mini-app.html
+
+KERJAKAN SESI INI — urutan ini, kerjakan semuanya sampai deploy:
+
+1. order.html + order-academic.html  (dua form order — PALING PENTING, ini jalur uang)
+   - Form input harus punya semua 8 state: default/hover/focus/active/disabled/loading/error/success
+   - Label + input + pesan error yang terbaca, bukan cuma border merah
+   - Validasi harus jelas: apa yang salah, kenapa, cara perbaikinya
+   - Cek: setelah submit berhasil, ke mana datanya pergi? Kalau cuma mailto/WA,
+     pastikan teksnya jujur dan tidak berpura-pura ada backend.
+
+2. community.html + case-studies.html  (halaman bukti sosial)
+   - ATURAN KERAS: jangan karang testimoni, angka, atau nama klien.
+     Halaman lyid-academic sudah membuang satu testimoni palsu — jangan ulangi.
+     Kalau belum ada data nyata, tulis placeholder jujur atau ubah strukturnya.
+
+3. blog.html (10 artikel) + waitlist.html + mini-app.html
+   - mini-app: 0 media query, kemungkinan rusak total di mobile
+   - waitlist: 1 layar penuh, form email
+
+ALUR WAJIB PER HALAMAN (dari HANDOFF.md):
+1. Backup → _backup-2026-11-28-p0/<nama>.pre-redesign.html
+2. Tulis ulang pakai token Tanah Liat dari index.html, JANGAN buat token baru
+3. Link /assets/motion.css + pakai .m-rise (judul section saja) / .m-lift (kartu)
+4. Audit 7 lebar 320/375/390/414/768/1024/1440 → wajib overflow=0 fails=0 smallTap=0
+   WAJIB: unset PLAYWRIGHT_BROWSERS_PATH dulu, dan JANGAN pipe output ke tail
+   (exit code jadi milik tail, crash tersamarkan) — redirect ke log, cek file JSON-nya
+5. Verifikasi copy + harga VERBATIM vs backup. Harga TIDAK boleh berubah.
+6. Screenshot 390 + 1440, cek pakai vision_analyze
+7. vercel --prod --yes, verifikasi md5 production == local + audit live
+8. Update tabel status HANDOFF.md
+
+ATURAN:
+- Zero deletion. File lama ke _backup-<tanggal>/
+- Kalau ketemu bug konten (copy template nyasar, testimoni palsu, harga antar-halaman
+  tidak konsisten), LAPORKAN — jangan ubah sendiri kecuali jelas-jelas palsu/berbahaya
+- Bahasa Indonesia untuk obrolan, konten web tetap Indonesia
+- Lapor dengan bukti angka + screenshot, bukan klaim
+
+CATATAN TEKNIS YANG SUDAH TERBUKTI (jangan diulang):
+- Jangan tulis hex/nama nilai terlarang di komentar CSS — grep anti-slop akan
+  melaporkan file bersih sebagai gagal. Deskripsikan pakai kata.
+- Jangan recycle tombol bertema gelap (.btn--line) di atas kertas terang → kontras 1.06:1
+- Hitbox 44px yang tidak terlihat tetap terbaca sebagai target kecil → beri border/bg
+- overflow:hidden pada kontainer dekoratif bikin scroll container palsu → pakai clip
+- Jangan pakai transition:all, gradient, emoji ikon, text-align:center untuk section
+- Motion yang sudah ada bisa dead code: cek class benar-benar dipakai di markup
+
+KALAU BUTUH KEPUTUSAN: pakai skill council-deliberation, ambil keputusan akhirnya
+sendiri, jangan tanya user. Kecuali soal uang/harga/copy publik → laporkan dulu.
+
+Kalau semua 7 halaman selesai: 13/13. Setelah itu baru pertimbangkan
+sitemap.xml (5 stub redirect masih ada) dan testimoni asli kalau user punya.
