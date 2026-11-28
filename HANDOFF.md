@@ -1,0 +1,164 @@
+# HANDOFF — Redesign ralies.biz.id (lanjutan sesi baru)
+
+Terakhir diupdate: 28 Nov 2026
+Repo: `C:/Users/raman/LYID-BOTS/web-dev-portfolio/`
+Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfolio`)
+
+---
+
+## Status: 2 dari 13 halaman selesai
+
+| Halaman | Palet | Status | Audit |
+|---|---|---|---|
+| `index.html` | Tanah Liat | ✅ LIVE | 8 lebar, 0 overflow, 0 kontras gagal |
+| `pricing-card.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal |
+| `lyid-scripts.html` | lama (blue/purple) | ⬜ belum | 19 tabel bot, produk utama |
+| `lyid-academic.html` | lama | ⬜ belum | 0 gambar, 14 emoji |
+| `order.html` | lama | ⬜ belum | form order |
+| `order-academic.html` | lama | ⬜ belum | form order akademik |
+| `blog.html` | lama | ⬜ belum | 10 artikel |
+| `case-studies.html` | lama | ⬜ belum | 3 case study |
+| `community.html` | lama | ⬜ belum | stats |
+| `company.html` | lama | ⬜ belum | 12× #3b82f6 — paling biru |
+| `setup-guide.html` | lama | ⬜ belum | panduan bot |
+| `waitlist.html` | lama | ⬜ belum | 1 layar penuh |
+| `mini-app.html` | lama | ⬜ belum | 0 media query |
+| `04-toko-online.html` | setengah warm | ⚠️ P0 fixed, copy masih template restoran |
+
+---
+
+## Design system yang WAJIB dipakai (jangan bikin token baru)
+
+Palet **Tanah Liat** — OKLCH, satu aksen saja:
+
+```css
+--paper:#fcf5ef;      /* oklch(.974 .011 68) */
+--paper-2:#f7ece1;
+--surface:#fefaf7;
+--line:#e4d8cb;  --line-2:#d3c2b1;
+--ink:#251c16;        /* 15.5:1 di paper */
+--ink-2:#5a4f48;      /* 7.35:1 */
+--muted:#6c635d;      /* 5.43:1 */
+--accent:#a35433;     /* 5.02:1 — terakota */
+--accent-d:#863f25;
+--accent-wash:#f6e7dc;
+```
+
+Font: **Newsreader** 500 (display, `letter-spacing:-.018em`) + **Instrument Sans** 400/500/600 (body).
+Skala 4pt: `--s1:4 --s2:8 --s3:12 --s4:16 --s5:24 --s6:32 --s7:48 --s8:64`.
+`--ease:cubic-bezier(.16,1,.3,1)`.
+
+Ambil token langsung dari `<style>` di `index.html` (paling lengkap) atau `pricing-card.html`.
+
+---
+
+## Aturan anti-slop (semua TERVERIFIKASI 0 di 2 halaman selesai)
+
+| Gate | Target |
+|---|---|
+| `background-clip:text` | 0 |
+| `linear-gradient` / `radial-gradient` / `conic-gradient` | 0 |
+| Glow shadow biru/ungu | 0 |
+| Emoji sebagai ikon | 0 |
+| `text-align:center` untuk section | 0 |
+| `transition:all` | 0 |
+| Hex `#3b82f6` / `#8b5cf6` / `#22c55e` / `#06b6d4` | 0 |
+| Font < 13px untuk body | hindari |
+| Tap target | ≥44px |
+
+---
+
+## Maskot — temuan penting
+
+10 maskot PNG transparan di `Mascot-Images/` (semua `colortype=6`, alpha asli).
+Semua sudah punya `.webp` — **`MASCOT-WAVING.webp` baru dibuat sesi ini** (sebelumnya hanya PNG 279KB).
+
+Biru neon `#006CFF`–`#18CFFF` + ungu `#7B20FF` + pink `#E329FF`. **Sudah diuji di atas kertas Tanah Liat**: tidak bentrok — kebetulan biru komplementer dengan terakota, dan outline hitam tebal menjaga bentuk. Yang paling "berat": `HOLDING-SHIELD` dan `HOLDING-PACKAGE` (prop gelap besar).
+
+**Cara pakai yang benar** (bukan `opacity:.12` seperti versi lama):
+- Di header gelap: ukuran 118–172px, `position:absolute` bottom-right, teks diberi `max-width:calc(100% - 104px)` supaya tidak tabrakan
+- Di section terang: tampil penuh 88–112px sebagai elemen nyata (lihat `.persona` di pricing-card)
+
+Aset lain di `C:/Users/raman/Downloads/_IMAGES/LYID/`: banner OG (`lyid og v2.jpg`, `lyid og github2.png`), logo grup, foto profil berlogo. Banner OG-nya **cool-toned / synthwave** — tidak cocok untuk palet Tanah Liat tanpa recolour; jangan dipakai sebagai visual halaman.
+
+---
+
+## Perbaikan P0 yang sudah selesai (jangan diulang)
+
+1. `04-toko-online.html` — 30 rule teks putih di halaman krem (1.03:1) → 0 fail
+2. `order.html` — img maskot 400px di box 140px → overflow 246px@768 → 0
+3. `--muted #71717a` (3.67:1) → `#9a9aa5` (6.36:1) di 13 halaman
+4. Putih di `--blue` (3.68:1) → ink `#0b1220` (5.09:1), gradient tombol → solid
+5. `.stat-val` `text-fill:transparent` di kotak biru → angka tak terlihat → fixed
+6. Overlay hero menutupi tombol (`lyid-scripts`) → z-index fixed
+
+---
+
+## Alat audit yang WAJIB dipakai
+
+Semua di `C:/Users/raman/AppData/Local/hermes/cache/scratch/ralies-audit/`
+
+**`contrast.js`** — pemeriksa kontras sejati. Sembunyikan semua glyph → screenshot → sampling warna piksel latar asli di tengah tiap elemen teks → hitung WCAG. Ini menangani gradient/foto yang tidak terbaca oleh pemeriksa berbasis CSS.
+
+```bash
+cd /c/Users/raman/AppData/Local/hermes/cache/scratch/ralies-audit
+unset PLAYWRIGHT_BROWSERS_PATH
+PAGES=lyid-scripts.html PREFIX=X WIDTHS=320,375,390,414,768,1024,1440 \
+NODE_PATH="C:/Users/raman/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules" node contrast.js
+```
+
+Untuk production tambahkan `BASE="https://www.ralies.biz.id/"`.
+
+**Pitfall yang sudah kena:**
+- `PLAYWRIGHT_BROWSERS_PATH` env Hermes menunjuk folder yang tidak ada → **wajib `unset`**
+- Sampling di tepi elemen pill (radius 999px) menghasilkan kontras palsu → sampler sudah diperbaiki ke titik tengah
+- `background-clip:text` + `-webkit-text-fill-color:transparent` di atas kotak solid = teks tidak terlihat. Kalau mengganti gradient jadi warna solid, **hapus juga `text-fill:transparent`**
+
+**Server lokal**: `python -m http.server 8899` dari root repo (background).
+
+---
+
+## Alur kerja per halaman
+
+1. Baca halaman + hitung inventaris (emoji, gradient, font size <1rem, hex unik)
+2. Backup ke `_backup-2026-11-28-p0/<nama>.pre-redesign.html`
+3. Tulis ulang pakai token Tanah Liat + 1 aksen
+4. Ganti emoji → teks atau bentuk CSS (✓ jadi pseudo-element border-rotate)
+5. Maskot: tampilkan nyata, jangan `opacity:.12`
+6. `node contrast.js` di 7 lebar → harus `overflow=0 fails=0`
+7. Verifikasi copy & harga **verbatim** vs backup (script di bawah)
+8. Screenshot → cek visual (vision_analyze)
+9. Deploy + verifikasi production (md5 match + audit live)
+
+**Verifikasi copy/harga** (wajib, karena user melarang ubah copy/harga tanpa konfirmasi):
+
+```python
+import re, os, html
+def norm(t):
+    t=re.sub(r'<style.*?</style>','',t,flags=re.S)
+    t=re.sub(r'<script.*?</script>','',t,flags=re.S)
+    t=re.sub(r'<[^>]+>',' ',t)
+    return " ".join(html.unescape(t).split())
+old=norm(open(BACKUP).read()); new=norm(open(LIVE_LOCAL).read())
+# normalise dash variant sebelum banding harga
+```
+
+---
+
+## Aturan user yang tidak boleh dilanggar
+
+- **Copy & harga tidak boleh diubah tanpa konfirmasi.** Harga di `mini-app.html` + `pricing-card.html` sudah final (Rp 80K→120K, 65K→100K, 95K→150K, 200K→300K/bln) — jangan diubah lagi.
+- **Zero deletion** — file lama ke `_backup-<tanggal>/`, jangan hapus.
+- Preview dulu sebelum commit perubahan visual.
+- Deploy hanya setelah audit bersih + user setuju.
+- Lapor dengan bukti (screenshot + angka), bukan klaim.
+- Bahasa Indonesia untuk obrolan; konten web tetap Indonesia.
+
+---
+
+## Catatan konten yang belum dibereskan
+
+- `04-toko-online.html` masih copy restoran untuk toko batik: "Reservasi Meja", "booking meja untuk makan di tempat", "catering", `alt="Rendang"`, `alt="Soto"`, "Google Maps Embed Placeholder". **Butuh keputusan user** — jangan diubah sendiri.
+- Demo `sites/properti-premium/` juga kena bug yang sama (tombol "Reservasi Meja" di situs properti) — sekarang kelihatan besar di hero index.
+- 5 stub redirect (`all-demos`, `bot-scripts`, `harga`, `portofolio`, `proses`) masih ada di sitemap.
+- Belum ada testimonial/trust signal nyata — jangan dikarang.
