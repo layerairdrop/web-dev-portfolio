@@ -6,7 +6,7 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 
 ---
 
-## Status: 13 dari 13 halaman selesai
+## Status: 13 halaman utama selesai + 12 demo `sites/` selesai (28 Nov 2026)
 
 | Halaman | Palet | Status | Audit |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 | `waitlist.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, **muat 1 layar di 6 viewport** |
 | `mini-app.html` | Tanah Liat | ✅ LIVE | 7 lebar (280-1440), 0 overflow, 0 kontras gagal, 0 tap <44px, **0 media query** |
 | `04-toko-online.html` | setengah warm | ⚠️ P0 fixed, copy masih template restoran |
+| 12 demo `sites/` | lihat bagian bawah | ✅ LIVE, 0 fails di 4 lebar + live |
 
 ---
 
@@ -396,44 +397,130 @@ old=norm(open(BACKUP).read()); new=norm(open(LIVE_LOCAL).read())
 
 ---
 
-## Sisa pekerjaan: 13 demo di `sites/` (diukur 28 Nov 2026)
+## Demo di `sites/` — SELESAI 28 Nov 2026 (12 demo + 5 sub-halaman)
 
-Ini pekerjaan berikutnya. Angka di bawah = **jumlah elemen teks yang gagal WCAG AA** dari
-`contrast.js` (sampling piksel latar asli), diukur 320/390/768/1440. `overflow=0` di semua.
+Angka = jumlah elemen teks gagal WCAG AA dari `contrast.js` (sampling piksel latar asli),
+diukur 320/390/768/1440. Semua **overflow=0**. Kolom md5 = production == local, diverifikasi
+`curl | md5sum` setelah `vercel --prod`.
 
-| Prioritas | Demo | fails | Masalah utama |
+| Demo | fails SEBELUM | fails SESUDAH | md5 production |
 |---|---|---|---|
-| **P1** | `05-crypto-web3` | **61-66** | 14 gradient, 15 emoji ikon, teks putih di latar terang |
-| **P1** | `02-startup` | **59-63** | 8 gradient, `background-clip:text` ×3, blob dekoratif |
-| **P1** | `06-klinik` | **58-59** | 23 emoji (termasuk ⭐⭐⭐⭐⭐ dan 🟢), 153 elemen teks, `btn-primary` di latar putih 1.06:1 |
-| **P2** | `07-wedding` | **35-38** | 16 emoji, hero foto tanpa scrim |
-| **P2** | `03-creative-agency` | **13-24** | 13 gradient; override massal justru memperburuk, sudah di-revert |
-| **P3** | `01-restoran` | **13-14** | sisa setelah repair; butuh sentuhan per-elemen |
-| **P3** | properti / grand-hotel / hukum-pratama / edu-academy / yayasan-harapan | **13-14** | keluarga template yang sama |
-| **selesai** | `04-toko-online` | **0** | sudah bersih (copy + tema) |
-| **belum diaudit** | `maju-bersama` | ? | tidak punya `<style>` (CSS inline/eksternal) — skrip repair tidak menyentuh, perlu cara lain. 24 smallTap, 28 emoji |
+| `05-crypto-web3` | 61/61/61/66 | **0** | `aa8a9fb10fc1fc0ce45d4c382cbd98a7` |
+| `02-startup` | 59/59/59/63 | **0** | `54b37cea10dd4e0df668617ac0b68b57` |
+| `06-klinik` | 59/59/58/59 | **0** | `c86dfee45780d1691112b6f3ca1bd2e8` |
+| `07-wedding` | 38/38/37/35 | **0** | `78dc5e7aef7a4b000ecc55940ef3f47d` |
+| `03-creative-agency` | 13-24 | **0** | `af742ee794cb0cab56713e76539e000a` |
+| `01-restoran` | 14 | **0** | `0d43baf00b23d6d11b806e4c2b5db919` |
+| `properti-premium/` | 14 | **0** | `84afc665a72433a7d9322a6f5af71214` |
+| `grand-hotel/` | 14 | **0** | `d26d26838fc366ad637c2805ef1b4873` |
+| `hukum-pratama/` | 14 | **0** | `e425203de4b0df61e4dd5ab2dc4baa94` |
+| `edu-academy/` | 14 | **0** | `4108b4aed9471421ff1ad3f1b2570e8e` |
+| `yayasan-harapan/` | 13 | **0** | `e9dd30ca9882f309c8ab0cbe3ac57f62` |
+| `maju-bersama/` | 23 + 24 smallTap | **0 + 0** | `456122c763b0db8cfcd8b6c0ffa2db6f` |
+| `04-toko-online` | 0 | **0** (tidak disentuh) | (sudah live) |
 
-**Temuan struktural:** `properti-premium`, `edu-academy`, `yayasan-harapan`, `grand-hotel`,
-`hukum-pratama` punya blok `<style>` **byte-identik** (md5 `4544fe2d…`, kecuali properti
-`e347e422…`). Jadi 5 "demo berbeda" sebenarnya satu template dengan teks berbeda — mata
-pengunjung akan melihat pengulangan. Kalau mau dirapikan, pertimbangkan memberi tiap demo
-makrostruktur sendiri (bukan cuma ganti warna/teks).
+Sub-halaman `maju-bersama` (berbagi `style.css`) semua **0 fails**: tentang, layanan, produk,
+galeri, kontak. `style.css` md5 `d5d446d05f5013f4a84d1cc99dc11aa0`.
 
-**Yang sudah dicoba dan hasilnya:** blok override tema (`gen/fix_demo_themes.py`, idempoten,
-ditambahkan di akhir `<style>`) menurunkan 8 demo: 01 53→13, 07 86→35, properti 54→14,
-grand-hotel 53→14, hukum-pratama 53→14, 06 65→59, 05 63→61. **Tapi `03-creative-agency`
-naik 24→34** karena markupnya beda — sudah di-revert ke HEAD. Pelajaran: override massal
-hanya aman untuk keluarga template yang markupnya sama; demo dengan struktur sendiri harus
-diedit satu per satu.
+**Audit LIVE production:** 48 baris (12 demo × 4 lebar) → **48/48 `fails=0 overflow=0`**,
+5.727 elemen teks tersampling. `contrast-LIVE12.json`.
 
-Alat: `demo_triage.js` (scan cepat semua demo), `gen/fix_demo_themes.py` (repair tema).
+### Penyebab utama yang SALAH didiagnosis sebelumnya
+
+`05-crypto-web3` dan `02-startup` adalah demo **gelap**. `gen/fix_demo_themes.py` menempelkan
+blok override **tema terang** ke keduanya (`--muted:#575757` di atas `#09090b`), sehingga
+`--muted` jatuh ke **2.65:1** dan meledakkan hitungan ke 61/59. Yang benar: hapus blok itu,
+lalu bangun ulang dengan palet gelap terukur (`text 16.27:1, muted 7.52:1, accent 6.69:1`,
+dan tombol berisi accent memakai warna dasar sebagai tinta — bukan putih).
+
+### Makrostruktur: 5 template tidak lagi satu salinan
+
+Sebelumnya `<style>` byte-identik (md5 `6da01704…`). Sekarang tiap demo punya arsitektur
+bagian sendiri, bukan cuma warna berbeda:
+
+| Demo | Makrostruktur |
+|---|---|
+| `properti-premium` | **spec sheet** — tiap listing satu baris: foto \| nama+desc \| `<dl>` spesifikasi \| harga |
+| `grand-hotel` | **rate board** — kamar sebagai strip 4-up, harga di pita bawah kartu |
+| `hukum-pratama` | **dossier** — praktik hukum bernomor, kredensial sebagai daftar hairline |
+| `edu-academy` | **kurikulum** — tabel data kursus (level/durasi/harga), header kolom nyata |
+| `yayasan-harapan` | **impact report** — fakta per program + angka jangkauan (tanpa bar persen) |
+
+Style md5 masing-masing kini berbeda: properti `29e4c4e3…`, hotel `8a833bd3…`,
+hukum `25ef009d…`, edu `d94ee88f…`, yayasan `425338e7…`.
+
+### Jebakan baru yang kena sesi ini (jangan diulang)
+
+1. **`overflow:hidden` di `<head>` tanpa tag `<style>`.** Enam halaman `maju-bersama` membawa
+   fragmen CSS mentah (`.nav-pill` + gradient biru) langsung di `<head>`, **tanpa** `<style>`.
+   Skrip audit berbasis `<style>` tidak melihatnya, tapi browser mengabaikannya → navbar
+   kehilangan gaya. Fragmen 751 byte dihapus dari 5 sub-halaman.
+2. **Tombol "Portfolio" `position:fixed` menutupi logo.** Di `05/02/06/07` pill itu duduk di
+   atas wordmark dan vision melaporkannya sebagai tabrakan nyata. Dipindah jadi item nav biasa.
+3. **`.back` yang sama juga menutupi hero di 320px** dan membuat logo gagal kontras 1.16:1
+   (putih di atas foto terang). Nav 07 sekarang punya latar solid, bukan transparan.
+4. **`1fr` tidak mau menyusut di bawah min-content.** Grid `.work` (03) `1fr 1fr` membuat kartu
+   340px berisi konten 355px → `hScroller` palsu. Wajib `repeat(2,minmax(0,1fr))` + `min-width:0`.
+5. **`<table>` asli tidak bisa dipaksa muat di 320px.** Tabel harga 02 punya min-content 384px
+   di kolom 272px → sel terpotong tanpa cara menjangkaunya. Diganti "tabel" ARIA berbasis CSS
+   grid yang menumpuk jadi pasangan label+nilai di bawah 760px.
+6. **`opacity:0` sebagai base state melanggar kontrak motion.** `.fade-up`/`.stagger-item` di
+   `maju-bersama` menyembunyikan konten saat JS mati, dan **di tengah transisi** sampler kontras
+   membaca tombol di bawahnya sebagai 1.05:1 → fail palsu. Base state harus `opacity:1`.
+7. **Caption galeri yang hanya muncul saat hover** terbaca sebagai teks tak terlihat (1.05:1)
+   dan tidak bisa dibaca di perangkat sentuh. Caption sekarang selalu tampil.
+8. **Diff per-baris menipu saat heading berubah struktur.** "Hukum Korporasi" tampak "hilang"
+   padahal sekarang ada di dalam `<h3>Hukum Korporasi <span class="tag">`. Verifikasi copy
+   harus pakai **multiset kata**, bukan diff baris.
+9. **`transition:all` → `transition-property:...` masih menyisakan `transition:.3s` shorthand**
+   di `style.css` maju-bersama. Gate harus memeriksa shorthand `transition:` yang membawa waktu
+   mentah, bukan hanya nilai `transition-duration:` yang eksplisit.
+
+### Angka & klaim yang dibuang (tidak dikarang)
+
+- `yayasan-harapan`: bar progres **100% "Target tercapai"** di keempat program adalah karangan
+  saya sendiri — tidak ada target di sumber mana pun. Diganti daftar fakta + angka jangkauan
+  yang memang tertulis di copy asli (500+ penerima, 20 desa, 300+ usaha, 10.000 pohon).
+- `02-startup`: angka 500+/10M+/99.9%/4.9-5 diberi label eksplisit "angka demo" / "target,
+  bukan hasil pengukuran" di section "Yang kami ukur sendiri".
+
+### Copy: apa yang berubah dan tidak
+
+Harga, nama, kontak, dan FAQ **verbatim** vs backup di semua demo (dicek per token multiset).
+Satu-satunya teks yang hilang adalah glyph emoji (→ bentuk CSS/teks) dan teks yang saya
+kembalikan setelah sempat terlewat: `<title>` asli 4 demo, "Order via WhatsApp" (5 demo),
+"Informasi Kontak" (5 demo), "Proses Kreatif Kami" (03), tag kamar hotel, dan tombol
+"Reservasi Meja" di hukum + yayasan.
+
+**Sisa bug copy yang SENGAJA tidak diubah** (butuh keputusan user, sudah dilaporkan sebelumnya):
+`properti-premium` masih memuat "Kami menggunakan bahan-bahan segar dari pasar lokal setiap
+hari" dan tombol "Reservasi Meja" di situs properti. Semua 5 template mewarisi kalimat itu.
+`hukum-pratama` juga masih punya section "Reservasi Online — Booking meja untuk makan di
+tempat" yang tidak masuk akal untuk firma hukum.
+
+### Alat baru di folder audit
+
+- `tap_pages.js` — tap target untuk BANYAK halaman sekaligus (versi lama hardcode satu PAGE)
+- `shots_demo.js` — screenshot fullPage 390+1440 per halaman, dengan scroll-walk agar lazy image termuat
+- `region_shot.js` — screenshot satu region + laporan `naturalWidth` tiap `<img>` (untuk membedakan
+  "gambar rusak" vs "artefak screenshot fullPage")
+- `sc_find.js` / `sc_kid.js` — lacak scroll container palsu sampai ke elemen anak yang meluber
+- `probe_css.js` — dump computed bg/color + rantai parent untuk satu selector
+- `gates_demos.py` — gate anti-slop untuk semua demo, dengan pengecualian eksplisit untuk
+  `01ms` (reduced-motion) dan `overflow:hidden` di `.sr-only`
+- `prod_md5.py` — banding md5 lokal vs production untuk 18 file sekaligus
+- `gen/build_template_family.py` — generator 5 template (tiap demo satu makrostruktur)
+- `gen/fix_maju_css.py`, `gen/fix_pass2.py` — perbaikan `style.css` maju-bersama
+
+**Backup:** `_backup-2026-11-28-demos/` (12 file `.pre.html` + `maju-bersama__style.pre.css`).
+**Commit & deploy:** `vercel --prod --yes` → READY, 18/18 md5 match.
 
 ---
 
 ## Catatan konten yang belum dibereskan
 
 - `04-toko-online.html` masih copy restoran untuk toko batik: "Reservasi Meja", "booking meja untuk makan di tempat", "catering", `alt="Rendang"`, `alt="Soto"`, "Google Maps Embed Placeholder". **Butuh keputusan user** — jangan diubah sendiri.
-- Demo `sites/properti-premium/` juga kena bug yang sama (tombol "Reservasi Meja" di situs properti) — sekarang kelihatan besar di hero index.
+- Demo `sites/properti-premium/` juga kena bug yang sama (tombol "Reservasi Meja" di situs properti) — sekarang kelihatan besar di hero index. **Keempat template lain juga mewarisi** "Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari" dan section "Reservasi Online — Booking meja untuk makan di tempat". Tidak diubah sesi ini karena copy butuh keputusan user; sudah dicatat di bagian demo di atas.
 - **Semua 13 demo di index hidup (diverifikasi 28 Nov 2026).** Catatan sebelumnya di sesi ini sempat menyebut 7 kartu 404 karena di disk file-nya `sites/01-restoran.html` sedangkan href-nya `sites/01-restoran`. Itu **salah**: `vercel.json` berisi `{"cleanUrls": true}`, jadi `/sites/01-restoran` dipetakan ke `.html` oleh Vercel. Cek langsung: ke-13 URL (`01-restoran` … `hukum-pratama`, dengan dan tanpa `.html`) membalas **200**, dan judul aslinya muncul benar (Sajiku Kitchen, Everafter Studio, PT Maju Bersama, dst). **Tidak ada yang perlu diperbaiki** — jangan mengubah href atau me-rename file.
 - **Discord invite: satu URL untuk semua halaman → `https://discord.gg/ZK2NVkfSNn`.** Dua invite lama sudah mati: `discord.gg/h4mrYDdq9` dan `discord.gg/layerairdrop` sama-sama 404/Unknown Invite. Yang baru diverifikasi live via `GET https://discord.com/api/v10/invites/ZK2NVkfSNn?with_counts=true` → guild **LayerAirdrop ID**, 10 member, 4 online, channel `🖐️-welcome`. Sudah dipasang di `community.html` (1), `company.html` (3), `sites/company/index.html` (3), `sites/company.html` (3).
 - **`sites/hukum-pratama/index.html` judulnya rusak (sudah diperbaiki).** `<title>`, `og:title`, `og:description`, dan JSON-LD `name` berisi gabungan tiga string: *"Pratama Pratama Pratama & Rekan — Kain Batik Premium Indonesia Rekan — Firma Hukum Jakarta Rekan — Firma Hukum Jakarta"* — nama terduplikasi dan frasa dari demo batik ikut masuk. Diganti jadi **"Pratama & Rekan — Firma Hukum Jakarta"** (nama yang memang dipakai 11× di body), dan deskripsi JSON-LD ditulis ulang jadi kalimat sungguhan. Ini bug generik template demo, bukan dari redesign — **kalau bikin demo baru, cek `<title>` tidak terduplikasi** (bandingkan dengan `maju-bersama`, `grand-hotel`, `edu-academy` yang bersih).

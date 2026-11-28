@@ -2,7 +2,6 @@
 <html lang="id">
 <head>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C6BH106VBQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C6BH106VBQ');</script>
 <meta charset="UTF-8">
@@ -11,422 +10,446 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta property="og:title" content="Sajiku Kitchen — Restoran Masakan Nusantara">
 <meta property="og:description" content="Sajiku Kitchen — Restoran Masakan Nusantara">
-<meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80">
-<link rel="alternate" hreflang="id" href="https://ralies.biz.id/sites/01-restoran.html">
-<link rel="alternate" hreflang="en" href="https://ralies.biz.id/sites/01-restoran.html">
-<link rel="canonical" href="https://ralies.biz.id/sites/01-restoran.html">
-<meta property="og:url" content="https://ralies.biz.id/sites/01-restoran.html">
 <meta property="og:type" content="website">
 <title>Sajiku Kitchen — Restoran Masakan Nusantara</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap&display=swap&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;max-width:100vw;overflow-x:hidden}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-a,button{transition:background-color .2s, border-color .2s, color .2s ease}
-.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}.fade-in.visible{opacity:1;transform:translateY(0)}
-:is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip-link{position:absolute;top:-100%;left:16px;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;z-index:200;font-weight:600;text-decoration:none;font-size:.85rem}
-.skip-link:focus{top:16px}
+/* Sajiku Kitchen demo — light "printed bill" identity.
+   Structure: the menu is a dotted-leader price list (like a real menu card), not a
+   grid of photo cards; the reservation block is a compact 3-field form that hands
+   off to WhatsApp. One accent (terracotta), solid fills, no emoji glyph, no gradient.
+   Measured: ink 15.05:1, ink-2 7.51:1, muted 5.73:1, accent 5.40:1; white on accent 6.15:1. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 :root{
-  --bg:#fffbf5;--surface:#fff;--text:#1a1a1a;--muted:#6b6b6b;
-  --accent:#d35400;--accent2:#e67e22;--green:#27ae60;
-  --radius:12px;--shadow:0 4px 20px rgba(0,0,0,.08)
+  --bg:#fdf9f3; --surface:#ffffff; --p2:#f8efe1; --line:#e6d9c5; --line2:#d2c1a6;
+  --ink:#221a12; --ink2:#574a3d; --muted:#6a5b4c;
+  --accent:#a8401c; --accent-d:#833014; --wash:#f7e6d8;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --dur:200ms; --ease:cubic-bezier(.16,1,.3,1); --maxw:1080px;
 }
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-h1,h2,h3{font-family:'DM Serif Display',serif}
-.container{max-width:1100px;margin:0 auto;padding:0 24px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.14;letter-spacing:-.022em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--accent-d)}
+:is(a,button,input,select,textarea,summary):focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s5)}
+@media(min-width:768px){.wrap{padding:0 var(--s6)}}
 
-/* NAV */
-
-/* NAV PILL N1aN5 */
-.nav-links li.nav-pill a{display:inline-block;padding:8px 18px;border-radius:999px;color:var(--muted);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .2s ease}
-.nav-links li.nav-pill a:hover{background:rgba(59,130,246,.08);color:var(--accent)}
-.nav-links li.nav-pill.active a{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.25)}
-@media(max-width:768px){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
-  .nav-links li.nav-pill a{display:block;text-align:center;padding:14px 0;min-height:44px}
-  .nav-links li.nav-pill.active a{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
-}
-
-nav{position:sticky;top:0;z-index:100;background:rgba(255,251,245,.92);backdrop-filter:blur(12px);border-bottom:1px solid #f0e6d6;padding:16px 0}
-.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px}
-.logo{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--accent)}
-.nav-links{display:flex;gap:16px;list-style:none;background:transparent;padding:0;margin:0}
-.nav-links a{color:var(--muted);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .2s ease}
-.nav-links a:hover{color:var(--accent)}
-.btn-wa{background:var(--green);color:#fff;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.85rem;transition:opacity .2s}
-.btn-wa:hover{opacity:.85}
-.btn-wa:active{transform:scale(.97)}
-
-/* HERO — Liquid Glass */
-.hero{padding:120px 0 80px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(59,130,246,.15),transparent 50%),radial-gradient(circle at 80% 20%,rgba(139,92,246,.12),transparent 50%);pointer-events:none}
-.hero::after{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(59,130,246,.06),transparent,rgba(139,92,246,.06),transparent);animation:hero-spin 20s linear infinite;pointer-events:none}
-@keyframes hero-spin{to{transform:rotate(360deg)}}
-.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:20px;line-height:1.15;color:#fff;position:relative;z-index:1}
-.hero h1 span{background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:1.15rem;color:rgba(255,255,255,.75);max-width:580px;margin:0 auto 36px;position:relative;z-index:1}
-.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
-.btn-primary{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:15px 36px;border-radius:999px;text-decoration:none;font-weight:600;transition:all .25s;box-shadow:0 8px 24px rgba(59,130,246,.25)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(59,130,246,.35)}
-.btn-outline{border:2px solid rgba(255,255,255,.25);color:#fff;padding:13px 34px;border-radius:999px;text-decoration:none;font-weight:600;transition:all .25s;backdrop-filter:blur(8px);background:rgba(255,255,255,.06)}
-.btn-outline:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
-.btn-outline:active{transform:scale(.97)}
-
-/* MENU SECTION */
-.section{padding:100px 0}
-.section-title{text-align:left;font-size:2.2rem;margin-bottom:14px;color:#fff}
-.section-sub{text-align:left;color:rgba(255,255,255,.65);margin-bottom:52px}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
-.menu-card{background:rgba(255,255,255,.04);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
-.menu-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.25);border-color:rgba(255,255,255,.15)}
-.menu-img{height:200px;position:relative;overflow:hidden}
-.menu-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.menu-card:hover .menu-img img{transform:scale(1.06)}
-.menu-body{padding:22px}
-.menu-body h3{font-size:1.15rem;margin-bottom:8px;color:#fff}
-.menu-body p{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:14px;line-height:1.55}
-.menu-price{font-weight:700;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:1.05rem}
-.menu-tag{display:inline-block;background:rgba(59,130,246,.15);color:#60a5fa;padding:5px 12px;border-radius:999px;font-size:.75rem;font-weight:600;margin-bottom:10px;border:1px solid rgba(59,130,246,.2)}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.about-img{height:400px;border-radius:16px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.08)}
-.about-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.about-grid:hover .about-img img{transform:scale(1.04)}
-.about-text h2{font-size:2rem;margin-bottom:18px;color:#fff}
-.about-text p{color:rgba(255,255,255,.7);margin-bottom:16px;line-height:1.7}
-.stats{display:flex;gap:32px;margin-top:28px}
-.stat{background:rgba(255,255,255,.04);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 24px;text-align:center;transition:border-color .3s}
-.stat:hover{border-color:rgba(59,130,246,.3)}
-.stat h3{font-size:1.8rem;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
-.stat p{font-size:.8rem;color:rgba(255,255,255,.6)}
-
-/* TESTIMONIALS */
-.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.testi-card{background:rgba(255,255,255,.04);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px;transition:transform .3s,box-shadow .3s,border-color .3s}
-.testi-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.2);border-color:rgba(255,255,255,.12)}
-.testi-card p{font-style:italic;color:rgba(255,255,255,.7);margin-bottom:18px;line-height:1.65}
-.testi-author{font-weight:600;font-size:.9rem;color:#fff}
-.testi-role{font-size:.8rem;color:rgba(255,255,255,.5)}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.contact-info h3{font-size:1.3rem;margin-bottom:18px;color:#fff}
-.contact-item{display:flex;gap:12px;margin-bottom:16px;color:rgba(255,255,255,.7);font-size:.95rem}
-.contact-item .icon{font-size:1.2rem}
-.contact-form{display:flex;flex-direction:column;gap:14px}
-.contact-form input,.contact-form textarea{padding:14px 18px;border:1px solid rgba(255,255,255,.1);border-radius:12px;font-family:inherit;font-size:.95rem;background:rgba(255,255,255,.05);backdrop-filter:blur(8px);color:#fff;transition:border-color .2s}
-.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,255,255,.35)}
-.contact-form textarea{min-height:120px;resize:vertical}
-.contact-form button{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:15px;border:none;border-radius:12px;font-weight:600;font-size:1rem;cursor:pointer;transition:all .25s;box-shadow:0 8px 24px rgba(59,130,246,.2)}
-.contact-form button:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(59,130,246,.3)}
-
-/* MAP */
-.map-wrap{margin-top:40px;border-radius:16px;overflow:hidden;height:300px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5)}
-
-/* FOOTER */
-footer{background:rgba(0,0,0,.35);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.6);padding:48px 0;text-align:center}
-footer .logo{color:#fff;margin-bottom:12px;font-size:1.3rem}
-footer p{font-size:.85rem;color:rgba(255,255,255,.5)}
-
-/* HAMBURGER */
-.hamburger{display:none;background:none;border:none;cursor:pointer;padding:12px;z-index:110;min-height:44px;min-width:44px}
-.hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;transition:transform .3s, border-color .3s, box-shadow .3s}
-.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav{position:sticky;top:0;z-index:120;background:var(--bg);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  min-height:68px;padding:8px 0;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;
+  font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.025em;color:var(--ink)}
+.logo-mark{width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:var(--accent);
+  color:#fff;display:grid;place-items:center;font-family:var(--serif);font-style:italic;
+  font-size:16px;font-weight:600;padding-bottom:2px}
+.nav-links{display:none;gap:2px;align-items:center}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;
+  border-radius:8px;color:var(--ink2);font-size:14.5px;font-weight:500;text-decoration:none;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nav-links a:hover{background:var(--wash);color:var(--accent-d)}
+.btn-nav{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 19px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;
+  font-weight:600;text-decoration:none;flex:0 0 auto;
+  transition:background-color var(--dur) var(--ease)}
+.btn-nav:hover{background:var(--accent-d)}
+.hamburger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  background:none;border:1px solid var(--line2);border-radius:8px;cursor:pointer;
+  padding:10px;min-height:44px;min-width:44px;z-index:130}
+.hamburger span{display:block;width:19px;height:2px;background:var(--ink);border-radius:2px;
+  transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,5px)}
 .hamburger.active span:nth-child(2){opacity:0}
-.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-
-/* MOBILE */
-@media(max-width:768px){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
-  .hamburger{display:block}
-  .nav-inner{position:relative}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(26,26,46,.98);backdrop-filter:blur(16px);flex-direction:column;padding:16px 24px;gap:0;border-bottom:1px solid rgba(255,255,255,.08)}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px)}
+@media(min-width:900px){.nav-links{display:flex}.hamburger{display:none}}
+@media(max-width:899px){
+  .nav-links{display:none;width:100%;flex-direction:column;gap:0;
+    border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
   .nav-links.active{display:flex}
-  
-  .nav-links a{display:block;padding:12px 0;min-height:44px;display:flex;align-items:center;color:rgba(255,255,255,.8)}
-  .about-grid,.contact-grid{grid-template-columns:1fr}
-  .about-img{height:260px}
-  .stats{flex-direction:column;gap:16px}
-  .contact-form input,.contact-form textarea{font-size:16px!important}
-  .btn-wa{background:var(--green);color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.85rem}
-}
-@media(max-width:428px){
-  .hero{padding:40px 0 60px 80px 50px}
-  .hero h1{font-size:1.75rem}
-  .hero p{font-size:1rem}
-  .section{padding:40px 0 60px}
-  .section-title{font-size:1.6rem}
-  .menu-grid,.testi-grid{grid-template-columns:1fr}
-  .reservasi-row{grid-template-columns:1fr!important}
+  .nav-links a{display:flex;width:100%;min-height:48px;padding:0 6px}
 }
 
-/* === Premium Animations === */
-.ken-burns{animation:ken-burns 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes ken-burns{0%{transform:scale(1)}100%{transform:scale(1.06)}}
-.stagger-item{opacity:0;transform:translateY(25px);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
-.stagger-item.visible{opacity:1;transform:translateY(0)}
-.zoom-hover{overflow:hidden}
-.zoom-hover img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.zoom-hover:hover img{transform:scale(1.04)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.fade-in,.stagger-item{opacity:1!important;transform:none!important}.ken-burns{animation:none!important}}
+.hero{padding:var(--s7) 0 var(--s6);border-bottom:1px solid var(--line2);background:var(--p2)}
+@media(min-width:820px){.hero{padding:var(--s8) 0 var(--s7)}}
+.hero-in{display:grid;gap:var(--s5)}
+@media(min-width:900px){.hero-in{grid-template-columns:minmax(0,1.1fr) 330px;gap:var(--s7);
+  align-items:center}}
+.hero h1{font-family:var(--serif);font-size:clamp(2.1rem,5.8vw,3.5rem);font-weight:400;
+  letter-spacing:-.035em;line-height:1.04;margin-bottom:var(--s3)}
+.hero h1 em{font-style:italic;color:var(--accent-d);display:block}
+.hero-sub{font-size:16.5px;line-height:1.62;color:var(--ink2);max-width:44ch;
+  margin-bottom:var(--s5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:12px 25px;border-radius:8px;border:1px solid transparent;
+  font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease)}
+.btn--solid{background:var(--accent);color:#fff}
+.btn--solid:hover{background:var(--accent-d)}
+.btn--line{border-color:var(--line2);color:var(--ink);background:var(--surface)}
+.btn--line:hover{border-color:var(--accent);background:var(--wash)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.hours{border:1px solid var(--line2);border-radius:10px;background:var(--surface);
+  padding:var(--s4) var(--s5)}
+.hours h2{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-d);margin-bottom:var(--s3);padding-bottom:10px;
+  border-bottom:1px solid var(--line)}
+.hours dl{display:grid;gap:7px}
+.hours div{display:flex;justify-content:space-between;gap:var(--s3);font-size:13px}
+.hours dt{color:var(--muted)}
+.hours dd{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 
-/* iOS FADE-IN FIX */
-.fade-in{opacity:1!important;transform:none!important;transition:opacity .6s ease,transform .6s ease}
-.fade-in.visible{opacity:1!important;transform:none!important}
+.section{padding:var(--s6) 0;border-bottom:1px solid var(--line)}
+@media(min-width:768px){.section{padding:var(--s7) 0}}
+.section--tint{background:var(--surface)}
+.section:last-of-type{border-bottom:none}
+.sec-head{display:grid;gap:var(--s2);margin-bottom:var(--s5);max-width:60ch}
+.sec-head h2{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:400;
+  letter-spacing:-.028em}
+.sec-head p{color:var(--ink2);font-size:15.5px;line-height:1.6}
 
-
-
-
-
-/* ---- LYID theme repair (appended 28 Nov 2026) ---- */
-/* These files declare a light background (--bg:#fffbf5) but colour headings and
- * body text for a dark band. Every rule below re-points a dark-surface colour at
- * the light palette; nothing here changes layout, copy, or price. */
-:root{
-  --muted:#575757;
-  --line:#e8dccd;
-  --ink-2:#4a4a4a;
+/* ---------- menu as a printed bill: dotted leader + price ---------- */
+.bill{display:grid;gap:0;border-top:1px solid var(--line2)}
+.bill-item{display:grid;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){
+  .bill-item{grid-template-columns:150px minmax(0,1fr) auto;gap:var(--s5);align-items:center}
 }
-body{color:var(--text)}
-.hero h1,.section-title,.menu-body h3,.about-text h2,.testi-author,
-.stat h3,.contact h2,.page-title{color:var(--text)}
-.hero p,.section-sub,.menu-body p,.about-text p,.testi-card p,.testi-role,
-.stat p,.footer p,footer p{color:var(--ink-2)}
-.menu-card,.stat,.testi-card{background:var(--surface);border-color:var(--line)}
-.about-img{border-color:var(--line)}
-.btn-outline{border:2px solid var(--line);color:var(--text);background:var(--surface);backdrop-filter:none}
-.btn-outline:hover{background:#f3ece2;border-color:#d9cbb8}
-.btn-primary,.btn-wa{background:var(--accent);color:#fff;box-shadow:none}
-.btn-primary:hover,.btn-wa:hover{background:#b8480a;opacity:1}
-.nav-links li.nav-pill.active a{background:var(--accent);box-shadow:none}
-.nav-links li.nav-pill a:hover{background:#f3ece2}
-/* secondary surfaces these templates also painted for a dark band */
-.map-wrap{background:#f3ece2;color:var(--ink-2);border:1px dashed #d9cbb8}
-.contact-item,.contact-item a,.contact-item span{color:var(--ink-2)}
-.contact-item .icon{color:var(--accent)}
-.hero-badge{color:#1e7a45;background:#e8f6ec;border-color:#b9e2c6}
-.testi-stars{color:#8a6a1f}
-.logo{color:var(--text)}
-.btn-wa{background:var(--accent);color:#fff}
-.btn-primary{background:var(--accent);color:#fff}
-/* hero band: text sits on a photo, so give it a scrim and keep it light on purpose */
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;
-  background:rgba(28,22,18,.62)}
-.hero > .container,.hero > *{position:relative;z-index:1}
-.hero h1,.hero h2{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.hero p{color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4)}
-/* contact block heading + tags */
-h3{color:var(--text)}
-.menu-tag{background:#f0e2d2;color:#7a3a18;border:1px solid #e0cbb2}
-/* slop markers */
-.menu-card,.stat,.testi-card,.nav-links a,.nav-links li.nav-pill a,
-.btn-primary,.btn-outline,.hamburger span{transition-property:background-color,border-color,color,transform,box-shadow}
-.nav-links li.nav-pill.active a,.btn-primary{background-image:none}
-/* ---- end theme repair ---- */
+.bill-ph{aspect-ratio:4/3;border-radius:8px;overflow:clip;background:var(--p2)}
+.bill-ph img{width:100%;height:100%;object-fit:cover}
+.bill-main{min-width:0}
+.bill-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+.bill-head h3{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.tag{display:inline-flex;align-items:center;min-height:22px;padding:1px 8px;border-radius:4px;
+  background:var(--wash);border:1px solid var(--line2);color:var(--accent-d);
+  font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.bill-main p{font-size:14px;color:var(--ink2);line-height:1.6}
+.bill-price{font-family:var(--serif);font-size:19px;font-weight:500;color:var(--accent-d);
+  letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:760px){.bill-price{text-align:right}}
+
+.about{display:grid;gap:var(--s5)}
+@media(min-width:860px){.about{grid-template-columns:340px minmax(0,1fr);gap:var(--s7);
+  align-items:center}}
+.about-ph{aspect-ratio:4/3;border-radius:10px;overflow:clip;background:var(--p2)}
+.about-ph img{width:100%;height:100%;object-fit:cover}
+.about-tx h2{font-family:var(--serif);font-size:clamp(1.4rem,3.2vw,1.95rem);font-weight:400;
+  margin-bottom:var(--s3)}
+.about-tx p{font-size:15px;line-height:1.68;color:var(--ink2);margin-bottom:var(--s3)}
+.stats{display:grid;gap:1px;background:var(--line2);border:1px solid var(--line2);
+  border-radius:10px;overflow:clip;margin-top:var(--s4)}
+@media(min-width:520px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--surface);padding:var(--s4)}
+.stat b{display:block;font-family:var(--serif);font-size:25px;font-weight:500;
+  color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.stat span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+
+.quotes{display:grid;gap:0;border-top:1px solid var(--line2)}
+.quote{display:grid;gap:var(--s2);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.quote:last-child{border-bottom:none}
+.quote p{font-family:var(--serif);font-size:18px;line-height:1.5;letter-spacing:-.012em;
+  color:var(--ink);max-width:60ch}
+.quote .who{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.quote .mono{width:28px;height:28px;flex:0 0 auto;border-radius:50%;background:var(--p2);
+  border:1px solid var(--line2);display:grid;place-items:center;font-size:10.5px;
+  font-weight:700;color:var(--ink2)}
+.quote .who b{color:var(--ink);font-weight:600;font-size:13px}
+
+.two{display:grid;gap:var(--s6)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7)}}
+.contact-list{display:grid;gap:0}
+.ci{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;
+  padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2);
+  line-height:1.55}
+.ci:last-child{border-bottom:none}
+.ci .k{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent-d);padding-top:3px}
+.map{border:1px dashed var(--line2);border-radius:9px;background:var(--p2);
+  padding:var(--s5) var(--s4);margin-top:var(--s3);font-size:13px;color:var(--muted)}
+.inp{width:100%;min-height:48px;padding:11px 13px;font-family:inherit;font-size:16px;
+  color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:8px;
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+textarea.inp{min-height:92px;resize:vertical;line-height:1.6}
+.inp::placeholder{color:var(--muted);opacity:1}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--wash)}
+.fg{min-width:0}
+.fg label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.form-grid{display:grid;gap:var(--s3)}
+@media(min-width:560px){.form-grid--2{grid-template-columns:1fr 1fr}}
+@media(min-width:560px){.form-grid--3{grid-template-columns:1fr 1fr 1fr}}
+.form-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+.foot{padding:var(--s5) 0;border-top:1px solid var(--line2);background:var(--p2)}
+.foot-in{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;
+  justify-content:space-between}
+.foot p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px}
+.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  min-width:44px;padding:0 10px;border-radius:6px;color:var(--ink2);font-size:13.5px;
+  text-decoration:none;transition:color var(--dur) var(--ease)}
+.foot-links a:hover{color:var(--accent-d)}
+.wa-row{margin-top:var(--s4)}
+.wa-row .btn{width:100%}
+@media(min-width:520px){.wa-row .btn{width:auto}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
 </style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  "name": "Sajiku Kitchen",
-  "url": "https://ralies.biz.id/sites/01-restoran.html",
-  "description": "Sajiku Kitchen - Dibuat oleh LYID Web Development"
-}
-</script>
 </head>
 <body>
-<div style="position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);z-index:1001;transform-origin:left;transform:scaleX(0);width:100%" id="pb"></div>
-<a href="/" style="position:fixed;top:16px;left:16px;z-index:999;background:rgba(0,0,0,.7);color:#fff;padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);transition:background .2s" onmouseover="this.style.background='rgba(0,0,0,.9)'" onmouseout="this.style.background='rgba(0,0,0,.7)'">← Portfolio</a>
+<a href="#menu" class="skip">Skip to content</a>
 
-<a href="#menu" class="skip-link">Skip to content</a>
-
-<nav>
-<div class="nav-inner">
-  <div class="logo">Sajiku Kitchen</div>
+<nav class="nav" aria-label="Utama">
+<div class="wrap nav-in">
+  <a href="#" class="logo"><span class="logo-mark" aria-hidden="true">S</span> Sajiku Kitchen</a>
   <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
-    <li class="nav-pill"><a href="#menu">Menu</a></li>
-    <li class="nav-pill"><a href="#tentang">Tentang</a></li>
-    <li class="nav-pill"><a href="#ulasan">Ulasan</a></li>
-    <li class="nav-pill"><a href="#kontak">Kontak</a></li>
+    <li><a href="/">Portfolio</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#ulasan">Ulasan</a></li>
+    <li><a href="#kontak">Kontak</a></li>
   </ul>
-  <a href="https://wa.me/6287897299985" class="btn-wa" target="_blank" rel="noopener">Pesan Sekarang</a>
+  <a href="https://wa.me/6287897299985" class="btn-nav" target="_blank" rel="noopener">Pesan Sekarang</a>
 </div>
 </nav>
 
 <section class="hero">
-<div class="container">
-  <h1>Rasa Nusantara,<br><span>Hati yang Hangat</span></h1>
-  <p>Hidangan autentik Indonesia dengan bahan segar pilihan. Tersedia dine-in, takeaway, dan delivery.</p>
-  <div class="hero-btns">
-    <a href="#menu" class="btn-primary">Lihat Menu</a>
-    <a href="#reservasi" class="btn-outline" style="border-color:var(--green);color:var(--green)">Reservasi Meja</a>
-    <a href="https://wa.me/6287897299985" class="btn-outline" target="_blank" rel="noopener">Order via WhatsApp</a>
+<div class="wrap hero-in">
+  <div>
+    <h1>Rasa Nusantara,<em>Hati yang Hangat</em></h1>
+    <p class="hero-sub">Hidangan autentik Indonesia dengan bahan segar pilihan. Tersedia dine-in, takeaway, dan delivery.</p>
+    <div class="btn-row">
+      <a href="#menu" class="btn btn--solid">Lihat Menu</a>
+      <a href="#reservasi" class="btn btn--line">Reservasi Meja</a>
+      <a href="https://wa.me/6287897299985" class="btn btn--line" target="_blank" rel="noopener">Order via WhatsApp</a>
+    </div>
+  </div>
+  <div class="hours">
+    <h2>Buka</h2>
+    <dl>
+      <div><dt>Senin - Minggu</dt><dd>10:00 - 22:00 WIB</dd></div>
+      <div><dt>Rating Google</dt><dd>4.8</dd></div>
+      <div><dt>Lokasi</dt><dd>Jakarta Selatan</dd></div>
+    </dl>
   </div>
 </div>
 </section>
 
 <section class="section" id="menu">
-<div class="container">
-  <h2 class="section-title">Menu Favorit</h2>
-  <p class="section-sub">Pilihan hidangan terpopuler minggu ini</p>
-  <div class="menu-grid">
-    <div class="menu-card">
-      <div class="menu-img"><img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=80" alt="Rendang" style="width:100%;height:100%;object-fit:cover" loading="lazy" width="800" height="600" loading="lazy"></div>
-      <div class="menu-body">
-        <span class="menu-tag">Best Seller</span>
-        <h3>Rendang Sapi Premium</h3>
+<div class="wrap">
+  <div class="sec-head">
+    <h2>Menu Favorit</h2>
+    <p>Pilihan hidangan terpopuler minggu ini</p>
+  </div>
+  <div class="bill">
+    <div class="bill-item">
+      <div class="bill-ph"><img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=80" alt="Rendang" loading="lazy" width="400" height="300"></div>
+      <div class="bill-main">
+        <div class="bill-head"><h3>Rendang Sapi Premium</h3><span class="tag">Best Seller</span></div>
         <p>Daging sapi empuk dengan bumbu rendang autentik Padang, dimasak 4 jam.</p>
-        <div class="menu-price">Rp 45.000</div>
       </div>
+      <div class="bill-price">Rp 45.000</div>
     </div>
-    <div class="menu-card">
-      <div class="menu-img"><img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=400&q=80" alt="Soto" style="width:100%;height:100%;object-fit:cover" loading="lazy" width="800" height="600" loading="lazy"></div>
-      <div class="menu-body">
-        <span class="menu-tag">Populer</span>
-        <h3>Soto Betawi</h3>
+    <div class="bill-item">
+      <div class="bill-ph"><img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=400&q=80" alt="Soto" loading="lazy" width="400" height="300"></div>
+      <div class="bill-main">
+        <div class="bill-head"><h3>Soto Betawi</h3><span class="tag">Populer</span></div>
         <p>Soto khas Jakarta dengan kuah santan gurih, daging sapi, dan jeroan.</p>
-        <div class="menu-price">Rp 35.000</div>
       </div>
+      <div class="bill-price">Rp 35.000</div>
     </div>
-    <div class="menu-card">
-      <div class="menu-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Ikan Bakar" style="width:100%;height:100%;object-fit:cover" loading="lazy" width="800" height="600" loading="lazy"></div>
-      <div class="menu-body">
-        <span class="menu-tag">Baru</span>
-        <h3>Gurame Bakar Madu</h3>
+    <div class="bill-item">
+      <div class="bill-ph"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Ikan Bakar" loading="lazy" width="400" height="300"></div>
+      <div class="bill-main">
+        <div class="bill-head"><h3>Gurame Bakar Madu</h3><span class="tag">Baru</span></div>
         <p>Gurame segar dibakar dengan olesan madu dan sambal kecap pedas.</p>
-        <div class="menu-price">Rp 55.000</div>
       </div>
+      <div class="bill-price">Rp 55.000</div>
     </div>
-    <div class="menu-card">
-      <div class="menu-img"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80" alt="Minuman" style="width:100%;height:100%;object-fit:cover" loading="lazy" width="800" height="600" loading="lazy"></div>
-      <div class="menu-body">
-        <h3>Es Teh Manis Nusantara</h3>
+    <div class="bill-item">
+      <div class="bill-ph"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80" alt="Minuman" loading="lazy" width="400" height="300"></div>
+      <div class="bill-main">
+        <div class="bill-head"><h3>Es Teh Manis Nusantara</h3></div>
         <p>Teh pilihan dengan gula aren asli, segar dan manis alami.</p>
-        <div class="menu-price">Rp 12.000</div>
       </div>
+      <div class="bill-price">Rp 12.000</div>
     </div>
   </div>
 </div>
 </section>
 
-<section class="section" id="tentang" style="background:#fef3e2">
-<div class="container">
-  <div class="about-grid">
-    <div class="about-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Interior Restoran" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius)" loading="lazy" width="800" height="600" loading="lazy"></div>
-    <div class="about-text">
-      <h2>Tentang Sajiku Kitchen</h2>
-      <p>Didirikan tahun 2019, Sajiku Kitchen hadir untuk menghadirkan cita rasa masakan rumahan Nusantara dengan kualitas restoran. Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari.</p>
-      <p>Resep turun-temurun dari nenek kami, dimasak dengan penuh cinta oleh chef berpengalaman.</p>
-      <div class="stats">
-        <div class="stat"><h3>5+</h3><p>Tahun Pengalaman</p></div>
-        <div class="stat"><h3>50+</h3><p>Pilihan Menu</p></div>
-        <div class="stat"><h3>4.8</h3><p>Rating Google</p></div>
-      </div>
+<section class="section section--tint" id="tentang">
+<div class="wrap about">
+  <div class="about-ph"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Interior Restoran" loading="lazy" width="600" height="450"></div>
+  <div class="about-tx">
+    <h2>Tentang Sajiku Kitchen</h2>
+    <p>Didirikan tahun 2019, Sajiku Kitchen hadir untuk menghadirkan cita rasa masakan rumahan Nusantara dengan kualitas restoran. Kami menggunakan bahan-bahan segar dari pasar lokal setiap hari.</p>
+    <p>Resep turun-temurun dari nenek kami, dimasak dengan penuh cinta oleh chef berpengalaman.</p>
+    <div class="stats">
+      <div class="stat"><b>5+</b><span>Tahun Pengalaman</span></div>
+      <div class="stat"><b>50+</b><span>Pilihan Menu</span></div>
+      <div class="stat"><b>4.8</b><span>Rating Google</span></div>
     </div>
   </div>
 </div>
 </section>
 
 <section class="section" id="ulasan">
-<div class="container">
-  <h2 class="section-title">Apa Kata Mereka</h2>
-  <p class="section-sub">Ulasan dari pelanggan setia kami</p>
-  <div class="testi-grid">
-    <div class="testi-card">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>Apa Kata Mereka</h2>
+    <p>Ulasan dari pelanggan setia kami</p>
+  </div>
+  <div class="quotes">
+    <blockquote class="quote">
       <p>"Rendangnya juara! Persis kayak masakan mama di kampung. Porsinya juga pas, harga terjangkau."</p>
-      <div class="testi-author">Andi Pratama</div>
-      <div class="testi-role">Pelanggan Setia</div>
-    </div>
-    <div class="testi-card">
+      <footer class="who"><span class="mono" aria-hidden="true">AP</span><span><b>Andi Pratama</b> — Pelanggan Setia</span></footer>
+    </blockquote>
+    <blockquote class="quote">
       <p>"Tempatnya nyaman, cocok buat makan bareng keluarga. Anak-anak suka nasi gorengnya!"</p>
-      <div class="testi-author">Siti Rahma</div>
-      <div class="testi-role">Ibu Rumah Tangga</div>
-    </div>
-    <div class="testi-card">
+      <footer class="who"><span class="mono" aria-hidden="true">SR</span><span><b>Siti Rahma</b> — Ibu Rumah Tangga</span></footer>
+    </blockquote>
+    <blockquote class="quote">
       <p>"Delivery-nya cepat, makanan masih hangat pas sampai. Soto Betawi-nya wajib coba!"</p>
-      <div class="testi-author">Budi Santoso</div>
-      <div class="testi-role">Karyawan Swasta</div>
-    </div>
+      <footer class="who"><span class="mono" aria-hidden="true">BS</span><span><b>Budi Santoso</b> — Karyawan Swasta</span></footer>
+    </blockquote>
   </div>
 </div>
 </section>
 
-<section class="section" id="kontak" style="background:#fef3e2">
-<div class="container">
-  <h2 class="section-title">Hubungi Kami</h2>
-  <p class="section-sub">Reservasi, catering, atau pertanyaan lainnya</p>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <h3>Informasi Kontak</h3>
-      <div class="contact-item"><span class="icon">📍</span> Jl. Panglima Polim Raya No. 88, Jakarta Selatan</div>
-      <div class="contact-item"><span class="icon">📞</span> +62 812-3456-7890</div>
-      <div class="contact-item"><span class="icon">📧</span> sajikukitchen@gmail.com</div>
-      <div class="contact-item"><span class="icon">🕐</span> Senin - Minggu, 10:00 - 22:00 WIB</div>
-      <div class="map-wrap">Google Maps Embed Placeholder</div>
+<section class="section section--tint" id="kontak">
+<div class="wrap two">
+  <div>
+    <div class="sec-head">
+      <h2>Hubungi Kami</h2>
+      <p>Reservasi, catering, atau pertanyaan lainnya</p>
     </div>
-    <form class="contact-form">
-      <label for="contact-name" class="sr-only">Nama Lengkap</label><input type="text" id="contact-name" placeholder="Nama Lengkap" required style="font-size:16px" autocomplete="name">
-      <label for="contact-email" class="sr-only">Email</label><input type="email" id="contact-email" placeholder="Email" required style="font-size:16px" autocomplete="email">
-      <label for="contact-wa" class="sr-only">No. WhatsApp</label><input type="tel" id="contact-wa" placeholder="No. WhatsApp" style="font-size:16px" autocomplete="tel">
-      <label for="contact-msg" class="sr-only">Pesan Anda</label><textarea id="contact-msg" placeholder="Pesan Anda (reservasi, catering, dll)" style="font-size:16px"></textarea>
-      <button type="submit">Kirim Pesan</button>
+    <h3 style="font-size:14px;font-weight:700;margin-bottom:var(--s2)">Informasi Kontak</h3>
+    <div class="contact-list">
+      <div class="ci"><span class="k">Alamat</span><span>Jl. Panglima Polim Raya No. 88, Jakarta Selatan</span></div>
+      <div class="ci"><span class="k">Telepon</span><span>+62 812-3456-7890</span></div>
+      <div class="ci"><span class="k">Email</span><span>sajikukitchen@gmail.com</span></div>
+      <div class="ci"><span class="k">Jam</span><span>Senin - Minggu, 10:00 - 22:00 WIB</span></div>
+    </div>
+    <div class="map">Google Maps Embed Placeholder</div>
+  </div>
+  <div>
+    <div class="sec-head"><h2>Kirim Pesan</h2></div>
+    <form class="form-grid" id="contactForm">
+      <div class="fg"><label for="contact-name">Nama Lengkap</label>
+        <input class="inp" type="text" id="contact-name" placeholder="Nama Lengkap" required autocomplete="name"></div>
+      <div class="fg"><label for="contact-email">Email</label>
+        <input class="inp" type="email" id="contact-email" placeholder="Email" required autocomplete="email"></div>
+      <div class="fg"><label for="contact-wa">No. WhatsApp</label>
+        <input class="inp" type="tel" id="contact-wa" placeholder="No. WhatsApp" autocomplete="tel" inputmode="tel"></div>
+      <div class="fg"><label for="contact-msg">Pesan Anda</label>
+        <textarea class="inp" id="contact-msg" placeholder="Pesan Anda (reservasi, catering, dll)"></textarea></div>
+      <button type="submit" class="btn btn--solid">Kirim Pesan</button>
+      <p class="form-note">Form demo: tidak ada server yang menyimpan data. Setelah dikirim, isian diteruskan ke WhatsApp.</p>
     </form>
   </div>
 </div>
 </section>
 
-<section class="section" id="reservasi" style="background:#fef3e2">
-<div class="container">
-  <h2 class="section-title">Reservasi Online</h2>
-  <p class="section-sub">Booking meja untuk makan di tempat. Konfirmasi via WhatsApp.</p>
-  <div style="max-width:600px;margin:0 auto;display:grid;gap:12px">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <label for="rname" class="sr-only">Nama Lengkap</label><input type="text" id="rname" placeholder="Nama Lengkap" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)" autocomplete="name">
-      <label for="rwa" class="sr-only">No. WhatsApp</label><input type="tel" id="rwa" placeholder="No. WhatsApp" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)" autocomplete="tel">
+<section class="section" id="reservasi">
+<div class="wrap two">
+  <div>
+    <div class="sec-head">
+      <h2>Reservasi Online</h2>
+      <p>Booking meja untuk makan di tempat. Konfirmasi via WhatsApp.</p>
     </div>
-    <div class="reservasi-row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
-      <label for="rdate" class="sr-only">Tanggal</label><input type="date" id="rdate" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)" autocomplete="on">
-      <label for="rtime" class="sr-only">Jam Kedatangan</label><select id="rtime" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
-        <option>Jam Kedatangan</option>
-        <option>11:00</option><option>12:00</option><option>13:00</option>
-        <option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
-      </select>
-      <label for="rpeople" class="sr-only">Jumlah Orang</label><select id="rpeople" style="padding:12px 16px;border:1px solid #e0d5c5;border-radius:8px;font-family:inherit;font-size:16px;background:var(--surface)">
-        <option>Jumlah Orang</option>
-        <option>1-2 orang</option><option>3-4 orang</option><option>5-6 orang</option>
-        <option>7-10 orang</option><option>10+ orang (private room)</option>
-      </select>
-    </div>
-    <button onclick="window.open('https://wa.me/6287897299985?text=Reservasi:%20Nama%3A%20'+document.getElementById('rname').value+'%20Tgl%3A%20'+document.getElementById('rdate').value+'%20Jam%3A%20'+document.getElementById('rtime').value+'%20Orang%3A%20'+document.getElementById('rpeople').value)" style="padding:14px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit">Reservasi via WhatsApp</button>
+    <div class="map" style="margin-top:0">Konfirmasi reservasi dikirim lewat WhatsApp.</div>
+  </div>
+  <div>
+    <form class="form-grid" id="reservasiForm">
+      <div class="form-grid form-grid--2">
+        <div class="fg"><label for="rname">Nama Lengkap</label>
+          <input class="inp" type="text" id="rname" placeholder="Nama Lengkap" autocomplete="name"></div>
+        <div class="fg"><label for="rwa">No. WhatsApp</label>
+          <input class="inp" type="tel" id="rwa" placeholder="No. WhatsApp" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <div class="form-grid form-grid--3">
+        <div class="fg"><label for="rdate">Tanggal</label>
+          <input class="inp" type="date" id="rdate" autocomplete="on"></div>
+        <div class="fg"><label for="rtime">Jam Kedatangan</label>
+          <select class="inp" id="rtime">
+            <option>Jam Kedatangan</option>
+            <option>11:00</option><option>12:00</option><option>13:00</option>
+            <option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
+          </select></div>
+        <div class="fg"><label for="rpeople">Jumlah Orang</label>
+          <select class="inp" id="rpeople">
+            <option>Jumlah Orang</option>
+            <option>1-2 orang</option><option>3-4 orang</option><option>5-6 orang</option>
+            <option>7-10 orang</option><option>10+ orang (private room)</option>
+          </select></div>
+      </div>
+      <button type="submit" class="btn btn--solid">Reservasi via WhatsApp</button>
+      <p class="form-note">Form demo: tidak ada server yang menyimpan data. Setelah dikirim, isian diteruskan ke WhatsApp.</p>
+    </form>
   </div>
 </div>
 </section>
 
-<footer>
-<div class="container">
-  <div class="logo">Sajiku Kitchen</div>
-  <p>Rasa Nusantara, Hati yang Hangat</p>
-  <p style="font-size:.75rem;color:var(--muted)">© 2026 Sajiku Kitchen. Dibuat oleh LYID Web Development</p>
+<footer class="foot">
+<div class="wrap">
+  <div class="foot-in">
+    <p>Sajiku Kitchen<br>Rasa Nusantara, Hati yang Hangat<br>© 2026 Sajiku Kitchen. Dibuat oleh LYID Web Development</p>
+    <nav class="foot-links" aria-label="Tautan">
+      <a href="/">Portfolio</a>
+      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#ulasan">Ulasan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+  <div class="wa-row">
+    <a href="https://wa.me/6287897299985?text=Halo%2C%20saya%20mau%20konsultasi" class="btn btn--solid" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
 </div>
 </footer>
 
-<script>document.querySelector('.hamburger').addEventListener('click',function(){this.classList.toggle('active');var n=document.querySelector('.nav-links');n.classList.toggle('active');this.setAttribute('aria-expanded',n.classList.contains('active'))});
-document.querySelectorAll('.section,.hero,.menu-card,.testi-card,.about-grid,.contact-grid').forEach(function(el,i){el.classList.add('fade-in');el.style.transitionDelay=(i%6)*.08+'s'});var io=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el)});
-</script>
 <script>
-// Scroll progress
-window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;var b=document.getElementById('pb');if(b&&h>0)b.style.transform='scaleX('+window.scrollY/h+')'},{passive:true});
-// Fade in
-document.querySelectorAll('section,.fade-up').forEach(function(el,i){el.style.opacity='0';el.style.transform='translateY(30px)';el.style.transition='opacity .7s ease,transform .7s ease';el.style.transitionDelay=(i%6)*.08+'s'});
-var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';obs.unobserve(x.target)}})},{threshold:.1});
-document.querySelectorAll('section,.fade-up').forEach(function(el){obs.observe(el)});
-
-// Stagger support
-document.querySelectorAll('[data-stagger]').forEach(function(g){g.querySelectorAll('.stagger-item').forEach(function(el,i){el.style.transitionDelay=(i*.08)+'s'})});
+(function(){
+  var b=document.querySelector('.hamburger'),n=document.querySelector('.nav-links');
+  b.addEventListener('click',function(){var o=n.classList.toggle('active');
+    b.classList.toggle('active',o);b.setAttribute('aria-expanded',String(o));});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'&&n.classList.contains('active')){
+    n.classList.remove('active');b.classList.remove('active');b.setAttribute('aria-expanded','false');}});
+  var WA='https://wa.me/6287897299985?text=';
+  var g=function(id){var e=document.getElementById(id);return e?e.value.trim():'';};
+  document.getElementById('contactForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    window.open(WA+encodeURIComponent('Halo Sajiku Kitchen. Saya: '+g('contact-name')
+      +'. Email: '+g('contact-email')+'. WhatsApp: '+g('contact-wa')
+      +'. Pesan: '+(g('contact-msg')||'-')),'_blank','noopener');
+  });
+  document.getElementById('reservasiForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    window.open(WA+'Reservasi:%20Nama%3A%20'+encodeURIComponent(g('rname'))
+      +'%20WA%3A%20'+encodeURIComponent(g('rwa'))
+      +'%20Tgl%3A%20'+encodeURIComponent(g('rdate'))
+      +'%20Jam%3A%20'+encodeURIComponent(g('rtime'))
+      +'%20Orang%3A%20'+encodeURIComponent(g('rpeople')),'_blank','noopener');
+  });
+})();
 </script>
 </body>
 </html>

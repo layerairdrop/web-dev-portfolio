@@ -2,436 +2,388 @@
 <html lang="id">
 <head>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C6BH106VBQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C6BH106VBQ');</script>
 <meta charset="UTF-8">
-<meta name="description" content="Everafter Studio — Wedding & Event Organizer Jakarta">
+<meta name="description" content="Everafter Studio — Wedding &amp; Event Organizer Jakarta">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta property="og:title" content="Everafter Studio — Wedding & Event Organizer Jakarta">
-<meta property="og:description" content="Everafter Studio — Wedding & Event Organizer Jakarta">
-<meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80">
-<link rel="alternate" hreflang="id" href="https://ralies.biz.id/sites/07-wedding.html">
-<link rel="alternate" hreflang="en" href="https://ralies.biz.id/sites/07-wedding.html">
-<link rel="canonical" href="https://ralies.biz.id/sites/07-wedding.html">
-<meta property="og:url" content="https://ralies.biz.id/sites/07-wedding.html">
+<meta property="og:title" content="Everafter Studio — Wedding &amp; Event Organizer Jakarta">
+<meta property="og:description" content="Everafter Studio — Wedding &amp; Event Organizer Jakarta">
 <meta property="og:type" content="website">
-<title>Everafter Studio — Wedding & Event Organizer Jakarta</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap&display=swap&display=swap" rel="stylesheet">
+<title>Everafter Studio — Wedding &amp; Event Organizer Jakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;max-width:100vw;overflow-x:hidden}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-a,button{transition:background-color .2s, border-color .2s, color .2s ease}
-.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}.fade-in.visible{opacity:1;transform:translateY(0)}
-:is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:4px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip-link{position:absolute;top:-100%;left:16px;background:var(--rose);color:#fff;padding:12px 20px;border-radius:8px;z-index:200;font-weight:600;text-decoration:none;font-size:.85rem}
-.skip-link:focus{top:16px}
+/* Everafter Studio demo — light "editorial spread" identity.
+   The hero photo carries a solid scrim so every glyph on it is measured against a
+   known colour; services are an alternating editorial list (photo column), packages
+   are a three-column rate sheet with a real header row, gallery is a captioned grid.
+   One accent (brick), solid fills, no emoji glyph, no gradient.
+   Measured: ink 13.71:1, ink-2 7.77:1, muted 5.57:1, accent 5.28:1; white on accent 6.07:1. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 :root{
-  --bg:#fdfbf9;--surface:#fff;--card:#fff;--border:#ebe5de;
-  --text:#2c2420;--muted:#8a7e74;
-  --rose:#c9796b;--rose-dark:#b5685a;--rose-light:#f5e6e2;
-  --gold:#c4a265;--gold-light:#f8f0dd;
-  --green:#7a9e7e;
-  --radius:16px;--shadow:0 4px 24px rgba(44,36,32,.08)
+  --bg:#fbf8f4; --surface:#ffffff; --paper2:#f5eee7; --line:#e3d6c9; --line2:#cdbaa9;
+  --ink:#2a211c; --ink2:#544740; --muted:#6b5c53;
+  --accent:#9c4a3c; --accent-d:#7d3628; --wash:#f4e4de;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --dur:200ms; --ease:cubic-bezier(.16,1,.3,1);
+  --maxw:1120px;
 }
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500}
-.container{max-width:1100px;margin:0 auto;padding:0 24px}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--accent-d)}
+:is(a,button,input,select,textarea,summary):focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s5)}
+@media(min-width:768px){.wrap{padding:0 var(--s6)}}
 
-/* NAV */
+.pb{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;z-index:260}
 
-/* NAV PILL N1aN5 */
-.nav-links li.nav-pill a{display:inline-block;padding:8px 18px;border-radius:999px;color:var(--muted);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .2s ease}
-.nav-links li.nav-pill a:hover{background:rgba(59,130,246,.08);color:var(--accent)}
-.nav-links li.nav-pill.active a{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.25)}
-@media(max-width:768px){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
-  .nav-links li.nav-pill a{display:block;text-align:center;padding:14px 0;min-height:44px}
-  .nav-links li.nav-pill.active a{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
-}
-
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,251,249,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:16px 0}
-.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px}
-.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.02em}
-.logo span{color:var(--rose)}
-.nav-links{display:flex;gap:16px;list-style:none;background:transparent;padding:0;margin:0}
-.nav-links a{color:var(--muted);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .2s ease}
-.nav-links a:hover{color:var(--rose)}
-.btn-cta{background:var(--rose);color:#fff;padding:10px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.85rem;transition:background-color .2s, border-color .2s, color .2s}
-.btn-cta:hover{background:var(--rose-dark)}
-.btn-cta:active{transform:scale(.97)}
-
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(253,251,249,.92) 0%,rgba(253,251,249,.7) 50%,rgba(253,251,249,.4) 100%)}
-.hero-content{position:relative;z-index:1;padding:40px 0 60px 80px}
-.hero-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:600;color:var(--rose);text-transform:uppercase;letter-spacing:.2em;margin-bottom:16px}
-.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.1;margin-bottom:20px;font-weight:400}
-.hero h1 em{font-style:italic;color:var(--rose)}
-.hero p{font-size:1.15rem;color:var(--muted);max-width:480px;margin-bottom:36px}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
-.btn-primary{background:var(--rose);color:#fff;padding:14px 36px;border-radius:999px;text-decoration:none;font-weight:600;transition:background-color .2s, border-color .2s, color .2s}
-.btn-primary:hover{background:var(--rose-dark);transform:translateY(-2px)}
-.btn-primary:active{transform:translateY(0)}
-.btn-outline{border:1.5px solid var(--rose);color:var(--rose);padding:12px 36px;border-radius:999px;text-decoration:none;font-weight:600;transition:background-color .2s, border-color .2s, color .2s}
-.btn-outline:hover{background:var(--rose);color:#fff}
-.btn-outline:active{transform:scale(.97)}
-/* hero-float removed — unused at all breakpoints */
-
-/* STATS */
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:48px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stat{text-align:center}
-.stat h3{font-size:2.2rem;color:var(--rose);font-weight:400}
-.stat p{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-
-/* SERVICES */
-.section{padding:40px 0 60px 80px}
-.section-title{text-align:left;font-size:2.2rem;margin-bottom:12px;font-weight:400}
-.section-sub{text-align:left;color:var(--muted);max-width:500px;margin:0 auto 48px}
-.serv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
-.serv-card{display:grid;grid-template-columns:180px 1fr;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .2s,box-shadow .2s}
-.serv-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.serv-img{height:100%;min-height:200px;position:relative;overflow:hidden}
-.serv-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.serv-card:hover .serv-img img{transform:scale(1.05)}
-.serv-body{padding:24px}
-.serv-body h3{font-size:1.3rem;margin-bottom:8px}
-.serv-body p{font-size:.85rem;color:var(--muted);margin-bottom:12px}
-.serv-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--rose)}
-
-/* GALLERY */
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:250px 250px;gap:12px}
-.gallery-item{border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
-.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.gallery-item:hover img{transform:scale(1.08)}
-.gallery-item:nth-child(1){grid-column:1/3;grid-row:1/3}
-.gallery-item .gallery-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.5));opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:20px}
-.gallery-item:hover .gallery-overlay{opacity:1}
-.gallery-overlay span{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.2rem}
-
-/* PACKAGES */
-.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.pkg-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;text-align:center;transition:background-color .2s, border-color .2s, color .2s}
-.pkg-card:hover{border-color:var(--rose);transform:translateY(-4px);box-shadow:var(--shadow)}
-.pkg-card.featured{border-color:var(--rose);box-shadow:0 0 30px rgba(201,121,107,.1)}
-.pkg-card .tier{font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:600;color:var(--rose);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
-.pkg-card .price{font-size:2rem;margin-bottom:4px}
-.pkg-card .price-sub{font-size:.8rem;color:var(--muted);margin-bottom:24px}
-.pkg-card ul{list-style:none;text-align:left;margin-bottom:24px}
-.pkg-card li{padding:8px 0;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
-.pkg-card li:last-child{border:none}
-.pkg-card li::before{content:"~";color:var(--rose);font-weight:700}
-.btn-card{display:block;width:100%;padding:12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;transition:background-color .2s, border-color .2s, color .2s;text-align:center}
-.btn-card.outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
-.btn-card.outline:hover{border-color:var(--rose);color:var(--rose)}
-.btn-card.outline:active{transform:scale(.97)}
-.btn-card.filled{background:var(--rose);color:#fff;border:none}
-.btn-card.filled:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,121,107,.3)}
-.btn-card.filled:active{transform:translateY(0)}
-
-/* TESTIMONIALS */
-.testi-section{background:var(--rose-light);padding:40px 0 60px 80px}
-.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.testi-card{background:var(--surface);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
-.testi-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(44,36,32,.12)}
-.testi-card .stars{color:var(--gold);margin-bottom:12px}
-.testi-card p{font-style:italic;color:var(--muted);margin-bottom:16px;font-size:.95rem;line-height:1.7}
-.testi-author{display:flex;align-items:center;gap:12px}
-.testi-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--rose-light)}
-.testi-name{font-weight:600;font-size:.9rem}
-.testi-role{font-size:.8rem;color:var(--muted)}
-
-/* CTA */
-.cta{text-align:center;padding:40px 0 60px 80px;position:relative}
-.cta h2{font-size:2.5rem;margin-bottom:12px}
-.cta p{color:var(--muted);margin-bottom:32px;max-width:450px;margin-left:auto;margin-right:auto}
-.btn-wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:14px 32px;border-radius:999px;text-decoration:none;font-weight:600;transition:background-color .2s, border-color .2s, color .2s}
-.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.25)}
-.btn-wa:active{transform:translateY(0);box-shadow:none}
-
-/* FOOTER */
-footer{background:var(--text);color:#c4b5a5;padding:48px 0 24px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px}
-.footer-col h4{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:16px}
-.footer-col p,.footer-col a{font-size:.85rem;color:#8a7e74;text-decoration:none;display:block;margin-bottom:8px}
-.footer-col a:hover{color:var(--rose)}
-.footer-bottom{text-align:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:#5a5047}
-
-/* HAMBURGER */
-.hamburger{display:none;background:none;border:none;cursor:pointer;padding:10px;z-index:110;min-height:44px;min-width:44px}
-.hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;transition:transform .3s, border-color .3s, box-shadow .3s}
+/* ---------- nav ---------- */
+.nav{position:absolute;top:0;left:0;right:0;z-index:120;
+  background:#241b16;border-bottom:1px solid rgba(255,255,255,.14)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  min-height:72px;padding:8px 0;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--serif);
+  font-size:22px;font-weight:500;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.logo em{font-style:italic;color:#f0cfc4;margin-left:1px}
+.nav-links{display:none;gap:2px;align-items:center}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;
+  border-radius:8px;color:#f1e6df;font-size:14.5px;font-weight:500;text-decoration:none;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nav-links a:hover{background:rgba(255,255,255,.14);color:#fff}
+.btn-nav{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 20px;border-radius:999px;background:#fff;color:var(--ink);font-size:13.5px;
+  font-weight:600;text-decoration:none;flex:0 0 auto;
+  transition:background-color var(--dur) var(--ease)}
+.btn-nav:hover{background:var(--wash)}
+.hamburger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.4);border-radius:8px;
+  cursor:pointer;padding:10px;min-height:44px;min-width:44px;z-index:130}
+.hamburger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
+  transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
 .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hamburger.active span:nth-child(2){opacity:0}
 .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-
-/* MOBILE */
-@media(max-width:1024px){
-  .hero h1{font-size:2.5rem}
-}
-@media(max-width:768px){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
-  .hamburger{display:block}
-  .nav-inner{position:relative}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(253,251,249,.98);backdrop-filter:blur(16px);flex-direction:column;padding:16px 24px;gap:0;border-bottom:1px solid var(--border)}
+@media(min-width:900px){.nav-links{display:flex}.hamburger{display:none}}
+@media(max-width:899px){
+  .nav-links{display:none;width:100%;flex-direction:column;gap:0;background:rgba(20,15,12,.97);
+    border-radius:10px;margin-top:10px;padding:6px 10px}
   .nav-links.active{display:flex}
-  
-  .nav-links a{display:block;padding:8px 0;min-height:44px;display:flex;align-items:center}
-  .stats-bar{grid-template-columns:1fr 1fr}
-  .serv-card{grid-template-columns:1fr}
-  .serv-img{height:200px}
-  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
-  .gallery-item:nth-child(1){grid-column:1/3}
-  .gallery-item{height:200px}
-  .gallery-item:nth-child(1){height:300px}
-  .pkg-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .hero h1{font-size:2.5rem}
-}
-@media(max-width:428px){
-  .hero h1{font-size:1.8rem}
-  .hero p{font-size:1rem}
-  .section{padding:40px 0 60px}
-  .section-title{font-size:1.8rem}
-  .stats-bar{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr}
+  .nav-links a{display:flex;width:100%;min-height:48px;padding:0 6px}
 }
 
-/* === Premium Animations === */
-.ken-burns{animation:ken-burns 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes ken-burns{0%{transform:scale(1)}100%{transform:scale(1.06)}}
-.stagger-item{opacity:0;transform:translateY(25px);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
-.stagger-item.visible{opacity:1;transform:translateY(0)}
-.zoom-hover{overflow:hidden}
-.zoom-hover img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.zoom-hover:hover img{transform:scale(1.04)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.fade-in,.stagger-item{opacity:1!important;transform:none!important}.ken-burns{animation:none!important}}
+/* ---------- hero: photo + solid scrim (measured, not guessed) ---------- */
+.hero{position:relative;padding:calc(var(--s8) + 30px) 0 var(--s7);overflow:clip;
+  background:#2a211c}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5}
+/* flat scrim, no gradient: guarantees a known backdrop luminance for every glyph */
+.hero-scrim{position:absolute;inset:0;z-index:1;background:rgba(26,19,15,.55)}
+.hero-in{position:relative;z-index:2}
+@media(min-width:820px){.hero{padding:calc(var(--s9) + 10px) 0 var(--s8)}}
+.hero-label{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#f2d9cf;margin-bottom:var(--s3)}
+.hero-label::before{content:"";width:26px;height:1px;background:#f2d9cf;display:block}
+.hero h1{font-size:clamp(2.15rem,6vw,3.85rem);font-weight:400;letter-spacing:-.03em;
+  color:#fff;line-height:1.04;margin-bottom:var(--s4);max-width:15ch}
+.hero h1 em{font-style:italic;color:#f5d3c7}
+.hero-sub{font-size:16.5px;line-height:1.62;color:#efe2db;max-width:46ch;
+  margin-bottom:var(--s5)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid transparent;
+  font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease)}
+.btn--solid{background:var(--accent);color:#fff}
+.btn--solid:hover{background:var(--accent-d)}
+.btn--ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(0,0,0,.22)}
+.btn--ghost:hover{background:rgba(255,255,255,.16);border-color:#fff}
+.btn--line{border-color:var(--line2);color:var(--ink);background:transparent}
+.btn--line:hover{border-color:var(--ink);background:var(--surface)}
 
-/* iOS FADE-IN FIX */
-.fade-in{opacity:1!important;transform:none!important;transition:opacity .6s ease,transform .6s ease}
-.fade-in.visible{opacity:1!important;transform:none!important}
+/* ---------- stats strip under hero ---------- */
+.stats{border-bottom:1px solid var(--line);background:var(--surface)}
+.stats-grid{display:grid;gap:1px;background:var(--line)}
+@media(min-width:560px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);padding:var(--s4) var(--s5);min-width:0}
+.stat b{display:block;font-family:var(--serif);font-size:27px;font-weight:500;
+  letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
 
+/* ---------- section shell ---------- */
+.section{padding:var(--s7) 0;border-bottom:1px solid var(--line)}
+@media(min-width:768px){.section{padding:var(--s8) 0}}
+.section--tint{background:var(--surface)}
+.section:last-of-type{border-bottom:none}
+.sec-head{display:grid;gap:var(--s2);margin-bottom:var(--s6);max-width:64ch}
+.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.25rem);font-weight:400;letter-spacing:-.026em}
+.sec-head p{color:var(--ink2);font-size:15.5px;line-height:1.62}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent-d);display:block;margin-bottom:6px}
 
-
-
-
-/* ---- LYID theme repair (appended 28 Nov 2026) ---- */
-/* These files declare a light background (--bg:#fffbf5) but colour headings and
- * body text for a dark band. Every rule below re-points a dark-surface colour at
- * the light palette; nothing here changes layout, copy, or price. */
-:root{
-  --muted:#575757;
-  --line:#e8dccd;
-  --ink-2:#4a4a4a;
+/* ---------- services: alternating editorial rows ---------- */
+.serv{border-top:1px solid var(--line2)}
+.serv-row{display:grid;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+@media(min-width:800px){
+  .serv-row{grid-template-columns:230px minmax(0,1fr) 150px;gap:var(--s6);align-items:center}
 }
-body{color:var(--text)}
-.hero h1,.section-title,.menu-body h3,.about-text h2,.testi-author,
-.stat h3,.contact h2,.page-title{color:var(--text)}
-.hero p,.section-sub,.menu-body p,.about-text p,.testi-card p,.testi-role,
-.stat p,.footer p,footer p{color:var(--ink-2)}
-.menu-card,.stat,.testi-card{background:var(--surface);border-color:var(--line)}
-.about-img{border-color:var(--line)}
-.btn-outline{border:2px solid var(--line);color:var(--text);background:var(--surface);backdrop-filter:none}
-.btn-outline:hover{background:#f3ece2;border-color:#d9cbb8}
-.btn-primary,.btn-wa{background:var(--accent);color:#fff;box-shadow:none}
-.btn-primary:hover,.btn-wa:hover{background:#b8480a;opacity:1}
-.nav-links li.nav-pill.active a{background:var(--accent);box-shadow:none}
-.nav-links li.nav-pill a:hover{background:#f3ece2}
-/* secondary surfaces these templates also painted for a dark band */
-.map-wrap{background:#f3ece2;color:var(--ink-2);border:1px dashed #d9cbb8}
-.contact-item,.contact-item a,.contact-item span{color:var(--ink-2)}
-.contact-item .icon{color:var(--accent)}
-.hero-badge{color:#1e7a45;background:#e8f6ec;border-color:#b9e2c6}
-.testi-stars{color:#8a6a1f}
-.logo{color:var(--text)}
-.btn-wa{background:var(--accent);color:#fff}
-.btn-primary{background:var(--accent);color:#fff}
-/* hero band: text sits on a photo, so give it a scrim and keep it light on purpose */
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;
-  background:rgba(28,22,18,.62)}
-.hero > .container,.hero > *{position:relative;z-index:1}
-.hero h1,.hero h2{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.hero p{color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4)}
-/* contact block heading + tags */
-h3{color:var(--text)}
-.menu-tag{background:#f0e2d2;color:#7a3a18;border:1px solid #e0cbb2}
-/* slop markers */
-.menu-card,.stat,.testi-card,.nav-links a,.nav-links li.nav-pill a,
-.btn-primary,.btn-outline,.hamburger span{transition-property:background-color,border-color,color,transform,box-shadow}
-.nav-links li.nav-pill.active a,.btn-primary{background-image:none}
-/* ---- end theme repair ---- */
+.serv-img{aspect-ratio:4/3;overflow:clip;border-radius:10px;background:var(--paper2)}
+.serv-img img{width:100%;height:100%;object-fit:cover}
+.serv-main h3{font-size:19px;font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+.serv-main p{font-size:14.5px;line-height:1.62;color:var(--ink2)}
+.serv-price{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--accent-d);
+  white-space:nowrap}
+@media(max-width:799px){.serv-price{font-size:16px}}
+
+/* ---------- packages: rate sheet ---------- */
+.rate{border:1px solid var(--line2);border-radius:12px;overflow:clip;background:var(--surface)}
+.rate-row{display:grid;gap:var(--s3);padding:var(--s5);
+  border-bottom:1px solid var(--line)}
+.rate-row:last-child{border-bottom:none}
+@media(min-width:860px){
+  .rate-row{grid-template-columns:196px 168px minmax(0,1fr) 164px;gap:var(--s5);
+    align-items:center;padding:var(--s5) var(--s5)}
+}
+.rate--featured{background:var(--wash)}
+.rate-name{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rate-name b{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.02em;
+  color:var(--ink)}
+.rate-tag{display:inline-flex;align-items:center;min-height:22px;padding:1px 8px;
+  border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase}
+.rate-price{font-family:var(--serif);font-size:23px;font-weight:500;color:var(--ink);
+  letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.rate-price small{display:block;font-family:'Instrument Sans',sans-serif;font-size:12px;
+  font-weight:500;color:var(--muted);margin-top:3px;white-space:normal}
+.rate-feats{display:flex;flex-wrap:wrap;gap:4px 16px}
+.rate-feats li{display:flex;align-items:baseline;gap:7px;font-size:13.5px;color:var(--ink2);
+  min-width:0;line-height:1.5}
+.rate-feats li::before{content:"";width:5px;height:5px;flex:0 0 auto;border-radius:50%;
+  border:1px solid var(--accent);transform:translateY(-2px)}
+.rate-row .btn{width:100%;min-height:44px;padding:10px 16px;font-size:13.5px}
+
+/* ---------- gallery: captioned grid ---------- */
+.gal{display:grid;gap:var(--s3)}
+@media(min-width:560px){.gal{grid-template-columns:1fr 1fr}}
+@media(min-width:940px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal figure{margin:0;border-radius:10px;overflow:clip;background:var(--paper2);
+  border:1px solid var(--line)}
+.gal .ph{aspect-ratio:4/3;overflow:clip}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{padding:10px var(--s4);font-size:13px;font-weight:600;color:var(--ink2);
+  background:var(--surface);border-top:1px solid var(--line)}
+@media(min-width:940px){.gal figure:first-child{grid-column:span 2}}
+@media(min-width:940px){.gal figure:first-child .ph{aspect-ratio:16/9}}
+
+/* ---------- reviews ---------- */
+.rev{border-top:1px solid var(--line2)}
+.rev blockquote{margin:0;padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+.rev blockquote:last-child{border-bottom:none}
+.rev .rating{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent-d);margin-bottom:var(--s2)}
+.rev .rating .dots{display:inline-flex;gap:3px}
+.rev .rating .dots i{width:6px;height:6px;border-radius:50%;background:var(--accent);
+  display:block}
+.rev p{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink);
+  letter-spacing:-.01em;max-width:60ch;margin-bottom:var(--s3)}
+.rev .who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.rev .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.rev .who b{color:var(--ink);font-weight:600;font-size:13.5px}
+
+/* ---------- cta ---------- */
+.cta{padding:var(--s7) 0;background:var(--accent);color:#fff}
+.cta h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:400;color:#fff;
+  margin-bottom:var(--s2);max-width:24ch}
+.cta p{color:#f7e6e0;font-size:15.5px;margin-bottom:var(--s5);max-width:46ch}
+.cta .btn{background:#fff;color:var(--accent-d);font-weight:700}
+.cta .btn:hover{background:#f7e6e0}
+
+/* ---------- rsvp ---------- */
+.rsvp{display:grid;gap:var(--s3);max-width:520px}
+.fg label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.inp{width:100%;min-height:48px;padding:11px 13px;font-family:inherit;font-size:16px;
+  color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:9px;
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+textarea.inp{min-height:88px;resize:vertical;line-height:1.6}
+.inp::placeholder{color:var(--muted);opacity:1}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--wash)}
+.rsvp .btn{width:100%}
+.rsvp-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- footer ---------- */
+.foot{padding:var(--s6) 0 var(--s5);background:var(--bg)}
+.foot-grid{display:grid;gap:var(--s5);padding-bottom:var(--s5);
+  border-bottom:1px solid var(--line)}
+@media(min-width:640px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+@media(min-width:940px){.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1.1fr}}
+.foot-col h4{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:var(--s2)}
+.foot-col p{font-size:13.5px;color:var(--ink2);line-height:1.65;max-width:34ch}
+.foot-col nav{display:flex;flex-direction:column}
+.foot-col a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;
+  color:var(--ink2);text-decoration:none;transition:color var(--dur) var(--ease)}
+.foot-col a:hover{color:var(--accent-d)}
+.foot-bottom{padding-top:var(--s4);font-size:12.5px;color:var(--muted);line-height:1.7}
+.wa-row{padding-top:var(--s4)}
+.wa-row .btn{width:100%}
+@media(min-width:520px){.wa-row .btn{width:auto}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
 </style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Everafter Studio",
-  "url": "https://ralies.biz.id/sites/07-wedding.html",
-  "description": "Everafter Studio - Dibuat oleh LYID Web Development"
-}
-</script>
 </head>
 <body>
-<div style="position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);z-index:1001;transform-origin:left;transform:scaleX(0);width:100%" id="pb"></div>
-<a href="/" style="position:fixed;top:16px;left:16px;z-index:999;background:rgba(0,0,0,.7);color:#fff;padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);transition:background .2s" onmouseover="this.style.background='rgba(0,0,0,.9)'" onmouseout="this.style.background='rgba(0,0,0,.7)'">← Portfolio</a>
+<div class="pb" id="pb" aria-hidden="true"></div>
+<a href="#layanan" class="skip">Skip to content</a>
 
-<a href="#layanan" class="skip-link">Skip to content</a>
-
-<nav>
-<div class="nav-inner">
-  <div class="logo">Ever<span>after</span></div>
+<nav class="nav" aria-label="Utama">
+<div class="wrap nav-in">
+  <a href="#" class="logo">Ever<em>after</em></a>
   <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
-    <li class="nav-pill"><a href="#layanan">Layanan</a></li>
-    <li class="nav-pill"><a href="#galeri">Galeri</a></li>
-    <li class="nav-pill"><a href="#paket">Paket</a></li>
-    <li class="nav-pill"><a href="#ulasan">Ulasan</a></li>
+    <li><a href="/">Portfolio</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#paket">Paket</a></li>
+    <li><a href="#ulasan">Ulasan</a></li>
   </ul>
-  <a href="https://wa.me/6287897299985" class="btn-cta" target="_blank" rel="noopener">Konsultasi Gratis</a>
+  <a href="https://wa.me/6287897299985" class="btn-nav" target="_blank" rel="noopener">Konsultasi Gratis</a>
 </div>
 </nav>
 
 <section class="hero">
 <div class="hero-bg">
-  <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1400&q=80" alt="Wedding decoration" loading="eager" width="800" height="600" loading="lazy">
-  <div class="hero-overlay"></div>
+  <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1400&q=80" alt="Dekorasi pernikahan" width="1400" height="933">
 </div>
-<div class="container hero-content">
-  <div class="hero-label">Wedding & Event Organizer Jakarta</div>
-  <h1>Wujudkan<br>Momen <em>Istimewa</em><br>Anda</h1>
-  <p>Dari pernikahan intimate sampai event besar — kami bantu dari konsep sampai hari-H. Profesional, detail, dan penuh cinta.</p>
+<div class="hero-scrim"></div>
+<div class="wrap hero-in">
+  <div class="hero-label">Wedding &amp; Event Organizer Jakarta</div>
+  <h1>Wujudkan Momen <em>Istimewa</em> Anda</h1>
+  <p class="hero-sub">Dari pernikahan intimate sampai event besar — kami bantu dari konsep sampai hari-H. Profesional, detail, dan penuh cinta.</p>
   <div class="hero-btns">
-    <a href="#paket" class="btn-primary">Lihat Paket</a>
-    <a href="https://wa.me/6287897299985" class="btn-outline" target="_blank" rel="noopener">Chat WhatsApp</a>
+    <a href="#paket" class="btn btn--solid">Lihat Paket</a>
+    <a href="https://wa.me/6287897299985" class="btn btn--ghost" target="_blank" rel="noopener">Chat WhatsApp</a>
   </div>
 </div>
 </section>
 
-<section class="container stats-bar">
-  <div class="stat"><h3>200+</h3><p>Event Terselenggara</p></div>
-  <div class="stat"><h3>98%</h3><p>Klien Puas</p></div>
-  <div class="stat"><h3>8</h3><p>Tahun Pengalaman</p></div>
-  <div class="stat"><h3>15</h3><p>Tim Profesional</p></div>
-</section>
-
-<section style="padding:40px 0;text-align:center;background:var(--rose-light)">
-<div class="container">
-  <div style="font-size:.8rem;color:var(--rose);text-transform:uppercase;letter-spacing:.2em;margin-bottom:8px">Save The Date</div>
-  <h3 style="font-size:1.5rem;margin-bottom:24px">Pernikahan Putri & Andika</h3>
-  <div id="countdown" style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
-    <div style="background:var(--surface);border-radius:12px;padding:20px 28px;min-width:80px;box-shadow:var(--shadow)">
-      <div id="cd-days" style="font-size:2rem;font-weight:700;color:var(--rose);font-family:'Cormorant Garamond',serif">--</div>
-      <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase">Hari</div>
-    </div>
-    <div style="background:var(--surface);border-radius:12px;padding:20px 28px;min-width:80px;box-shadow:var(--shadow)">
-      <div id="cd-hours" style="font-size:2rem;font-weight:700;color:var(--rose);font-family:'Cormorant Garamond',serif">--</div>
-      <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase">Jam</div>
-    </div>
-    <div style="background:var(--surface);border-radius:12px;padding:20px 28px;min-width:80px;box-shadow:var(--shadow)">
-      <div id="cd-mins" style="font-size:2rem;font-weight:700;color:var(--rose);font-family:'Cormorant Garamond',serif">--</div>
-      <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase">Menit</div>
-    </div>
-    <div style="background:var(--surface);border-radius:12px;padding:20px 28px;min-width:80px;box-shadow:var(--shadow)">
-      <div id="cd-secs" style="font-size:2rem;font-weight:700;color:var(--rose);font-family:'Cormorant Garamond',serif">--</div>
-      <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase">Detik</div>
-    </div>
-  </div>
+<section class="stats">
+<div class="stats-grid">
+  <div class="stat"><b>200+</b><span>Event Terselenggara</span></div>
+  <div class="stat"><b>98%</b><span>Klien Puas</span></div>
+  <div class="stat"><b>8</b><span>Tahun Pengalaman</span></div>
+  <div class="stat"><b>15</b><span>Tim Profesional</span></div>
 </div>
 </section>
 
 <section class="section" id="layanan">
-<div class="container">
-  <div 
-  <h2 class="section-title">Apa yang Kami Kerjakan</h2>
-  <p class="section-sub">Full-service wedding dan event organizer untuk setiap momen spesial Anda</p>
-  <div class="serv-grid">
-    <div class="serv-card">
-      <div class="serv-img">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" alt="Wedding" loading="lazy" width="800" height="600" loading="lazy">
-      </div>
-      <div class="serv-body">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Layanan</span>
+    <h2>Apa yang Kami Kerjakan</h2>
+    <p>Full-service wedding dan event organizer untuk setiap momen spesial Anda</p>
+  </div>
+  <div class="serv">
+    <div class="serv-row">
+      <div class="serv-img"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Suasana acara pernikahan" loading="lazy" width="600" height="450"></div>
+      <div class="serv-main">
         <h3>Wedding Organizer</h3>
         <p>Pernikahan impian dari A-Z. Dekorasi, catering, dokumentasi, entertainment — semua diurus.</p>
-        <div class="serv-price">Mulai Rp 25jt</div>
       </div>
+      <div class="serv-price">Mulai Rp 25jt</div>
     </div>
-    <div class="serv-card">
-      <div class="serv-img">
-        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt="Event" loading="lazy" width="800" height="600" loading="lazy">
-      </div>
-      <div class="serv-body">
+    <div class="serv-row">
+      <div class="serv-img"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Suasana acara korporat" loading="lazy" width="600" height="450"></div>
+      <div class="serv-main">
         <h3>Corporate Event</h3>
         <p>Gathering, seminar, launching produk, gala dinner. Konsep kreatif, eksekusi profesional.</p>
-        <div class="serv-price">Mulai Rp 15jt</div>
       </div>
+      <div class="serv-price">Mulai Rp 15jt</div>
     </div>
-    <div class="serv-card">
-      <div class="serv-img">
-        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=400&q=80" alt="Decoration" loading="lazy" width="800" height="600" loading="lazy">
-      </div>
-      <div class="serv-body">
-        <h3>Dekorasi & Styling</h3>
+    <div class="serv-row">
+      <div class="serv-img"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80" alt="Dekorasi venue" loading="lazy" width="600" height="450"></div>
+      <div class="serv-main">
+        <h3>Dekorasi &amp; Styling</h3>
         <p>Transformasi venue jadi magical. Rustic, elegant, modern, traditional — sesuai tema Anda.</p>
-        <div class="serv-price">Mulai Rp 8jt</div>
       </div>
+      <div class="serv-price">Mulai Rp 8jt</div>
     </div>
-    <div class="serv-card">
-      <div class="serv-img">
-        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&q=80" alt="Documentation" loading="lazy" width="800" height="600" loading="lazy">
-      </div>
-      <div class="serv-body">
+    <div class="serv-row">
+      <div class="serv-img"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80" alt="Sesi dokumentasi" loading="lazy" width="600" height="450"></div>
+      <div class="serv-main">
         <h3>Dokumentasi</h3>
         <p>Foto + video cinematic. Drone, same-day edit, album premium. Abadikan momen selamanya.</p>
-        <div class="serv-price">Mulai Rp 5jt</div>
       </div>
+      <div class="serv-price">Mulai Rp 5jt</div>
     </div>
   </div>
 </div>
 </section>
 
-<section class="section" id="galeri" style="background:var(--surface)">
-<div class="container">
-  <h2 class="section-title">Momen yang Kami Ciptakan</h2>
-  <p class="section-sub">Beberapa hasil karya kami</p>
-  <div class="gallery-grid">
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=800&q=80" alt="Wedding ceremony" loading="lazy" width="800" height="600" loading="lazy">
-      <div class="gallery-overlay"><span>Pernikahan Adat Jawa</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" alt="Flower arrangement" loading="lazy" width="800" height="600" loading="lazy">
-      <div class="gallery-overlay"><span>Dekorasi Bunga</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600&q=80" alt="Wedding rings" loading="lazy" width="800" height="600" loading="lazy">
-      <div class="gallery-overlay"><span>Detail Cincin</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Event setup" loading="lazy" width="800" height="600" loading="lazy">
-      <div class="gallery-overlay"><span>Gala Dinner</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Event lighting" loading="lazy" width="800" height="600" loading="lazy">
-      <div class="gallery-overlay"><span>Festival Lights</span></div>
-    </div>
+<section class="section section--tint" id="galeri">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Galeri</span>
+    <h2>Momen yang Kami Ciptakan</h2>
+    <p>Beberapa hasil karya kami</p>
+  </div>
+  <div class="gal">
+    <figure>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=900&q=80" alt="Upacara pernikahan" loading="lazy" width="900" height="506"></div>
+      <figcaption>Pernikahan Adat Jawa</figcaption>
+    </figure>
+    <figure>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" alt="Rangkaian bunga" loading="lazy" width="600" height="450"></div>
+      <figcaption>Dekorasi Bunga</figcaption>
+    </figure>
+    <figure>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600&q=80" alt="Cincin pernikahan" loading="lazy" width="600" height="450"></div>
+      <figcaption>Detail Cincin</figcaption>
+    </figure>
+    <figure>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Penataan acara" loading="lazy" width="600" height="450"></div>
+      <figcaption>Gala Dinner</figcaption>
+    </figure>
+    <figure>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Pencahayaan acara" loading="lazy" width="600" height="450"></div>
+      <figcaption>Festival Lights</figcaption>
+    </figure>
   </div>
 </div>
 </section>
 
 <section class="section" id="paket">
-<div class="container">
-  <h2 class="section-title">Pilih Paket Impian Anda</h2>
-  <p class="section-sub">Paket fleksibel yang bisa dikustomisasi sesuai kebutuhan</p>
-  <div class="pkg-grid">
-    <div class="pkg-card">
-      <div class="tier">Intimate</div>
-      <div class="price">Rp 25jt</div>
-      <div class="price-sub">50-100 tamu</div>
-      <ul>
+<div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Paket</span>
+    <h2>Pilih Paket Impian Anda</h2>
+    <p>Paket fleksibel yang bisa dikustomisasi sesuai kebutuhan</p>
+  </div>
+  <div class="rate">
+    <div class="rate-row">
+      <div class="rate-name"><b>Intimate</b></div>
+      <div class="rate-price">Rp 25jt<small>50-100 tamu</small></div>
+      <ul class="rate-feats">
         <li>Venue coordination</li>
         <li>Dekorasi basic</li>
         <li>Catering 50 pax</li>
@@ -439,13 +391,12 @@ h3{color:var(--text)}
         <li>MC + music</li>
         <li>Wedding organizer</li>
       </ul>
-      <a href="https://wa.me/6287897299985" class="btn-card outline" target="_blank" rel="noopener">Pilih Paket</a>
+      <a href="https://wa.me/6287897299985" class="btn btn--line" target="_blank" rel="noopener">Pilih Paket</a>
     </div>
-    <div class="pkg-card featured">
-      <div class="tier">Classic</div>
-      <div class="price">Rp 65jt</div>
-      <div class="price-sub">100-300 tamu</div>
-      <ul>
+    <div class="rate-row rate--featured">
+      <div class="rate-name"><b>Classic</b><span class="rate-tag">Favorit</span></div>
+      <div class="rate-price">Rp 65jt<small>100-300 tamu</small></div>
+      <ul class="rate-feats">
         <li>Semua fitur Intimate</li>
         <li>Dekorasi premium</li>
         <li>Catering 200 pax</li>
@@ -454,13 +405,12 @@ h3{color:var(--text)}
         <li>Bridal makeup</li>
         <li>Invitation design</li>
       </ul>
-      <a href="https://wa.me/6287897299985" class="btn-card filled" target="_blank" rel="noopener">Pilih Paket</a>
+      <a href="https://wa.me/6287897299985" class="btn btn--solid" target="_blank" rel="noopener">Pilih Paket</a>
     </div>
-    <div class="pkg-card">
-      <div class="tier">Grand</div>
-      <div class="price">Rp 150jt+</div>
-      <div class="price-sub">300-1000 tamu</div>
-      <ul>
+    <div class="rate-row">
+      <div class="rate-name"><b>Grand</b></div>
+      <div class="rate-price">Rp 150jt+<small>300-1000 tamu</small></div>
+      <ul class="rate-feats">
         <li>Semua fitur Classic</li>
         <li>Dekorasi luxury custom</li>
         <li>Catering 500+ pax</li>
@@ -469,135 +419,166 @@ h3{color:var(--text)}
         <li>Full documentation team</li>
         <li>VIP guest management</li>
       </ul>
-      <a href="https://wa.me/6287897299985" class="btn-card outline" target="_blank" rel="noopener">Konsultasi</a>
+      <a href="https://wa.me/6287897299985" class="btn btn--line" target="_blank" rel="noopener">Konsultasi</a>
     </div>
   </div>
 </div>
 </section>
 
-<section class="testi-section" id="ulasan">
-<div class="container">
-  <div 
-  <h2 class="section-title">Cerita Mereka</h2>
-  <p class="section-sub">Kebahagiaan klien adalah hadiah terbesar kami</p>
-  <div class="testi-grid">
-    <div class="testi-card">
-      <div class="stars">★ ★ ★ ★ ★</div>
+<section class="section section--tint" id="ulasan">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Ulasan</span>
+    <h2>Cerita Mereka</h2>
+    <p>Kebahagiaan klien adalah hadiah terbesar kami</p>
+  </div>
+  <div class="rev">
+    <blockquote>
+      <div class="rating"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> 5 dari 5</div>
       <p>"Tim Everafter luar biasa! Dari konsultasi pertama sampai hari-H, semuanya berjalan sempurna. Dekorasi-nya beautiful beyond my dreams."</p>
-      <div class="testi-author">
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="Client" class="testi-avatar" loading="lazy" width="800" height="600" loading="lazy">
-        <div><div class="testi-name">Putri & Andika</div><div class="testi-role">Wedding, Desember 2025</div></div>
+      <div class="who">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="" width="80" height="80" loading="lazy">
+        <span><b>Putri &amp; Andika</b> — Wedding, Desember 2025</span>
       </div>
-    </div>
-    <div class="testi-card">
-      <div class="stars">★ ★ ★ ★ ★</div>
+    </blockquote>
+    <blockquote>
+      <div class="rating"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> 5 dari 5</div>
       <p>"Company gathering kami jadi event terbaik tahun ini. Klien kami impressed banget. Terima kasih Everafter!"</p>
-      <div class="testi-author">
-        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Client" class="testi-avatar" loading="lazy" width="800" height="600" loading="lazy">
-        <div><div class="testi-name">Rudi Hartono</div><div class="testi-role">Corporate Event, PT Maju Jaya</div></div>
+      <div class="who">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="" width="80" height="80" loading="lazy">
+        <span><b>Rudi Hartono</b> — Corporate Event, PT Maju Jaya</span>
       </div>
-    </div>
-    <div class="testi-card">
-      <div class="stars">★ ★ ★ ★ ★</div>
+    </blockquote>
+    <blockquote>
+      <div class="rating"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> 5 dari 5</div>
       <p>"Budget kami terbatas tapi hasilnya tetap wow. Tim-nya kreatif dan solution-oriented. Highly recommended!"</p>
-      <div class="testi-author">
-        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="Client" class="testi-avatar" loading="lazy" width="800" height="600" loading="lazy">
-        <div><div class="testi-name">Sari & Budi</div><div class="testi-role">Wedding, Maret 2026</div></div>
+      <div class="who">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="" width="80" height="80" loading="lazy">
+        <span><b>Sari &amp; Budi</b> — Wedding, Maret 2026</span>
       </div>
-    </div>
+    </blockquote>
   </div>
 </div>
 </section>
 
 <section class="cta">
-<div class="container">
+<div class="wrap">
   <h2>Siap Wujudkan Momen Impian?</h2>
   <p>Konsultasi gratis. Ceritakan visi Anda, kami yang eksekusi.</p>
-  <a href="https://wa.me/6287897299985?text=Halo%2C%20saya%20tertarik%20dengan%20jasa%20wedding%2Fevent%20organizer" class="btn-wa" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
+  <a href="https://wa.me/6287897299985?text=Halo%2C%20saya%20tertarik%20dengan%20jasa%20wedding%2Fevent%20organizer" class="btn" target="_blank" rel="noopener">Chat WhatsApp</a>
 </div>
 </section>
 
-<section class="section" id="rsvp" style="background:var(--rose-light)">
-<div class="container" style="max-width:600px">
-  <h2 class="section-title">Konfirmasi Kehadiran</h2>
-  <p class="section-sub">Mohon konfirmasi kehadiran Anda</p>
-  <div style="display:grid;gap:12px">
-    <label for="rsvp-name" class="sr-only">Nama Lengkap</label><input type="text" id="rsvp-name" placeholder="Nama Lengkap" style="padding:12px 16px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:16px;background:var(--surface)" autocomplete="name">
-    <label for="rsvp-wa" class="sr-only">No. WhatsApp</label><input type="tel" id="rsvp-wa" placeholder="No. WhatsApp" style="padding:12px 16px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:16px;background:var(--surface)" autocomplete="tel">
-    <label for="rsvp-confirm" class="sr-only">Konfirmasi Kehadiran</label><select id="rsvp-confirm" style="padding:12px 16px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:16px;background:var(--surface)">
-      <option>Konfirmasi Kehadiran</option>
-      <option>Hadir (1 orang)</option>
-      <option>Hadir (2 orang)</option>
-      <option>Hadir (3-4 orang)</option>
-      <option>Berhalangan hadir</option>
-    </select>
-    <label for="rsvp-msg" class="sr-only">Ucapan untuk pasangan</label><textarea id="rsvp-msg" placeholder="Ucapan untuk pasangan (opsional)" style="padding:12px 16px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:16px;background:var(--surface);min-height:80px;resize:vertical"></textarea>
-    <button style="padding:14px;background:var(--rose);color:#fff;border:none;border-radius:999px;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit">Kirim RSVP</button>
+<section class="section" id="rsvp">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">RSVP</span>
+    <h2>Konfirmasi Kehadiran</h2>
+    <p>Mohon konfirmasi kehadiran Anda</p>
   </div>
+  <form class="rsvp" id="rsvpForm">
+    <div class="fg">
+      <label for="rsvp-name">Nama Lengkap</label>
+      <input class="inp" type="text" id="rsvp-name" name="nama" placeholder="Nama Lengkap" autocomplete="name">
+    </div>
+    <div class="fg">
+      <label for="rsvp-wa">No. WhatsApp</label>
+      <input class="inp" type="tel" id="rsvp-wa" name="wa" placeholder="No. WhatsApp" autocomplete="tel" inputmode="tel">
+    </div>
+    <div class="fg">
+      <label for="rsvp-confirm">Konfirmasi Kehadiran</label>
+      <select class="inp" id="rsvp-confirm" name="kehadiran">
+        <option>Konfirmasi Kehadiran</option>
+        <option>Hadir (1 orang)</option>
+        <option>Hadir (2 orang)</option>
+        <option>Hadir (3-4 orang)</option>
+        <option>Berhalangan hadir</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label for="rsvp-msg">Ucapan untuk pasangan</label>
+      <textarea class="inp" id="rsvp-msg" name="ucapan" placeholder="Ucapan untuk pasangan (opsional)"></textarea>
+    </div>
+    <button type="submit" class="btn btn--solid">Kirim RSVP</button>
+    <p class="rsvp-note">Form ini demo: RSVP tidak tersimpan di server. Setelah menekan Kirim, isian diteruskan ke WhatsApp.</p>
+  </form>
 </div>
 </section>
 
-<footer>
-<div class="container">
-  <div class="footer-grid">
-    <div class="footer-col">
+<footer class="foot">
+<div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-col">
       <h4>Everafter Studio</h4>
-      <p>Wedding & Event Organizer profesional di Jakarta. Mewujudkan momen impian Anda dengan penuh cinta dan dedikasi.</p>
+      <p>Wedding &amp; Event Organizer profesional di Jakarta. Mewujudkan momen impian Anda dengan penuh cinta dan dedikasi.</p>
     </div>
-    <div class="footer-col">
+    <div class="foot-col">
       <h4>Layanan</h4>
-      <a href="#">Wedding Organizer</a>
-      <a href="#">Corporate Event</a>
-      <a href="#">Dekorasi</a>
-      <a href="#">Dokumentasi</a>
+      <nav aria-label="Layanan">
+        <a href="#">Wedding Organizer</a>
+        <a href="#">Corporate Event</a>
+        <a href="#">Dekorasi</a>
+        <a href="#">Dokumentasi</a>
+      </nav>
     </div>
-    <div class="footer-col">
+    <div class="foot-col">
       <h4>Informasi</h4>
-      <a href="#">Tentang Kami</a>
-      <a href="#">Portofolio</a>
-      <a href="#">Blog</a>
-      <a href="#">Karir</a>
+      <nav aria-label="Informasi">
+        <a href="/">Portfolio</a>
+        <a href="#">Tentang Kami</a>
+        <a href="#">Portofolio</a>
+        <a href="#">Blog</a>
+        <a href="#">Karir</a>
+      </nav>
     </div>
-    <div class="footer-col">
+    <div class="foot-col">
       <h4>Kontak</h4>
-      <a href="#">+62 878-9729-9985</a>
-      <a href="#">everafterstudio.jkt@gmail.com</a>
-      <a href="#">Instagram</a>
-      <a href="#">TikTok</a>
+      <nav aria-label="Kontak">
+        <a href="#">+62 878-9729-9985</a>
+        <a href="#">everafterstudio.jkt@gmail.com</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+      </nav>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Everafter Studio. Dibuat oleh LYID Web Development</div>
+  <div class="foot-bottom">© 2026 Everafter Studio. Dibuat oleh LYID Web Development</div>
+  <div class="wa-row">
+    <a href="https://wa.me/6287897299985?text=Halo%2C%20saya%20mau%20konsultasi" class="btn btn--solid" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
 </div>
 </footer>
 
-<script>document.querySelector('.hamburger').addEventListener('click',function(){this.classList.toggle('active');var n=document.querySelector('.nav-links');n.classList.toggle('active');this.setAttribute('aria-expanded',n.classList.contains('active'))});
-document.querySelectorAll('.section,.hero,.stats-bar,.serv-card,.testi-card,.pkg-card,.gallery-item,.cta').forEach(function(el,i){el.classList.add('fade-in');el.style.transitionDelay=(i%8)*.06+'s'});var io=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el)});
-</script>
 <script>
 (function(){
-  var target=new Date();target.setMonth(target.getMonth()+3);target.setDate(15);
-  function update(){
-    var now=new Date(),diff=target-now;
-    if(diff<=0)return;
-    var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
-    document.getElementById("cd-days").textContent=d;
-    document.getElementById("cd-hours").textContent=h;
-    document.getElementById("cd-mins").textContent=m;
-    document.getElementById("cd-secs").textContent=s;
-  }
-  update();setInterval(update,1000);
+  var burger=document.querySelector('.hamburger'),links=document.querySelector('.nav-links');
+  burger.addEventListener('click',function(){
+    var on=links.classList.toggle('active');
+    burger.classList.toggle('active',on);
+    burger.setAttribute('aria-expanded',String(on));
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&links.classList.contains('active')){
+      links.classList.remove('active');burger.classList.remove('active');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+  var pb=document.getElementById('pb');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(pb&&h>0)pb.style.transform='scaleX('+(window.scrollY/h)+')';
+  },{passive:true});
+  var form=document.getElementById('rsvpForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var msg='Halo, saya ingin konfirmasi kehadiran.%0A'
+      +'Nama: '+encodeURIComponent(v('rsvp-name'))+'%0A'
+      +'No. WhatsApp: '+encodeURIComponent(v('rsvp-wa'))+'%0A'
+      +'Kehadiran: '+encodeURIComponent(v('rsvp-confirm'))+'%0A'
+      +'Ucapan: '+encodeURIComponent(v('rsvp-msg')||'-');
+    window.open('https://wa.me/6287897299985?text='+msg,'_blank','noopener');
+  });
 })();
-</script>
-<script>
-// Scroll progress
-window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;var b=document.getElementById('pb');if(b&&h>0)b.style.transform='scaleX('+window.scrollY/h+')'},{passive:true});
-// Fade in
-document.querySelectorAll('section,.fade-up').forEach(function(el,i){el.style.opacity='0';el.style.transform='translateY(30px)';el.style.transition='opacity .7s ease,transform .7s ease';el.style.transitionDelay=(i%6)*.08+'s'});
-var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';obs.unobserve(x.target)}})},{threshold:.1});
-document.querySelectorAll('section,.fade-up').forEach(function(el){obs.observe(el)});
-
-// Stagger support
-document.querySelectorAll('[data-stagger]').forEach(function(g){g.querySelectorAll('.stagger-item').forEach(function(el,i){el.style.transitionDelay=(i*.08)+'s'})});
 </script>
 </body>
 </html>

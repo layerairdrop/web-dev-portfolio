@@ -2,7 +2,6 @@
 <html lang="id">
 <head>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C6BH106VBQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C6BH106VBQ');</script>
 <meta charset="UTF-8">
@@ -11,333 +10,367 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta property="og:title" content="Kreasi Studio — Creative Agency Jakarta">
 <meta property="og:description" content="Kreasi Studio — Creative Agency Jakarta">
-<meta property="og:image" content="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200&q=80">
-<link rel="alternate" hreflang="id" href="https://ralies.biz.id/sites/03-creative-agency.html">
-<link rel="alternate" hreflang="en" href="https://ralies.biz.id/sites/03-creative-agency.html">
-<link rel="canonical" href="https://ralies.biz.id/sites/03-creative-agency.html">
-<meta property="og:url" content="https://ralies.biz.id/sites/03-creative-agency.html">
 <meta property="og:type" content="website">
 <title>Kreasi Studio — Creative Agency Jakarta</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap&display=swap&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;max-width:100vw;overflow-x:hidden}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-a,button{transition:background-color .2s, border-color .2s, color .2s ease}
-.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}.fade-in.visible{opacity:1;transform:translateY(0)}
-:is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--pink);outline-offset:2px;border-radius:4px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip-link{position:absolute;top:-100%;left:16px;background:var(--pink);color:#fff;padding:12px 20px;border-radius:8px;z-index:200;font-weight:600;text-decoration:none;font-size:.85rem}
-.skip-link:focus{top:16px}
+/* Kreasi Studio demo — light "gallery catalogue" identity.
+   Structure: full-bleed photo index (work), a two-column case-study spread with the
+   numbers as a bordered pair, services as a numbered 2-col index, then a client
+   ledger. One accent (ochre/brown), solid fills, no emoji glyph, no gradient.
+   Measured: ink 15.27:1, ink-2 8.09:1, muted 5.48:1, accent 5.60:1; white on accent 6.76:1. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 :root{
-  --bg:#0a0a0a;--surface:#141414;--card:#1c1c1c;--border:#2a2a2a;
-  --text:#fafafa;--muted:#888;
-  --pink:#ec4899;--orange:#f97316;--cyan:#06b6d4;--lime:#84cc16;
-  --radius:16px;--shadow:0 8px 32px rgba(0,0,0,.5)
+  --bg:#f6f5f1; --surface:#ffffff; --paper2:#eceade; --line:#d8d5c6; --line2:#c3bfae;
+  --ink:#15140f; --ink2:#46443a; --muted:#5f5d51;
+  --accent:#8a4b1f; --accent-d:#6d3a15; --wash:#f0e2d4;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --dur:200ms; --ease:cubic-bezier(.16,1,.3,1);
+  --maxw:1140px;
 }
-body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-.container{max-width:1200px;margin:0 auto;padding:0 24px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--accent-d)}
+:is(a,button,input,select,textarea,summary):focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s5)}
+@media(min-width:768px){.wrap{padding:0 var(--s6)}}
 
-/* NAV */
-
-/* NAV PILL N1aN5 */
-.nav-links li.nav-pill a{display:inline-block;padding:8px 18px;border-radius:999px;color:var(--muted);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .2s ease}
-.nav-links li.nav-pill a:hover{background:rgba(59,130,246,.08);color:var(--accent)}
-.nav-links li.nav-pill.active a{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.25)}
-@media(max-width:768px){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
-  .nav-links li.nav-pill a{display:block;text-align:center;padding:14px 0;min-height:44px}
-  .nav-links li.nav-pill.active a{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
-}
-
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0}
-.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 24px}
-.logo{font-size:1.4rem;font-weight:700}
-.logo span{color:var(--pink)}
-.nav-links{display:flex;gap:16px;list-style:none;background:transparent;padding:0;margin:0}
-.nav-links a{color:var(--muted);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .2s ease}
-.nav-links a:hover{color:var(--text)}
-.btn-cta{background:var(--pink);color:#fff;padding:10px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.85rem;transition:transform .2s}
-.btn-cta:hover{transform:scale(1.05)}
-.btn-cta:active{transform:scale(.97)}
-
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px}
-.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(236,72,153,.2),transparent 70%);pointer-events:none}
-.hero::after{content:'';position:absolute;bottom:-200px;left:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(6,182,212,.15),transparent 70%);pointer-events:none}
-.hero-content{position:relative;z-index:1}
-.hero-label{display:inline-block;background:var(--card);border:1px solid var(--border);padding:6px 16px;border-radius:999px;font-size:.8rem;color:var(--muted);margin-bottom:24px}
-.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.1;margin-bottom:24px}
-.hero h1 .gradient{background:linear-gradient(135deg,var(--pink),var(--orange),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:1.2rem;color:var(--muted);max-width:500px;margin-bottom:40px}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
-.btn-big{padding:16px 40px;border-radius:12px;text-decoration:none;font-weight:600;font-size:1rem;transition:background-color .2s, border-color .2s, color .2s}
-.btn-filled{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff}
-.btn-filled:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(236,72,153,.3)}
-.btn-filled:active{transform:translateY(0);box-shadow:none}
-.btn-bordered{border:2px solid var(--border);color:var(--text)}
-.btn-bordered:hover{border-color:var(--pink)}
-.btn-bordered:active{transform:scale(.97)}
-
-/* MARQUEE */
-.marquee{padding:40px 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.marquee-track{display:flex;gap:48px;animation:scroll 20s linear infinite;width:max-content}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.marquee-item{font-size:1.5rem;font-weight:700;color:var(--border);white-space:nowrap;letter-spacing:.05em}
-
-/* WORK */
-.section{padding:100px 0}
-.section-tag{font-size:.8rem;color:var(--pink);text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}
-.section-title{font-size:2.5rem;font-weight:700;margin-bottom:48px}
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.work-card{position:relative;border-radius:var(--radius);overflow:hidden;height:350px;cursor:pointer;transition:transform .3s}
-.work-card:hover{transform:scale(1.02)}
-.work-card .bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem}
-.work-card:nth-child(1) .bg{background:linear-gradient(135deg,#ec4899,#f97316);overflow:hidden}
-.work-card:nth-child(1) .bg img{width:100%;height:100%;object-fit:cover;opacity:.7}
-.work-card:nth-child(2) .bg{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
-.work-card:nth-child(3) .bg{background:linear-gradient(135deg,#84cc16,#22c55e)}
-.work-card:nth-child(4) .bg{background:linear-gradient(135deg,#f59e0b,#ef4444)}
-.work-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.8));display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
-.work-overlay h3{font-size:1.3rem;margin-bottom:4px}
-.work-overlay p{font-size:.85rem;color:var(--muted)}
-.work-tag{position:absolute;top:16px;left:16px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:4px 12px;border-radius:999px;font-size:.75rem;color:var(--text)}
-
-/* SERVICES */
-.serv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.serv-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:border-color .3s,transform .3s,box-shadow .3s}
-.serv-card:hover{border-color:var(--pink);transform:translateY(-4px);box-shadow:0 8px 24px rgba(236,72,153,.12)}
-.serv-num{font-size:3rem;font-weight:700;color:var(--border);margin-bottom:12px}
-.serv-card h3{font-size:1.1rem;margin-bottom:8px}
-.serv-card p{font-size:.9rem;color:var(--muted)}
-
-/* TESTIMONIALS */
-.testi-wrap{display:flex;gap:24px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory}
-.testi-card{min-width:350px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;scroll-snap-align:start;flex-shrink:0;transition:transform .3s,border-color .3s}
-.testi-card:hover{transform:translateY(-4px);border-color:var(--pink)}
-.testi-card p{font-size:1rem;color:var(--muted);font-style:italic;margin-bottom:20px;line-height:1.7}
-.testi-author{display:flex;align-items:center;gap:12px}
-.testi-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--orange))}
-.testi-name{font-weight:600;font-size:.9rem}
-.testi-role{font-size:.8rem;color:var(--muted)}
-
-/* CTA */
-.cta{text-align:center;padding:100px 0;position:relative}
-.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(236,72,153,.08),transparent 70%);pointer-events:none}
-.cta h2{font-size:2.5rem;font-weight:700;margin-bottom:16px;position:relative}
-.cta p{color:var(--muted);margin-bottom:32px;position:relative}
-
-/* FOOTER */
-footer{border-top:1px solid var(--border);padding:40px 0;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
-footer p{font-size:.85rem;color:var(--muted)}
-
-/* HAMBURGER */
-.hamburger{display:none;background:none;border:none;cursor:pointer;padding:10px;z-index:110;min-height:44px;min-width:44px}
-.hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;transition:transform .3s, border-color .3s, box-shadow .3s}
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:120;background:rgba(246,245,241,.94);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  min-height:70px;padding:8px 0;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:baseline;gap:1px;min-height:44px;
+  font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.03em;
+  color:var(--ink);text-decoration:none;align-items:center}
+.logo em{font-style:italic;color:var(--accent-d)}
+.nav-links{display:none;gap:2px;align-items:center}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;
+  border-radius:8px;color:var(--ink2);font-size:14px;font-weight:500;text-decoration:none;
+  letter-spacing:.01em;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nav-links a:hover{background:var(--wash);color:var(--accent-d)}
+.btn-nav{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13.5px;
+  font-weight:600;text-decoration:none;flex:0 0 auto;
+  transition:background-color var(--dur) var(--ease)}
+.btn-nav:hover{background:var(--accent-d)}
+.hamburger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  background:none;border:1px solid var(--line2);border-radius:8px;cursor:pointer;
+  padding:10px;min-height:44px;min-width:44px;z-index:130}
+.hamburger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;
+  transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
 .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hamburger.active span:nth-child(2){opacity:0}
 .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-
-/* MOBILE */
-@media(max-width:768px){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
-  .hamburger{display:block}
-  .nav-inner{position:relative}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,.95);backdrop-filter:blur(12px);flex-direction:column;padding:16px 24px;gap:0;border-bottom:1px solid var(--border)}
+@media(min-width:880px){.nav-links{display:flex}.hamburger{display:none}}
+@media(max-width:879px){
+  .nav-links{display:none;width:100%;flex-direction:column;gap:0;
+    border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
   .nav-links.active{display:flex}
-  
-  .nav-links a{display:block;padding:8px 0;min-height:44px;display:flex;align-items:center}
-  .hero h1{font-size:2.2rem}
-  .work-grid{grid-template-columns:1fr}
-  .work-card{height:250px}
-  .case-study-grid{grid-template-columns:1fr!important}
-  .case-study-grid img{height:250px!important}
-  .testi-card{min-width:280px}
-  footer{flex-direction:column;gap:12px;text-align:center}
-}
-@media(max-width:428px){
-  .hero{padding:40px 0 60px 40px}
-  .hero h1{font-size:1.8rem}
-  .hero p{font-size:1rem}
-  .section{padding:40px 0 60px}
-  .section-title{font-size:1.8rem}
-  .serv-grid{grid-template-columns:1fr}
+  .nav-links a{display:flex;width:100%;min-height:48px;padding:0 6px}
 }
 
-/* === Premium Animations === */
-.ken-burns{animation:ken-burns 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes ken-burns{0%{transform:scale(1)}100%{transform:scale(1.06)}}
-.stagger-item{opacity:0;transform:translateY(25px);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
-.stagger-item.visible{opacity:1;transform:translateY(0)}
-.zoom-hover{overflow:hidden}
-.zoom-hover img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.zoom-hover:hover img{transform:scale(1.04)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.fade-in,.stagger-item{opacity:1!important;transform:none!important}.ken-burns{animation:none!important}}
+/* ---------- hero: oversized type, hairline rule, no centred blob ---------- */
+.hero{padding:var(--s7) 0 var(--s6);border-bottom:1px solid var(--line2)}
+@media(min-width:900px){.hero{padding:var(--s8) 0 var(--s7)}}
+.hero-grid{display:grid;gap:var(--s5)}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) 320px;
+  gap:var(--s7);align-items:end}}
+.hero-label{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent-d);margin-bottom:var(--s4)}
+.hero-label::before{content:"";width:28px;height:1px;background:var(--accent);display:block}
+.hero h1{font-size:clamp(2.3rem,7vw,4.4rem);font-weight:400;letter-spacing:-.04em;
+  line-height:1.02}
+.hero h1 em{font-style:italic;color:var(--accent-d)}
+.hero-sub{font-size:17px;line-height:1.6;color:var(--ink2);max-width:44ch;
+  margin-top:var(--s4)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--s5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid transparent;
+  font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease)}
+.btn--solid{background:var(--accent);color:#fff}
+.btn--solid:hover{background:var(--accent-d)}
+.btn--line{border-color:var(--line2);color:var(--ink);background:transparent}
+.btn--line:hover{border-color:var(--ink);background:var(--surface)}
+/* capability list replaces the scrolling marquee: same words, readable, no animation */
+.caps{border-top:1px solid var(--line2);padding-top:var(--s4)}
+.caps h2{font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s3)}
+.caps ul{display:grid;gap:0}
+.caps li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);
+  font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--ink2)}
+.caps li::before{content:"";width:12px;height:1px;flex:0 0 auto;background:var(--accent);
+  transform:translateY(-4px)}
 
-/* iOS FADE-IN FIX */
-.fade-in{opacity:1!important;transform:none!important;transition:opacity .6s ease,transform .6s ease}
-.fade-in.visible{opacity:1!important;transform:none!important}
+/* ---------- section shell ---------- */
+.section{padding:var(--s7) 0;border-bottom:1px solid var(--line)}
+@media(min-width:768px){.section{padding:var(--s8) 0}}
+.section--tint{background:var(--surface)}
+.section:last-of-type{border-bottom:none}
+.sec-head{display:grid;gap:var(--s2);margin-bottom:var(--s6)}
+@media(min-width:820px){.sec-head{grid-template-columns:minmax(0,1fr) auto;
+  align-items:baseline;gap:var(--s5)}}
+.sec-head h2{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:400;letter-spacing:-.03em}
+.sec-head p{color:var(--ink2);font-size:15px;line-height:1.6;max-width:46ch}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent-d);margin-bottom:var(--s2)}
+.sec-tag::before{content:"";width:18px;height:1px;background:var(--accent)}
+
+/* ---------- work: photo index with real captions ---------- */
+.work{display:grid;gap:var(--s4)}
+@media(min-width:700px){.work{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}}
+.card{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;
+  border:1px solid var(--line);border-radius:10px;overflow:clip;
+  background:var(--surface);text-decoration:none;color:inherit;
+  transition:border-color var(--dur) var(--ease)}
+.card:hover{border-color:var(--accent)}
+.card .ph{width:100%;min-width:0;aspect-ratio:16/10;overflow:clip;background:var(--paper2)}
+.card .ph img{width:100%;height:100%;max-width:100%;object-fit:cover;
+  transition:transform var(--dur-long) var(--ease)}
+.card:hover .ph img{transform:scale(1.03)}
+.card-body{padding:var(--s4) var(--s5);display:grid;gap:3px}
+.card-tag{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-d)}
+.card-body h3{font-size:17.5px;font-weight:600;letter-spacing:-.02em}
+.card-body p{font-size:14px;color:var(--ink2);line-height:1.55}
+
+/* ---------- case study spread ---------- */
+.case{display:grid;gap:var(--s5)}
+@media(min-width:880px){.case{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:var(--s7);align-items:center}}
+.case-ph{border-radius:10px;overflow:clip;background:var(--paper2);aspect-ratio:4/3}
+.case-ph img{width:100%;height:100%;object-fit:cover}
+.case-body .sec-tag{margin-bottom:var(--s2)}
+.case-body h3{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.1rem);
+  font-weight:400;letter-spacing:-.028em;margin-bottom:var(--s3)}
+.case-body h3 em{font-style:italic;color:var(--accent-d)}
+.case-body>p{font-size:15.5px;line-height:1.65;color:var(--ink2);margin-bottom:var(--s4);
+  max-width:52ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);
+  border:1px solid var(--line2);border-radius:10px;overflow:clip;margin-bottom:var(--s4)}
+.pair div{background:var(--surface);padding:var(--s4)}
+.pair b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;
+  color:var(--accent-d);letter-spacing:-.02em;line-height:1.1}
+.pair span{font-size:12px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+
+/* ---------- services: numbered index ---------- */
+.serv{border-top:1px solid var(--line2)}
+.serv-row{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 var(--s3);
+  padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+@media(min-width:800px){.serv-row{grid-template-columns:32px 220px minmax(0,1fr);
+  gap:var(--s5);align-items:baseline}}
+.serv-num{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--muted)}
+.serv-row h3{font-size:16.5px;font-weight:600;letter-spacing:-.015em}
+.serv-row p{font-size:14px;color:var(--ink2);line-height:1.6}
+
+/* ---------- clients ---------- */
+.clients{display:grid;gap:0;border-top:1px solid var(--line2)}
+.q{display:grid;gap:var(--s3);padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+.q p{font-family:var(--serif);font-size:clamp(17px,2.4vw,21px);line-height:1.45;
+  letter-spacing:-.014em;color:var(--ink);max-width:58ch}
+.q .who{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.q .mono{width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:var(--paper2);
+  border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;font-weight:700;
+  color:var(--ink2)}
+.q .who b{color:var(--ink);font-weight:600;font-size:13px}
+
+/* ---------- cta ---------- */
+.cta{padding:var(--s7) 0;background:var(--ink);color:#e8e5d9}
+.cta h2{font-family:var(--serif);font-size:clamp(1.7rem,4.2vw,2.6rem);font-weight:400;
+  color:#fff;margin-bottom:var(--s2);letter-spacing:-.03em}
+.cta p{color:#b8b5a5;font-size:15.5px;margin-bottom:var(--s5);max-width:44ch}
+.cta .btn{background:#fff;color:var(--ink);font-weight:700}
+.cta .btn:hover{background:var(--wash)}
+
+/* ---------- footer ---------- */
+.foot{padding:var(--s5) 0;background:var(--bg)}
+.foot-in{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;
+  justify-content:space-between}
+.foot p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px}
+.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  min-width:44px;padding:0 10px;border-radius:6px;color:var(--ink2);font-size:13.5px;
+  text-decoration:none;transition:color var(--dur) var(--ease)}
+.foot-links a:hover{color:var(--accent-d)}
+.wa-row{margin-top:var(--s3)}
+.wa-row .btn{width:100%}
+@media(min-width:520px){.wa-row .btn{width:auto}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
 </style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Kreasi Studio",
-  "url": "https://ralies.biz.id/sites/03-creative-agency.html",
-  "description": "Kreasi Studio - Dibuat oleh LYID Web Development"
-}
-</script>
 </head>
 <body>
-<div style="position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);z-index:1001;transform-origin:left;transform:scaleX(0);width:100%" id="pb"></div>
-<a href="/" style="position:fixed;top:16px;left:16px;z-index:999;background:rgba(0,0,0,.7);color:#fff;padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);transition:background .2s" onmouseover="this.style.background='rgba(0,0,0,.9)'" onmouseout="this.style.background='rgba(0,0,0,.7)'">← Portfolio</a>
+<div class="pb" id="pb" aria-hidden="true" style="display:none"></div>
+<a href="#work" class="skip">Skip to content</a>
 
-<a href="#work" class="skip-link">Skip to content</a>
-
-<nav>
-<div class="nav-inner">
-  <div class="logo">Kreasi<span>Studio</span></div>
+<nav class="nav" aria-label="Utama">
+<div class="wrap nav-in">
+  <a href="#" class="logo">Kreasi<em>Studio</em></a>
   <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
-    <li class="nav-pill"><a href="#work">Work</a></li>
-    <li class="nav-pill"><a href="#services">Services</a></li>
-    <li class="nav-pill"><a href="#testi">Clients</a></li>
+    <li><a href="/">Portfolio</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testi">Clients</a></li>
   </ul>
-  <a href="#contact" class="btn-cta">Let's Talk</a>
+  <a href="#contact" class="btn-nav">Let's Talk</a>
 </div>
 </nav>
 
 <section class="hero">
-<div class="container">
-  <div class="hero-content">
-    <div class="hero-label">✨ Creative Agency Jakarta</div>
-    <h1>Kami Bikin<br>Brand Anda<br><span class="gradient">Tidak Terlupakan</span></h1>
-    <p>Desain, branding, dan digital experience yang membuat bisnis Anda menonjol dari kompetitor.</p>
+<div class="wrap hero-grid">
+  <div>
+    <div class="hero-label">Creative Agency Jakarta</div>
+    <h1>Kami Bikin Brand Anda<br><em>Tidak Terlupakan</em></h1>
+    <p class="hero-sub">Desain, branding, dan digital experience yang membuat bisnis Anda menonjol dari kompetitor.</p>
     <div class="hero-btns">
-      <a href="#work" class="btn-big btn-filled">Lihat Portofolio</a>
-      <a href="#contact" class="btn-big btn-bordered">Hubungi Kami</a>
+      <a href="#work" class="btn btn--solid">Lihat Portofolio</a>
+      <a href="#contact" class="btn btn--line">Hubungi Kami</a>
     </div>
   </div>
-</div>
-</section>
-
-<section class="marquee">
-<div class="marquee-track">
-  <span class="marquee-item">BRANDING</span>
-  <span class="marquee-item">WEB DESIGN</span>
-  <span class="marquee-item">UI/UX</span>
-  <span class="marquee-item">MOTION GRAPHIC</span>
-  <span class="marquee-item">SOCIAL MEDIA</span>
-  <span class="marquee-item">PHOTOGRAPHY</span>
-  <span class="marquee-item">BRANDING</span>
-  <span class="marquee-item">WEB DESIGN</span>
-  <span class="marquee-item">UI/UX</span>
-  <span class="marquee-item">MOTION GRAPHIC</span>
-  <span class="marquee-item">SOCIAL MEDIA</span>
-  <span class="marquee-item">PHOTOGRAPHY</span>
+  <div class="caps">
+    <h2>Yang kami kerjakan</h2>
+    <ul>
+      <li>Branding</li>
+      <li>Web Design</li>
+      <li>UI/UX</li>
+      <li>Motion Graphic</li>
+      <li>Social Media</li>
+      <li>Photography</li>
+    </ul>
+  </div>
 </div>
 </section>
 
 <section class="section" id="work">
-<div class="container">
-  <div class="section-tag">Selected Work</div>
-  <h2 class="section-title">Proyek Terbaru Kami</h2>
-  <div class="work-grid">
-    <div class="work-card">
-      <div class="bg"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=80" alt="Burger Lab branding" style="width:100%;height:100%;object-fit:cover;opacity:.6" loading="lazy" width="800" height="600" loading="lazy"></div>
-      <span class="work-tag">Branding</span>
-      <div class="work-overlay">
+<div class="wrap">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Selected Work</div>
+      <h2>Proyek Terbaru Kami</h2>
+    </div>
+    <p>Empat proyek terakhir, dari rebrand sampai sistem listing.</p>
+  </div>
+  <div class="work">
+    <a href="#" class="card">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=700&q=80" alt="Proyek branding Burger Lab Jakarta" loading="lazy" width="700" height="438"></div>
+      <div class="card-body">
+        <span class="card-tag">Branding</span>
         <h3>Burger Lab Jakarta</h3>
         <p>Full rebrand + website + social media strategy</p>
       </div>
-    </div>
-    <div class="work-card">
-      <div class="bg"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=600&q=80" alt="HealthTrack UI" style="width:100%;height:100%;object-fit:cover;opacity:.6" loading="lazy" width="800" height="600" loading="lazy"></div>
-      <span class="work-tag">UI/UX</span>
-      <div class="work-overlay">
+    </a>
+    <a href="#" class="card">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=700&q=80" alt="Tampilan aplikasi HealthTrack" loading="lazy" width="700" height="438"></div>
+      <div class="card-body">
+        <span class="card-tag">UI/UX</span>
         <h3>HealthTrack App</h3>
         <p>Mobile app design untuk platform kesehatan digital</p>
       </div>
-    </div>
-    <div class="work-card">
-      <div class="bg"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="SoundWave festival" style="width:100%;height:100%;object-fit:cover;opacity:.6" loading="lazy" width="800" height="600" loading="lazy"></div>
-      <span class="work-tag">Web Design</span>
-      <div class="work-overlay">
+    </a>
+    <a href="#" class="card">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&q=80" alt="Landing page SoundWave Festival" loading="lazy" width="700" height="438"></div>
+      <div class="card-body">
+        <span class="card-tag">Web Design</span>
         <h3>SoundWave Festival</h3>
         <p>Landing page + ticketing system untuk music festival</p>
       </div>
-    </div>
-    <div class="work-card">
-      <div class="bg"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="RumahImpian property" style="width:100%;height:100%;object-fit:cover;opacity:.6" loading="lazy" width="800" height="600" loading="lazy"></div>
-      <span class="work-tag">Full Project</span>
-      <div class="work-overlay">
+    </a>
+    <a href="#" class="card">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" alt="Situs properti RumahImpian" loading="lazy" width="700" height="438"></div>
+      <div class="card-body">
+        <span class="card-tag">Full Project</span>
         <h3>RumahImpian Properti</h3>
         <p>Company profile + listing system + CRM integration</p>
       </div>
-    </div>
+    </a>
   </div>
 </div>
 </section>
 
-<section class="section" id="case-study">
-<div class="container">
-  <div class="section-tag">Case Study</div>
-  <h2 class="section-title">Proses Kreatif Kami</h2>
-  <div class="case-study-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px">
-    <div style="border-radius:16px;overflow:hidden;height:400px">
-      <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=80" alt="Burger Lab case study" style="width:100%;height:100%;object-fit:cover" loading="lazy" width="800" height="600" loading="lazy">
-    </div>
+<section class="section section--tint" id="case-study">
+<div class="wrap">
+  <div class="sec-head">
     <div>
-      <div style="font-size:.8rem;color:var(--pink);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Case Study: Burger Lab Jakarta</div>
-      <h3 style="font-size:1.8rem;margin-bottom:16px">Dari Brand Biasa Jadi <span style="color:var(--pink)">Extraordinary</span></h3>
-      <p style="color:var(--muted);margin-bottom:20px">Burger Lab datang dengan brand yang generic. Kami redesign semuanya: logo, warna, packaging, website, dan social media strategy.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center">
-          <div style="font-size:1.5rem;font-weight:700;color:var(--pink)">+40%</div>
-          <div style="font-size:.8rem;color:var(--muted)">Sales Increase</div>
-        </div>
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center">
-          <div style="font-size:1.5rem;font-weight:700;color:var(--pink)">3x</div>
-          <div style="font-size:.8rem;color:var(--muted)">Social Engagement</div>
-        </div>
+      <div class="sec-tag">Case Study</div>
+      <h2>Proses Kreatif Kami</h2>
+    </div>
+  </div>
+  <div class="case">
+    <div class="case-ph"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80" alt="Studi kasus Burger Lab Jakarta" loading="lazy" width="800" height="600"></div>
+    <div class="case-body">
+      <div class="sec-tag">Case Study: Burger Lab Jakarta</div>
+      <h3>Dari Brand Biasa Jadi <em>Extraordinary</em></h3>
+      <p>Burger Lab datang dengan brand yang generic. Kami redesign semuanya: logo, warna, packaging, website, dan social media strategy.</p>
+      <div class="pair">
+        <div><b>+40%</b><span>Sales Increase</span></div>
+        <div><b>3x</b><span>Social Engagement</span></div>
       </div>
-      <a href="#" class="btn-big btn-filled" style="display:inline-block;font-size:.9rem;padding:12px 28px">Baca Case Study</a>
+      <a href="#" class="btn btn--solid">Baca Case Study</a>
     </div>
   </div>
 </div>
 </section>
 
-<section class="section" id="services" style="background:var(--surface)">
-<div class="container">
-  <div class="section-tag">Services</div>
-  <h2 class="section-title">Apa yang Kami Kerjakan</h2>
-  <div class="serv-grid">
-    <div class="serv-card">
-      <div class="serv-num">01</div>
+<section class="section" id="services">
+<div class="wrap">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Services</div>
+      <h2>Apa yang Kami Kerjakan</h2>
+    </div>
+  </div>
+  <div class="serv">
+    <div class="serv-row">
+      <span class="serv-num">01</span>
       <h3>Brand Identity</h3>
       <p>Logo, warna, tipografi, brand guidelines — identitas visual yang konsisten.</p>
     </div>
-    <div class="serv-card">
-      <div class="serv-num">02</div>
-      <h3>Web Design & Development</h3>
+    <div class="serv-row">
+      <span class="serv-num">02</span>
+      <h3>Web Design &amp; Development</h3>
       <p>Website modern, responsif, dan SEO-friendly. Next.js, WordPress, atau custom.</p>
     </div>
-    <div class="serv-card">
-      <div class="serv-num">03</div>
+    <div class="serv-row">
+      <span class="serv-num">03</span>
       <h3>UI/UX Design</h3>
       <p>Design system, prototyping, user research — untuk app dan platform digital.</p>
     </div>
-    <div class="serv-card">
-      <div class="serv-num">04</div>
+    <div class="serv-row">
+      <span class="serv-num">04</span>
       <h3>Social Media Management</h3>
       <p>Content creation, scheduling, analytics — kelola social media Anda dari A-Z.</p>
     </div>
-    <div class="serv-card">
-      <div class="serv-num">05</div>
+    <div class="serv-row">
+      <span class="serv-num">05</span>
       <h3>Motion Graphic</h3>
       <p>Video explainer, animated logo, social media video — konten visual yang menarik.</p>
     </div>
-    <div class="serv-card">
-      <div class="serv-num">06</div>
-      <h3>Photography & Videography</h3>
+    <div class="serv-row">
+      <span class="serv-num">06</span>
+      <h3>Photography &amp; Videography</h3>
       <p>Product photo, corporate video, event documentation — visual berkualitas tinggi.</p>
     </div>
   </div>
@@ -345,61 +378,70 @@ footer p{font-size:.85rem;color:var(--muted)}
 </section>
 
 <section class="section" id="testi">
-<div class="container">
-  <div class="section-tag">Clients</div>
-  <h2 class="section-title">Kata Mereka</h2>
-  <div class="testi-wrap">
-    <div class="testi-card">
+<div class="wrap">
+  <div class="sec-head">
+    <div>
+      <div class="sec-tag">Clients</div>
+      <h2>Kata Mereka</h2>
+    </div>
+  </div>
+  <div class="clients">
+    <blockquote class="q">
       <p>"Kreasi Studio totally transform brand kami. Dari yang biasa aja jadi premium banget. Sales naik 40% setelah rebrand!"</p>
-      <div class="testi-author">
-        <div class="testi-avatar"></div>
-        <div><div class="testi-name">Rina Wijaya</div><div class="testi-role">CEO, Burger Lab Jakarta</div></div>
-      </div>
-    </div>
-    <div class="testi-card">
+      <div class="who"><span class="mono" aria-hidden="true">RW</span><span><b>Rina Wijaya</b> — CEO, Burger Lab Jakarta</span></div>
+    </blockquote>
+    <blockquote class="q">
       <p>"Website baru kami loading-nya super cepat dan desainnya bikin klien langsung trust. Tim Kreasi sangat profesional."</p>
-      <div class="testi-author">
-        <div class="testi-avatar"></div>
-        <div><div class="testi-name">Denny Kurniawan</div><div class="testi-role">Founder, RumahImpian</div></div>
-      </div>
-    </div>
-    <div class="testi-card">
+      <div class="who"><span class="mono" aria-hidden="true">DK</span><span><b>Denny Kurniawan</b> — Founder, RumahImpian</span></div>
+    </blockquote>
+    <blockquote class="q">
       <p>"Social media kami sekarang rapi dan konsisten. Engagement naik 3x lipat dalam 2 bulan kerjasama."</p>
-      <div class="testi-author">
-        <div class="testi-avatar"></div>
-        <div><div class="testi-name">Maya Putri</div><div class="testi-role">CMO, SoundWave</div></div>
-      </div>
-    </div>
+      <div class="who"><span class="mono" aria-hidden="true">MP</span><span><b>Maya Putri</b> — CMO, SoundWave</span></div>
+    </blockquote>
   </div>
 </div>
 </section>
 
 <section class="cta" id="contact">
-<div class="container">
+<div class="wrap">
   <h2>Punya Proyek?</h2>
   <p>Mari diskusi bagaimana kami bisa membantu brand Anda</p>
-  <a href="https://wa.me/6287897299985" class="btn-big btn-filled" target="_blank" rel="noopener">Chat WhatsApp</a>
+  <a href="https://wa.me/6287897299985" class="btn" target="_blank" rel="noopener">Chat WhatsApp</a>
 </div>
 </section>
 
-<footer>
-<p>© 2026 Kreasi Studio. Dibuat oleh LYID Web Development</p>
-<p style="color:var(--muted)">Jakarta, Indonesia</p>
+<footer class="foot">
+<div class="wrap">
+  <div class="foot-in">
+    <p>© 2026 Kreasi Studio. Dibuat oleh LYID Web Development<br>Jakarta, Indonesia</p>
+    <nav class="foot-links" aria-label="Tautan">
+      <a href="/">Portfolio</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#testi">Clients</a>
+    </nav>
+  </div>
+  <div class="wa-row">
+    <a href="https://wa.me/6287897299985?text=Halo%2C%20saya%20mau%20konsultasi" class="btn btn--solid" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
+</div>
 </footer>
 
-<script>document.querySelector('.hamburger').addEventListener('click',function(){this.classList.toggle('active');var n=document.querySelector('.nav-links');n.classList.toggle('active');this.setAttribute('aria-expanded',n.classList.contains('active'))});
-document.querySelectorAll('.section,.hero,.marquee,.work-card,.serv-card,.testi-card,.cta').forEach(function(el,i){el.classList.add('fade-in');el.style.transitionDelay=(i%8)*.06+'s'});var io=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el)});
-</script>
 <script>
-// Scroll progress
-window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;var b=document.getElementById('pb');if(b&&h>0)b.style.transform='scaleX('+window.scrollY/h+')'},{passive:true});
-// Fade in
-document.querySelectorAll('section,.fade-up').forEach(function(el,i){el.style.opacity='0';el.style.transform='translateY(30px)';el.style.transition='opacity .7s ease,transform .7s ease';el.style.transitionDelay=(i%6)*.08+'s'});
-var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';obs.unobserve(x.target)}})},{threshold:.1});
-document.querySelectorAll('section,.fade-up').forEach(function(el){obs.observe(el)});
-
-// Stagger support
-document.querySelectorAll('[data-stagger]').forEach(function(g){g.querySelectorAll('.stagger-item').forEach(function(el,i){el.style.transitionDelay=(i*.08)+'s'})});
+(function(){
+  var burger=document.querySelector('.hamburger'),links=document.querySelector('.nav-links');
+  burger.addEventListener('click',function(){
+    var on=links.classList.toggle('active');
+    burger.classList.toggle('active',on);
+    burger.setAttribute('aria-expanded',String(on));
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&links.classList.contains('active')){
+      links.classList.remove('active');burger.classList.remove('active');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+})();
 </script>
 </body>
 </html>

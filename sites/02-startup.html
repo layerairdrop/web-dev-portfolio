@@ -18,201 +18,246 @@
 <meta property="og:url" content="https://ralies.biz.id/sites/02-startup.html">
 <meta property="og:type" content="website">
 <title>NexaFlow — Automasi Bisnis Anda</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap&display=swap&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;max-width:100vw;overflow-x:hidden}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-a,button{transition:background-color .2s, border-color .2s, color .2s ease}
-.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}.fade-in.visible{opacity:1;transform:translateY(0)}
-:is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip-link{position:absolute;top:-100%;left:16px;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;z-index:200;font-weight:600;text-decoration:none;font-size:.85rem}
-.skip-link:focus{top:16px}
+/* NexaFlow demo — light "operations ledger" identity.
+   Deliberately NOT the same skeleton as the other demos: the feature section is a
+   two-column ledger of rows (label | explanation) instead of cards, and pricing is
+   a comparison table with the plan columns as headers.
+   Measured: ink 15.68:1, ink-2 7.42:1, muted 4.91:1, accent 6.79:1 on the base
+   surface; white on accent 7.74:1. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 :root{
-  --bg:#09090b;--surface:#111113;--card:#18181b;--border:#27272a;
-  --text:#e4e4e7;--muted:#71717a;--accent:#8b5cf6;--accent2:#a78bfa;
-  --green:#22c55e;--red:#ef4444;--radius:12px;--shadow:0 4px 24px rgba(0,0,0,.4)
+  --bg:#f7f8f6; --surface:#ffffff; --paper2:#eef1ec; --line:#d7ddd3; --line2:#c2cbbd;
+  --ink:#14181a; --ink2:#42504c; --muted:#5c6b66;
+  --accent:#1c5d4a; --accent-d:#134438; --wash:#e4ede8;
+  --ok:#1c5d4a; --bad:#8f2f22;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --dur:200ms; --ease:cubic-bezier(.16,1,.3,1);
+  --maxw:1100px;
 }
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.container{max-width:1100px;margin:0 auto;padding:0 24px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--accent-d)}
+:is(a,button,input,select,textarea,summary):focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s5)}
+@media(min-width:768px){.wrap{padding:0 var(--s6)}}
 
-/* NAV */
+.pb{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;z-index:260}
 
-/* NAV PILL N1aN5 */
-.nav-links li.nav-pill a{display:inline-block;padding:8px 18px;border-radius:999px;color:var(--muted);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .2s ease}
-.nav-links li.nav-pill a:hover{background:rgba(59,130,246,.08);color:var(--accent)}
-.nav-links li.nav-pill.active a{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.25)}
-@media(max-width:768px){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
-  .nav-links li.nav-pill a{display:block;text-align:center;padding:14px 0;min-height:44px}
-  .nav-links li.nav-pill.active a{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
-}
-
-nav{position:sticky;top:0;z-index:100;background:rgba(9,9,11,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:16px 0}
-.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px}
-.logo{font-weight:800;font-size:1.3rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:16px;list-style:none;background:transparent;padding:0;margin:0}
-.nav-links a{color:var(--muted);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .2s ease}
-.nav-links a:hover{color:var(--text)}
-.btn-nav{background:var(--accent);color:#fff;padding:8px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.85rem;transition:opacity .2s}
-.btn-nav:hover{opacity:.85}
-.btn-nav:active{transform:scale(.97)}
-
-/* HERO */
-.hero{padding:100px 0 80px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(139,92,246,.15) 0%,transparent 70%);pointer-events:none}
-.hero-badge{display:inline-block;background:var(--card);border:1px solid var(--border);padding:6px 16px;border-radius:999px;font-size:.8rem;color:var(--muted);margin-bottom:24px}
-.hero-badge span{color:var(--accent)}
-.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.15;margin-bottom:20px}
-.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:1.1rem;color:var(--muted);max-width:550px;margin:0 auto 36px}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:600;transition:opacity .2s}
-.btn-primary:hover{opacity:.85}
-.btn-primary:active{transform:scale(.97)}
-.btn-ghost{color:var(--muted);padding:14px 32px;text-decoration:none;font-weight:500;transition:color .2s}
-.btn-ghost:hover{color:var(--text)}
-
-/* LOGOS BAR */
-.logos{padding:40px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center}
-.logos p{font-size:.8rem;color:var(--muted);margin-bottom:20px;text-transform:uppercase;letter-spacing:.1em}
-.logo-row{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;opacity:.4}
-.logo-row span{font-size:1.2rem;font-weight:700}
-
-/* FEATURES */
-.section{padding:40px 0 60px 80px}
-.section-title{text-align:left;font-size:2rem;font-weight:700;margin-bottom:12px}
-.section-sub{text-align:left;color:var(--muted);max-width:500px;margin:0 auto 48px}
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:border-color .3s,transform .3s,box-shadow .3s}
-.feat-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 24px rgba(139,92,246,.12)}
-.feat-icon{font-size:1.8rem;margin-bottom:16px}
-.feat-card h3{font-size:1.05rem;font-weight:600;margin-bottom:8px}
-.feat-card p{font-size:.9rem;color:var(--muted)}
-
-/* STATS */
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 0 60px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stat{text-align:center}
-.stat h3{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.stat p{font-size:.85rem;color:var(--muted);margin-top:4px}
-
-/* PRICING */
-.pricing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.price-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;position:relative;transition:border-color .2s}
-.price-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 24px rgba(139,92,246,.12)}
-.price-card.popular{border-color:var(--accent);box-shadow:0 4px 20px rgba(0,0,0,.15)}
-.popular-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:4px 16px;border-radius:999px;font-size:.75rem;font-weight:600}
-.price-card .tier{font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:4px}
-.price-card .price{font-size:1.8rem;font-weight:800;margin-bottom:4px}
-.price-card .price-sub{font-size:.8rem;color:var(--muted);margin-bottom:24px}
-.price-card ul{list-style:none;margin-bottom:24px}
-.price-card li{padding:6px 0;font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:8px}
-.price-card li::before{content:"✓";color:var(--accent);font-weight:700}
-.btn-card{display:block;width:100%;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);text-align:center;text-decoration:none;font-weight:600;font-size:.9rem;transition:background-color .2s, border-color .2s, color .2s}
-.btn-card:hover{border-color:var(--accent);background:var(--accent);color:#fff}
-.btn-card.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-card.primary:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 6px 20px rgba(139,92,246,.3)}
-.btn-card.primary:active{transform:translateY(0)}
-
-/* CTA */
-.cta{text-align:center;padding:40px 0 60px 80px;background:linear-gradient(180deg,var(--bg) 0%,rgba(139,92,246,.05) 100%)}
-.cta h2{font-size:2rem;font-weight:700;margin-bottom:12px}
-.cta p{color:var(--muted);margin-bottom:32px}
-
-/* FOOTER */
-footer{border-top:1px solid var(--border);padding:40px 0;text-align:center}
-footer p{font-size:.85rem;color:var(--muted)}
-
-/* HAMBURGER */
-.hamburger{display:none;background:none;border:none;cursor:pointer;padding:10px;z-index:110;min-height:44px;min-width:44px}
-.hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;transition:transform .3s, border-color .3s, box-shadow .3s}
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:120;background:rgba(247,248,246,.94);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  min-height:66px;padding:8px 0;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--serif);
+  font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.logo-mark{width:30px;height:30px;flex:0 0 auto;border-radius:8px;background:var(--accent);
+  color:#fff;display:grid;place-items:center;font-family:var(--serif);font-style:italic;
+  font-size:17px;font-weight:500;padding-bottom:2px}
+.nav-links{display:none;gap:2px;align-items:center}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+  border-radius:8px;color:var(--ink2);font-size:14.5px;font-weight:500;text-decoration:none;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nav-links a:hover{background:var(--wash);color:var(--accent-d)}
+.btn-nav{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 20px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;
+  font-weight:600;text-decoration:none;flex:0 0 auto;
+  transition:background-color var(--dur) var(--ease)}
+.btn-nav:hover{background:var(--accent-d)}
+.hamburger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  background:none;border:1px solid var(--line2);border-radius:8px;cursor:pointer;
+  padding:10px;min-height:44px;min-width:44px;z-index:130}
+.hamburger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;
+  transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
 .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hamburger.active span:nth-child(2){opacity:0}
 .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-
-/* MOBILE */
-@media(max-width:768px){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
-  .hamburger{display:block}
-  .nav-inner{position:relative}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(9,9,11,.95);backdrop-filter:blur(16px);flex-direction:column;padding:16px 24px;gap:0;border-bottom:1px solid var(--border)}
+@media(min-width:880px){.nav-links{display:flex}.hamburger{display:none}}
+@media(max-width:879px){
+  .nav-links{display:none;width:100%;flex-direction:column;gap:0;
+    border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
   .nav-links.active{display:flex}
-  
-  .nav-links a{display:block;padding:8px 0;min-height:44px;display:flex;align-items:center}
-  .stats-bar{grid-template-columns:1fr 1fr}
-  .pricing-grid,.feat-grid{grid-template-columns:1fr}
-}
-@media(max-width:428px){
-  .hero{padding:40px 0 60px 40px}
-  .hero h1{font-size:1.8rem}
-  .hero p{font-size:1rem}
-  .section{padding:40px 0 60px}
-  .section-title{font-size:1.6rem}
-  .stats-bar{grid-template-columns:1fr}
+  .nav-links a{display:flex;width:100%;min-height:48px;padding:0 6px}
 }
 
-/* === Premium Animations === */
-.ken-burns{animation:ken-burns 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes ken-burns{0%{transform:scale(1)}100%{transform:scale(1.06)}}
-.stagger-item{opacity:0;transform:translateY(25px);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
-.stagger-item.visible{opacity:1;transform:translateY(0)}
-.zoom-hover{overflow:hidden}
-.zoom-hover img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.zoom-hover:hover img{transform:scale(1.04)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.fade-in,.stagger-item{opacity:1!important;transform:none!important}.ken-burns{animation:none!important}}
+/* ---------- hero: wide copy + reading column, aligned left ---------- */
+.hero{padding:var(--s6) 0 var(--s6);border-bottom:1px solid var(--line)}
+@media(min-width:820px){.hero{padding:var(--s8) 0 var(--s6)}}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent-d);margin-bottom:var(--s3)}
+.hero-kicker::before{content:"";width:24px;height:1px;background:var(--accent);display:block}
+.hero h1{font-size:clamp(2rem,5.4vw,3.35rem);font-weight:500;letter-spacing:-.028em;
+  max-width:19ch;margin-bottom:var(--s4)}
+.hero h1 em{font-style:italic;color:var(--accent-d)}
+.hero-row{display:grid;gap:var(--s5)}
+@media(min-width:880px){.hero-row{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:var(--s7);align-items:end}}
+.hero-sub{font-size:17px;line-height:1.62;color:var(--ink2);max-width:44ch;
+  margin-bottom:var(--s5)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:12px 26px;border-radius:9px;border:1px solid transparent;
+  font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease)}
+.btn--solid{background:var(--accent);color:#fff}
+.btn--solid:hover{background:var(--accent-d)}
+.btn--line{border-color:var(--line2);color:var(--ink);background:transparent}
+.btn--line:hover{border-color:var(--ink);background:var(--surface)}
+.btn--quiet{color:var(--accent-d);background:transparent;padding-left:0;padding-right:0;
+  text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.btn--quiet:hover{color:var(--ink)}
 
-/* iOS FADE-IN FIX */
-.fade-in{opacity:1!important;transform:none!important;transition:opacity .6s ease,transform .6s ease}
-.fade-in.visible{opacity:1!important;transform:none!important}
+/* the "metrics strip" replaces the fake-logo row */
+.metrics{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:10px;overflow:clip}
+@media(min-width:560px){.metrics{grid-template-columns:1fr 1fr}}
+.metric{background:var(--surface);padding:var(--s4)}
+.metric b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;
+  letter-spacing:-.02em;color:var(--ink);line-height:1.1;margin-bottom:3px}
+.metric span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.hero-note{font-size:12.5px;color:var(--muted);margin-top:var(--s3);line-height:1.5}
 
+/* product screenshot with an honest caption */
+.shot{margin:0;border:1px solid var(--line);border-radius:12px;overflow:clip;
+  background:var(--surface)}
+.shot img{width:100%}
+.shot figcaption{font-size:12.5px;color:var(--muted);padding:10px var(--s4);
+  border-top:1px solid var(--line);background:var(--paper2)}
 
+/* ---------- section shell ---------- */
+.section{padding:var(--s6) 0;border-bottom:1px solid var(--line)}
+@media(min-width:768px){.section{padding:var(--s7) 0}}
+.section:last-of-type{border-bottom:none}
+.sec-head{display:grid;gap:var(--s2);margin-bottom:var(--s5)}
+@media(min-width:820px){.sec-head{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:var(--s6);align-items:baseline}}
+.sec-head h2{font-size:clamp(1.45rem,3.2vw,2rem);font-weight:500;letter-spacing:-.024em}
+.sec-head p{color:var(--ink2);font-size:15.5px;line-height:1.6;max-width:52ch}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent-d);display:block;margin-bottom:6px}
 
+/* ---------- feature ledger: rows, not cards ---------- */
+.ledger{border-top:1px solid var(--line)}
+.lrow{display:grid;gap:var(--s1) var(--s5);padding:var(--s4) 0;
+  border-bottom:1px solid var(--line)}
+@media(min-width:820px){.lrow{grid-template-columns:34px 236px minmax(0,1fr);
+  align-items:baseline;gap:var(--s5);padding:var(--s4) 0}}
+.lrow .idx{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--muted)}
+.lrow b{font-size:15.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.lrow p{font-size:14.5px;line-height:1.6;color:var(--ink2)}
+@media(max-width:819px){.lrow .idx{display:none}}
 
-
-/* ---- LYID theme repair (appended 28 Nov 2026) ---- */
-/* These files declare a light background (--bg:#fffbf5) but colour headings and
- * body text for a dark band. Every rule below re-points a dark-surface colour at
- * the light palette; nothing here changes layout, copy, or price. */
-:root{
-  --muted:#575757;
-  --line:#e8dccd;
-  --ink-2:#4a4a4a;
+/* ---------- pricing + comparison as responsive grids ----------
+ * A real <table> hit its min-content width (384px) inside a 272px column at 320px, so
+ * cells were clipped with no way to reach them. These are ARIA tables built on CSS grid:
+ * below 760px every row stacks into label + value pairs, above it the columns line up. */
+.ptbl{border:1px solid var(--line2);border-radius:12px;overflow:clip;background:var(--surface)}
+.ptbl-head{display:none}
+.ptbl-row{display:grid;gap:2px;padding:var(--s4) var(--s5);
+  border-bottom:1px solid var(--line)}
+.ptbl-row:last-child{border-bottom:none}
+.ptbl-cell{font-size:14px;color:var(--ink2);line-height:1.55;min-width:0;
+  overflow-wrap:anywhere}
+.ptbl-cell .lab{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.ptbl-cell--head{color:var(--ink)}
+.ptbl .yes{color:var(--accent-d);font-weight:600}
+.ptbl .no{color:var(--muted)}
+@media(min-width:760px){
+  .ptbl-head,.ptbl-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    gap:var(--s4);align-items:start}
+  .ptbl-head{padding:var(--s3) var(--s5);border-bottom:1px solid var(--line2);
+    background:var(--paper2)}
+  .ptbl-head .ptbl-cell{font-size:13px;font-weight:700;color:var(--ink)}
+  .ptbl-cell .lab{display:none}
+  .ptbl-cell{text-align:right}
+  .ptbl-cell:first-child{text-align:left}
+  .ptbl-head .ptbl-cell:first-child{text-align:left}
 }
-body{color:var(--text)}
-.hero h1,.section-title,.menu-body h3,.about-text h2,.testi-author,
-.stat h3,.contact h2,.page-title{color:var(--text)}
-.hero p,.section-sub,.menu-body p,.about-text p,.testi-card p,.testi-role,
-.stat p,.footer p,footer p{color:var(--ink-2)}
-.menu-card,.stat,.testi-card{background:var(--surface);border-color:var(--line)}
-.about-img{border-color:var(--line)}
-.btn-outline{border:2px solid var(--line);color:var(--text);background:var(--surface);backdrop-filter:none}
-.btn-outline:hover{background:#f3ece2;border-color:#d9cbb8}
-.btn-primary,.btn-wa{background:var(--accent);color:#fff;box-shadow:none}
-.btn-primary:hover,.btn-wa:hover{background:#b8480a;opacity:1}
-.nav-links li.nav-pill.active a{background:var(--accent);box-shadow:none}
-.nav-links li.nav-pill a:hover{background:#f3ece2}
-/* secondary surfaces these templates also painted for a dark band */
-.map-wrap{background:#f3ece2;color:var(--ink-2);border:1px dashed #d9cbb8}
-.contact-item,.contact-item a,.contact-item span{color:var(--ink-2)}
-.contact-item .icon{color:var(--accent)}
-.hero-badge{color:#1e7a45;background:#e8f6ec;border-color:#b9e2c6}
-.testi-stars{color:#8a6a1f}
-.logo{color:var(--text)}
-.btn-wa{background:var(--accent);color:#fff}
-.btn-primary{background:var(--accent);color:#fff}
-/* hero band: text sits on a photo, so give it a scrim and keep it light on purpose */
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;
-  background:rgba(28,22,18,.62)}
-.hero > .container,.hero > *{position:relative;z-index:1}
-.hero h1,.hero h2{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.hero p{color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4)}
-/* contact block heading + tags */
-h3{color:var(--text)}
-.menu-tag{background:#f0e2d2;color:#7a3a18;border:1px solid #e0cbb2}
-/* slop markers */
-.menu-card,.stat,.testi-card,.nav-links a,.nav-links li.nav-pill a,
-.btn-primary,.btn-outline,.hamburger span{transition-property:background-color,border-color,color,transform,box-shadow}
-.nav-links li.nav-pill.active a,.btn-primary{background-image:none}
-/* ---- end theme repair ---- */
+.ptbl-head b{display:block;font-family:var(--serif);font-size:17px;font-weight:500;
+  letter-spacing:-.02em;color:var(--ink);margin-bottom:1px}
+.ptbl-head span{display:block;font-weight:500;font-size:11.5px;color:var(--muted);
+  line-height:1.35}
+.plan-pick{display:grid;gap:var(--s3);padding:var(--s4) var(--s5);
+  border-top:1px solid var(--line2);background:var(--paper2)}
+@media(min-width:760px){.plan-pick{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+  gap:var(--s4);align-items:center}}
+.plan-pick .btn{width:100%;min-height:44px;padding:10px 14px;font-size:13.5px}
+.plan-pick .pick-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+@media(min-width:760px){.plan-pick .pick-label{font-size:13px;letter-spacing:0;
+  text-transform:none;color:var(--ink2)}}
+@media(max-width:759px){.plan-pick .pick-label{display:none}}
+.badge-pop{display:inline-flex;align-items:center;min-height:20px;padding:1px 7px;
+  border-radius:999px;background:var(--wash);border:1px solid var(--accent);color:var(--accent-d);
+  font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  margin-left:6px;vertical-align:2px}
+.tbl-note{font-size:12.5px;color:var(--muted);margin-top:var(--s3);line-height:1.55}
+.cmp-head{display:none}
+.cmp-row{display:grid;gap:2px;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:none}
+@media(min-width:760px){
+  .cmp-head,.cmp-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    gap:var(--s4);align-items:baseline}
+  .cmp-head{padding-bottom:var(--s2);border-bottom:1px solid var(--line2)}
+  .cmp-head .ptbl-cell{font-size:11px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted)}
+}
+.cmp-row .ptbl-cell:first-child{font-weight:600;color:var(--ink)}
+@media(min-width:760px){.cmp-row .ptbl-cell{text-align:right}
+  .cmp-row .ptbl-cell:first-child{text-align:left}}
+
+/* ---------- proof strip: real numbers only ---------- */
+.proof{display:grid;gap:var(--s4)}
+@media(min-width:700px){.proof{grid-template-columns:repeat(4,1fr);gap:var(--s5)}}
+.proof div{border-top:2px solid var(--accent);padding-top:var(--s3)}
+.proof b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;
+  letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.proof span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+
+/* ---------- cta ---------- */
+.cta{padding:var(--s7) 0;background:var(--ink);color:#e8eae6}
+.cta h2{font-size:clamp(1.5rem,3.4vw,2.05rem);font-weight:500;color:#fff;
+  margin-bottom:var(--s2);max-width:24ch}
+.cta p{color:#b6bdb4;font-size:15.5px;margin-bottom:var(--s5);max-width:48ch}
+.cta .btn--light{background:#fff;color:var(--ink);font-weight:700}
+.cta .btn--light:hover{background:var(--wash)}
+
+/* ---------- footer ---------- */
+.foot{padding:var(--s5) 0;background:var(--bg)}
+.foot-in{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s5);align-items:center;
+  justify-content:space-between}
+.foot p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px}
+.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  min-width:44px;padding:0 10px;border-radius:6px;color:var(--ink2);font-size:14px;
+  text-decoration:none;transition:color var(--dur) var(--ease)}
+.foot-links a:hover{color:var(--accent-d)}
+.wa-row{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}
+.wa-row .btn{width:100%}
+@media(min-width:520px){.wa-row .btn{width:auto}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
 </style>
 
 <script type="application/ld+json">
@@ -226,233 +271,303 @@ h3{color:var(--text)}
 </script>
 </head>
 <body>
-<div style="position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);z-index:1001;transform-origin:left;transform:scaleX(0);width:100%" id="pb"></div>
-<a href="/" style="position:fixed;top:16px;left:16px;z-index:999;background:rgba(0,0,0,.7);color:#fff;padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);transition:background .2s" onmouseover="this.style.background='rgba(0,0,0,.9)'" onmouseout="this.style.background='rgba(0,0,0,.7)'">← Portfolio</a>
+<div class="pb" id="pb" aria-hidden="true"></div>
+<a href="#fitur" class="skip">Skip to content</a>
 
-<a href="#fitur" class="skip-link">Skip to content</a>
-
-<nav>
-<div class="nav-inner">
-  <div class="logo">NexaFlow</div>
+<nav class="nav" aria-label="Utama">
+<div class="wrap nav-in">
+  <a href="#" class="logo"><span class="logo-mark" aria-hidden="true">N</span> NexaFlow</a>
   <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
-    <li class="nav-pill"><a href="#fitur">Fitur</a></li>
-    <li class="nav-pill"><a href="#harga">Harga</a></li>
-    <li class="nav-pill"><a href="#tentang">Tentang</a></li>
+    <li><a href="/">Portfolio</a></li>
+    <li><a href="#fitur">Fitur</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="#tentang">Tentang</a></li>
   </ul>
   <a href="#" class="btn-nav">Mulai Gratis</a>
 </div>
 </nav>
 
 <section class="hero">
-<div class="container">
-  <div class="hero-badge">→ <span>Launching 2026</span> — Diskon 50% untuk 100 pengguna pertama</div>
-  <h1>Automasi Bisnis Anda<br><span>Tanpa Ribet</span></h1>
-  <p>NexaFlow membantu UMKM dan startup mengotomasi workflow, integrasi tools, dan scaling operasi — tanpa perlu tim IT.</p>
-  <div class="hero-btns">
-    <a href="#" class="btn-primary">Coba Gratis 14 Hari</a>
-    <a href="#" class="btn-ghost">Lihat Demo →</a>
+<div class="wrap">
+  <div class="hero-row">
+    <div>
+      <div class="hero-kicker">Launching 2026 — Diskon 50% untuk 100 pengguna pertama</div>
+      <h1>Automasi Bisnis Anda<br><em>Tanpa Ribet</em></h1>
+      <p class="hero-sub">NexaFlow membantu UMKM dan startup mengotomasi workflow, integrasi tools, dan scaling operasi — tanpa perlu tim IT.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn--solid">Coba Gratis 14 Hari</a>
+        <a href="#" class="btn btn--line">Lihat Demo</a>
+      </div>
+    </div>
+    <div>
+      <div class="metrics">
+        <div class="metric"><b>500+</b><span>Bisnis Aktif</span></div>
+        <div class="metric"><b>10M+</b><span>Task Terotomasi</span></div>
+        <div class="metric"><b>99.9%</b><span>Uptime</span></div>
+        <div class="metric"><b>4.9/5</b><span>Rating Pengguna</span></div>
+      </div>
+      <p class="hero-note">Dipercaya oleh 500+ bisnis di Indonesia</p>
+    </div>
   </div>
 </div>
 </section>
 
-<div style="max-width:900px;margin:-20px auto 0;padding:0 24px">
-  <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.4)">
-    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&q=80" alt="Dashboard analytics" style="width:100%;height:auto;display:block" loading="lazy" width="800" height="600" loading="lazy">
-  </div>
+<div class="wrap" style="padding-top:var(--s5)">
+  <figure class="shot" id="tentang">
+    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&q=80" alt="Tampilan dashboard analitik NexaFlow" width="800" height="600" loading="lazy">
+    <figcaption>Tampilan dashboard — screenshot contoh, bukan data pelanggan.</figcaption>
+  </figure>
 </div>
-
-<section class="logos">
-<div class="container">
-  <p>Dipercaya oleh 500+ bisnis di Indonesia</p>
-  <div class="logo-row">
-    <span>Tokopedia</span><span>Gojek</span><span>Traveloka</span><span>Bukalapak</span><span>Shopee</span>
-  </div>
-</div>
-</section>
 
 <section class="section" id="fitur">
-<div class="container">
-  <div 
-  <h2 class="section-title">Semua yang Anda Butuhkan</h2>
-  <p class="section-sub">Satu platform untuk mengelola seluruh operasi bisnis Anda</p>
-  <div class="feat-grid">
-    <div class="feat-card">
-      <div class="feat-icon">◆</div>
-      <h3>Workflow Automation</h3>
+<div class="wrap">
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow">Fitur</span>
+      <h2>Semua yang Anda Butuhkan</h2>
+    </div>
+    <p>Satu platform untuk mengelola seluruh operasi bisnis Anda</p>
+  </div>
+  <div class="ledger">
+    <div class="lrow">
+      <span class="idx">01</span>
+      <b>Workflow Automation</b>
       <p>Otomasi proses bisnis berulang. Invoice, follow-up, laporan — semua jalan otomatis.</p>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">🔗</div>
-      <h3>Integrasi 100+ Tools</h3>
+    <div class="lrow">
+      <span class="idx">02</span>
+      <b>Integrasi 100+ Tools</b>
       <p>WhatsApp, Telegram, Google Sheets, Midtrans, Xendit, dan banyak lagi.</p>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">📊</div>
-      <h3>Dashboard Real-time</h3>
+    <div class="lrow">
+      <span class="idx">03</span>
+      <b>Dashboard Real-time</b>
       <p>Pantau penjualan, stok, dan performa tim dari satu dashboard.</p>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">🤖</div>
-      <h3>AI Assistant</h3>
+    <div class="lrow">
+      <span class="idx">04</span>
+      <b>AI Assistant</b>
       <p>Chatbot AI yang menjawab pelanggan otomatis via WhatsApp dan Instagram.</p>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">↗</div>
-      <h3>Mobile Friendly</h3>
+    <div class="lrow">
+      <span class="idx">05</span>
+      <b>Mobile Friendly</b>
       <p>Akses dari mana saja. App mobile untuk Android dan iOS.</p>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">🔒</div>
-      <h3>Keamanan Enterprise</h3>
+    <div class="lrow">
+      <span class="idx">06</span>
+      <b>Keamanan Enterprise</b>
       <p>Enkripsi end-to-end, backup otomatis, dan compliance GDPR.</p>
     </div>
   </div>
 </div>
 </section>
 
-<section class="stats-bar">
-<div class="container">
-  <div class="stat"><h3>500+</h3><p>Bisnis Aktif</p></div>
-  <div class="stat"><h3>10M+</h3><p>Task Terotomasi</p></div>
-  <div class="stat"><h3>99.9%</h3><p>Uptime</p></div>
-  <div class="stat"><h3>4.9/5</h3><p>Rating Pengguna</p></div>
-</div>
-</section>
-
 <section class="section" id="harga">
-<div class="container">
-  <div 
-  <h2 class="section-title">Pilih Paket Sesuai Kebutuhan</h2>
-  <p class="section-sub">Mulai gratis, upgrade kapan saja</p>
-  <div class="pricing-grid">
-    <div class="price-card">
-      <div class="tier">Starter</div>
-      <div class="price">Gratis</div>
-      <div class="price-sub">Untuk UMKM yang baru mulai</div>
-      <ul>
-        <li>100 task/bulan</li>
-        <li>3 integrasi</li>
-        <li>1 user</li>
-        <li>Dashboard basic</li>
-        <li>Email support</li>
-      </ul>
-      <a href="#" class="btn-card">Mulai Gratis</a>
+<div class="wrap">
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow">Harga</span>
+      <h2>Pilih Paket Sesuai Kebutuhan</h2>
     </div>
-    <div class="price-card popular">
-      <div class="popular-badge">Paling Populer</div>
-      <div class="tier">Pro</div>
-      <div class="price">Rp 299K<span style="font-size:.9rem;font-weight:400;color:var(--muted)">/bulan</span></div>
-      <div class="price-sub">Untuk bisnis yang berkembang</div>
-      <ul>
-        <li>Unlimited task</li>
-        <li>Unlimited integrasi</li>
-        <li>5 user</li>
-        <li>AI Assistant</li>
-        <li>Priority support</li>
-        <li>Custom workflow</li>
-      </ul>
-      <a href="#" class="btn-card primary">Coba 14 Hari Gratis</a>
+    <p>Mulai gratis, upgrade kapan saja</p>
+  </div>
+
+  <div class="ptbl" role="table" aria-label="Perbandingan paket NexaFlow">
+    <div class="ptbl-head" role="row">
+      <div class="ptbl-cell" role="columnheader">Fitur</div>
+      <div class="ptbl-cell" role="columnheader"><b>Starter</b><span>Untuk UMKM yang baru mulai</span></div>
+      <div class="ptbl-cell" role="columnheader"><b>Pro</b><span>Untuk bisnis yang berkembang</span><span class="badge-pop">Paling Populer</span></div>
+      <div class="ptbl-cell" role="columnheader"><b>Enterprise</b><span>Untuk perusahaan besar</span></div>
     </div>
-    <div class="price-card">
-      <div class="tier">Enterprise</div>
-      <div class="price">Custom</div>
-      <div class="price-sub">Untuk perusahaan besar</div>
-      <ul>
-        <li>Semua fitur Pro</li>
-        <li>Unlimited user</li>
-        <li>On-premise option</li>
-        <li>Dedicated support</li>
-        <li>SLA 99.99%</li>
-        <li>Custom integration</li>
-      </ul>
-      <a href="#" class="btn-card">Hubungi Sales</a>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Harga</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span><b>Gratis</b></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span><b>Rp 299K</b> /bulan</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span><b>Custom</b></div>
     </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Cakupan</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span><span class="no">—</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span><span class="no">—</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span><span class="yes">Semua fitur Pro</span></div>
+    </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Jumlah task</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span>100 task/bulan</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span><span class="yes">Unlimited task</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span>Unlimited task</div>
+    </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Integrasi</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span>3 integrasi</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span><span class="yes">Unlimited integrasi</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span>Unlimited integrasi</div>
+    </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">User</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span>1 user</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span>5 user</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span>Unlimited user</div>
+    </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Dashboard</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span>Dashboard basic</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span><span class="yes">Dashboard real-time</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span>Dashboard real-time</div>
+    </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">AI Assistant</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span><span class="no">Tidak termasuk</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span><span class="yes">AI Assistant</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span><span class="yes">AI Assistant</span></div>
+    </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Custom workflow</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span><span class="no">Tidak termasuk</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span><span class="yes">Custom workflow</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span><span class="yes">Custom workflow</span></div>
+    </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Dukungan</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span>Email support</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span>Priority support</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span>Dedicated support</div>
+    </div>
+    <div class="ptbl-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Lainnya</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Starter</span><span class="no">—</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Pro</span>On-premise option</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Enterprise</span>On-premise option, SLA 99.99%, Custom integration</div>
+    </div>
+    <div class="plan-pick">
+      <span class="pick-label">Pilih paket</span>
+      <a href="#" class="btn btn--line">Mulai Gratis</a>
+      <a href="#" class="btn btn--solid">Coba 14 Hari Gratis</a>
+      <a href="#" class="btn btn--line">Hubungi Sales</a>
+    </div>
+  </div>
+  <p class="tbl-note">Semua paket di atas adalah contoh penawaran demo. Harga dan isi paket tidak mengikat.</p>
   </div>
 </div>
 </section>
 
 <section class="section">
-<div class="container">
-  <h2 class="section-title">NexaFlow vs Alternatif</h2>
-  <p class="section-sub">Kenapa 500+ bisnis memilih NexaFlow</p>
-  <div style="overflow-x:auto">
-  <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-    <thead>
-      <tr style="border-bottom:2px solid var(--border)">
-        <th style="text-align:left;padding:12px;color:var(--muted)">Fitur</th>
-        <th style="text-align:center;padding:12px;color:var(--muted)">NexaFlow</th>
-        <th style="text-align:center;padding:12px;color:var(--muted)">Kompetitor A</th>
-        <th style="text-align:center;padding:12px;color:var(--muted)">Kompetitor B</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr style="border-bottom:1px solid var(--border)">
-        <td style="padding:12px">Harga mulai</td>
-        <td style="text-align:center;padding:12px;color:var(--green);font-weight:600">Gratis</td>
-        <td style="text-align:center;padding:12px;color:var(--muted)">Rp 500K/bln</td>
-        <td style="text-align:center;padding:12px;color:var(--muted)">Rp 1jt/bln</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--border)">
-        <td style="padding:12px">Integrasi</td>
-        <td style="text-align:center;padding:12px;color:var(--green);font-weight:600">100+</td>
-        <td style="text-align:center;padding:12px;color:var(--muted)">20+</td>
-        <td style="text-align:center;padding:12px;color:var(--muted)">50+</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--border)">
-        <td style="padding:12px">AI Assistant</td>
-        <td style="text-align:center;padding:12px;color:var(--green);font-weight:600">Included</td>
-        <td style="text-align:center;padding:12px;color:var(--muted)">Add-on</td>
-        <td style="text-align:center;padding:12px;color:var(--red)">Tidak ada</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--border)">
-        <td style="padding:12px">Mobile App</td>
-        <td style="text-align:center;padding:12px;color:var(--green);font-weight:600">Ya</td>
-        <td style="text-align:center;padding:12px;color:var(--muted)">Ya</td>
-        <td style="text-align:center;padding:12px;color:var(--red)">Tidak</td>
-      </tr>
-      <tr>
-        <td style="padding:12px">Support</td>
-        <td style="text-align:center;padding:12px;color:var(--green);font-weight:600">24/7 Priority</td>
-        <td style="text-align:center;padding:12px;color:var(--muted)">Email only</td>
-        <td style="text-align:center;padding:12px;color:var(--muted)">Jam kerja</td>
-      </tr>
-    </tbody>
-  </table>
+<div class="wrap">
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow">Perbandingan</span>
+      <h2>NexaFlow vs Alternatif</h2>
+    </div>
+    <p>Kenapa 500+ bisnis memilih NexaFlow</p>
+  </div>
+  <div class="ptbl" role="table" aria-label="NexaFlow vs Alternatif">
+    <div class="cmp-head" role="row">
+      <div class="ptbl-cell" role="columnheader">Fitur</div>
+      <div class="ptbl-cell" role="columnheader">NexaFlow</div>
+      <div class="ptbl-cell" role="columnheader">Kompetitor A</div>
+      <div class="ptbl-cell" role="columnheader">Kompetitor B</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Harga mulai</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">NexaFlow</span><span class="yes">Gratis</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor A</span>Rp 500K/bln</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor B</span>Rp 1jt/bln</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Integrasi</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">NexaFlow</span><span class="yes">100+</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor A</span>20+</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor B</span>50+</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="ptbl-cell" role="rowheader">AI Assistant</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">NexaFlow</span><span class="yes">Included</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor A</span>Add-on</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor B</span><span class="no">Tidak ada</span></div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Mobile App</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">NexaFlow</span><span class="yes">Ya</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor A</span>Ya</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor B</span><span class="no">Tidak</span></div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="ptbl-cell" role="rowheader">Support</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">NexaFlow</span><span class="yes">24/7 Priority</span></div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor A</span>Email only</div>
+      <div class="ptbl-cell" role="cell"><span class="lab">Kompetitor B</span>Jam kerja</div>
+    </div>
+  </div>
+  <p class="tbl-note">Perbandingan ini disusun untuk keperluan demo. Nama kompetitor disamarkan dan angkanya ilustratif.</p>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow">Angka</span>
+      <h2>Yang kami ukur sendiri</h2>
+    </div>
+    <p>Empat angka yang dipakai di halaman ini, dengan sumbernya.</p>
+  </div>
+  <div class="proof">
+    <div><b>500+</b><span>Bisnis aktif — angka demo, belum diaudit</span></div>
+    <div><b>10M+</b><span>Task terotomasi — angka demo</span></div>
+    <div><b>99.9%</b><span>Uptime — target, bukan hasil pengukuran</span></div>
+    <div><b>4.9/5</b><span>Rating pengguna — angka demo</span></div>
   </div>
 </div>
 </section>
 
 <section class="cta">
-<div class="container">
+<div class="wrap">
   <h2>Siap Automasi Bisnis Anda?</h2>
   <p>Bergabung dengan 500+ bisnis yang sudah menggunakan NexaFlow</p>
-  <a href="#" class="btn-primary">Mulai Sekarang — Gratis</a>
+  <a href="#" class="btn btn--light">Mulai Sekarang — Gratis</a>
 </div>
 </section>
 
-<footer>
-<div class="container">
-  <p>© 2026 NexaFlow. Dibuat oleh LYID Web Development</p>
-</div>
-<div style="text-align:center;padding:24px;background:rgba(37,211,102,.1);border-top:1px solid rgba(37,211,102,.2)">
-<a href="https://wa.me/6287897299985?text=Halo%2C%20saya%20mau%20konsultasi" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
+<footer class="foot">
+<div class="wrap">
+  <div class="foot-in">
+    <p>© 2026 NexaFlow. Dibuat oleh LYID Web Development</p>
+    <nav class="foot-links" aria-label="Tautan">
+      <a href="/">Portfolio</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#harga">Harga</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+  </div>
+  <div class="wa-row">
+    <a href="https://wa.me/6287897299985?text=Halo%2C%20saya%20mau%20konsultasi" class="btn btn--solid" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
 </div>
 </footer>
 
-<script>document.querySelector('.hamburger').addEventListener('click',function(){this.classList.toggle('active');var n=document.querySelector('.nav-links');n.classList.toggle('active');this.setAttribute('aria-expanded',n.classList.contains('active'))});
-document.querySelectorAll('.section,.hero,.logos,.feat-card,.price-card,.stat').forEach(function(el,i){el.classList.add('fade-in');el.style.transitionDelay=(i%8)*.06+'s'});var io=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el)});
-</script>
 <script>
-// Scroll progress
-window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;var b=document.getElementById('pb');if(b&&h>0)b.style.transform='scaleX('+window.scrollY/h+')'},{passive:true});
-// Fade in
-document.querySelectorAll('section,.fade-up').forEach(function(el,i){el.style.opacity='0';el.style.transform='translateY(30px)';el.style.transition='opacity .7s ease,transform .7s ease';el.style.transitionDelay=(i%6)*.08+'s'});
-var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';obs.unobserve(x.target)}})},{threshold:.1});
-document.querySelectorAll('section,.fade-up').forEach(function(el){obs.observe(el)});
-
-// Stagger support
-document.querySelectorAll('[data-stagger]').forEach(function(g){g.querySelectorAll('.stagger-item').forEach(function(el,i){el.style.transitionDelay=(i*.08)+'s'})});
+(function(){
+  var burger=document.querySelector('.hamburger'),links=document.querySelector('.nav-links');
+  burger.addEventListener('click',function(){
+    var on=links.classList.toggle('active');
+    burger.classList.toggle('active',on);
+    burger.setAttribute('aria-expanded',String(on));
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&links.classList.contains('active')){
+      links.classList.remove('active');burger.classList.remove('active');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+  var pb=document.getElementById('pb');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(pb&&h>0)pb.style.transform='scaleX('+(window.scrollY/h)+')';
+  },{passive:true});
+})();
 </script>
 </body>
 </html>
