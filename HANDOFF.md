@@ -6,13 +6,13 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 
 ---
 
-## Status: 2 dari 13 halaman selesai
+## Status: 3 dari 13 halaman selesai
 
 | Halaman | Palet | Status | Audit |
 |---|---|---|---|
 | `index.html` | Tanah Liat | ✅ LIVE | 8 lebar, 0 overflow, 0 kontras gagal |
 | `pricing-card.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal |
-| `lyid-scripts.html` | lama (blue/purple) | ⬜ belum | 19 tabel bot, produk utama |
+| `lyid-scripts.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px |
 | `lyid-academic.html` | lama | ⬜ belum | 0 gambar, 14 emoji |
 | `order.html` | lama | ⬜ belum | form order |
 | `order-academic.html` | lama | ⬜ belum | form order akademik |
@@ -80,6 +80,30 @@ Biru neon `#006CFF`–`#18CFFF` + ungu `#7B20FF` + pink `#E329FF`. **Sudah diuji
 - Di section terang: tampil penuh 88–112px sebagai elemen nyata (lihat `.persona` di pricing-card)
 
 Aset lain di `C:/Users/raman/Downloads/_IMAGES/LYID/`: banner OG (`lyid og v2.jpg`, `lyid og github2.png`), logo grup, foto profil berlogo. Banner OG-nya **cool-toned / synthwave** — tidak cocok untuk palet Tanah Liat tanpa recolour; jangan dipakai sebagai visual halaman.
+
+---
+
+## Catatan halaman selesai — `lyid-scripts.html` (28 Nov 2026)
+
+Produk utama: 19 bot, tabel 5 kolom yang tadinya `min-width:780px` dengan scroll horizontal tersembunyi.
+
+**Yang diubah:**
+- Token Tanah Liat disalin dari `index.html` (tidak ada token baru). Hex biru/ungu/cyan/green hilang semua.
+- Tabel: `min-width` dihapus. Di bawah 760px tiap baris jadi kartu bertumpuk (nama + chain sebaris, fungsi, harga, lalu dua tombol selebar kartu). Tidak ada lagi scroll horizontal tanpa affordance.
+- Tombol `Kode`/`Beli`: 44px min (desktop) → 46px penuh di mobile. Sebelumnya `Beli` cuma 22×20px.
+- Maskot: `MASCOT-HOLDING-PACKAGE` tampil nyata di atas plat kertas 132–196px di hero gelap, plus `MASCOT-HOLDING-CODE-SCREEN` 112px di section terang. Bukan lagi `opacity:.08`.
+- FAQ: 7 `div` → `<details>/<summary>` native dengan indikator `+`/`−` dari pseudo-element (bukan emoji).
+- Emoji `●` di badge diganti titik CSS. `·` di footer diganti layout.
+
+**Jebakan yang kena sesi ini (catat biar tidak terulang):**
+- `.btn--line` yang dibuat untuk permukaan gelap dipakai ulang di section terang → kontras 1.06:1. Solusi: varian `.btn--outline` terpisah. Jangan pakai token `--on-dark` di atas `--paper`.
+- `thead th{position:sticky}` bikin sampler kontras membaca background `--paper-2` milik header, bukan tombol accent di bawahnya → laporan palsu 1.16:1. Sticky header di tengah halaman juga tidak ada gunanya untuk tabel 19 baris. Dihapus.
+- `<details>` yang tertutup tetap punya layout box, jadi teks jawaban ikut tersampling sebagai "teks tak terlihat". Perlu `.qa:not([open]) > *:not(summary){display:none}`.
+- `align-items:start` di grid paket bikin kartu VIP lebih tinggi dan tombolnya tidak sebaris. Pakai `stretch` + `flex:1` di `ul`.
+
+**Hasil audit:** 320/375/390/414/768/1024/1440 → `overflow=0 fails=0`. `smallTap=0` (semua target ≥44px), `hScrollers=0`, `tableMinW=0`. Audit yang sama diulang di production: identik.
+**Verifikasi konten:** 24 harga (multiset identik), 19 nama bot, 19 pasang link `Kode`+`Beli`, dan seluruh kalimat copy cocok verbatim vs `_backup-2026-11-28-p0/lyid-scripts.pre-redesign.html`.
+**Deploy:** `vercel --prod --yes`, md5 production `aebf33cf98f33bbcf7a375c0295106d5` == local.
 
 ---
 
