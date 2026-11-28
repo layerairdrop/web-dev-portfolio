@@ -1,0 +1,28 @@
+Lanjut redesign ralies.biz.id. BACA DULU: HANDOFF.md di
+C:/Users/raman/LYID-BOTS/web-dev-portfolio/ — berisi design system
+Tanah Liat (token lengkap), aturan anti-slop, cara pakai maskot,
+alat audit contrast.js + pitfall-nya, dan status per halaman.
+
+Sudah selesai & LIVE: index.html + pricing-card.html (dpl r9193nrej, md5 match).
+Sisa 11 halaman masih palet lama (blue #3b82f6 + purple #8b5cf6 + Plus Jakarta Sans).
+
+KERJAKAN SESI INI: lyid-scripts.html
+
+Kenapa halaman ini: produk utama (19 bot), tabel 780px min-width yang
+di 375px cuma bisa di-scroll horizontal tanpa affordance, 12 tap target
+<44px termasuk tombol "Beli" 22×20px, 19 font <1rem.
+
+Alur wajib (dari HANDOFF.md):
+1. Backup ke _backup-2026-11-28-p0/lyid-scripts.pre-redesign.html
+2. Tulis ulang pakai token Tanah Liat dari index.html — JANGAN bikin token baru
+3. Tabel 5 kolom di 375px: ubah jadi kartu bertumpuk atau tabel yang benar-benar
+   terbaca, bukan scroll tersembunyi. Tombol Beli/Kode min 44px.
+4. Maskot tampil nyata (bukan opacity .12)
+5. Audit: node contrast.js di 320/375/390/414/768/1024/1440 → wajib overflow=0 fails=0
+   (wajib `unset PLAYWRIGHT_BROWSERS_PATH` dulu — kalau tidak, Playwright gagal launch)
+6. Verifikasi copy & 19 nama bot + semua harga VERBATIM vs backup. Harga TIDAK boleh berubah.
+7. Screenshot 390 + 1440, cek visual
+8. Deploy vercel --prod --yes, verifikasi md5 production == local + audit live
+9. Update HANDOFF.md status tabel
+
+Kalau ketemu bug konten (mis. copy template nyasar), LAPORKAN jangan diubah sendiri.

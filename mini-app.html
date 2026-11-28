@@ -2,144 +2,308 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>LYID Scripts — Mini App Telegram</title>
 <meta name="description" content="Beli bot airdrop LYID langsung dari Telegram. Pilih bot, bayar, download — tanpa keluar app.">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C6BH106VBQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C6BH106VBQ');</script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#09090b;--surface:#111113;--card:#18181b;--border:#27272a;--text:#e4e4e7;--muted:#71717a;--blue:#3b82f6;--purple:#8b5cf6;--radius:16px}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:0 0 80px;overflow-x:hidden}
-.container{max-width:500px;margin:0 auto;padding:0 16px}
-.header{padding:24px 0;text-align:center;border-bottom:1px solid var(--border)}
-.logo{font-weight:800;font-size:1.2rem}
-.logo-mark{background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.page-title{font-size:1.3rem;font-weight:700;margin:24px 0 8px}
-.page-desc{color:var(--muted);font-size:.85rem;margin-bottom:24px}
-.cat-title{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:24px 0 12px}
-.bot-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.bot-info h3{font-size:.95rem;font-weight:600;margin-bottom:4px}
-.bot-info p{color:var(--muted);font-size:.8rem}
-.bot-price{font-weight:700;background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.1rem}
-.btn-buy{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;margin-top:8px;display:block;text-align:center;text-decoration:none}
-.cart{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:16px;display:flex;justify-content:space-between;align-items:center;max-width:500px;margin:0 auto}
-.cart-info{font-size:.85rem}.cart-total{font-weight:700;font-size:1.1rem}
-.btn-checkout{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;padding:12px 24px;border-radius:10px;font-weight:600;cursor:pointer}
-.badge-new{background:rgba(34,197,94,.15);color:#22c55e;font-size:.65rem;padding:2px 8px;border-radius:4px;font-weight:600;margin-left:8px}
+:root{
+  --paper:#fcf5ef; --paper-2:#f7ece1; --surface:#fefaf7;
+  --line:#e4d8cb; --line-2:#d3c2b1;
+  --ink:#251c16; --ink-2:#5a4f48; --muted:#6c635d;
+  --accent:#a35433; --accent-d:#863f25; --accent-wash:#f6e7dc;
+  --font-display:'Newsreader',Georgia,'Times New Roman',serif;
+  --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --radius:10px; --radius-lg:14px; --ease:cubic-bezier(.16,1,.3,1);
+  --dur-micro:120ms; --dur-short:220ms; --dur-long:420ms;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-in:cubic-bezier(.7,0,.84,0);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  /* fluid rhythm: every gap below derives from these two */
+  --pad:clamp(14px,4.4vw,24px);
+  --gap:clamp(10px,2.6vw,16px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);
+  font-size:clamp(15px,4vw,16px);line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-bottom:var(--pad)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.018em;
+  line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent-d)}
+:is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+/* the one column: fluid, never wider than 520, never touching the edges */
+.shell{width:min(100% - (var(--pad) * 2), 520px);margin:0 auto}
+
+/* header */
+.top{padding:var(--pad) 0 0}
+.top-row{display:flex;align-items:center;justify-content:space-between;
+  gap:var(--gap);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;
+  color:var(--ink);font-weight:700;letter-spacing:-.02em;font-size:clamp(14px,3.8vw,15px)}
+.brand-mark{width:32px;height:32px;border-radius:8px;flex:0 0 auto;background:var(--ink);
+  color:var(--paper);display:grid;place-items:center;font-family:var(--font-display);
+  font-size:17px;font-weight:600;font-style:italic;padding-bottom:2px}
+.brand small{display:block;font-size:10.5px;font-weight:500;color:var(--muted);
+  letter-spacing:.02em;line-height:1.2}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:12.5px;
+  color:var(--ink-2);text-decoration:none;border:1px solid var(--line-2);border-radius:8px;
+  transition:border-color var(--dur-short) var(--ease-out)}
+.back:hover{border-color:var(--ink);color:var(--ink)}
+
+.intro{padding:var(--pad) 0 calc(var(--pad) * .6)}
+.intro h1{font-size:clamp(1.5rem,6.4vw,1.95rem);margin-bottom:6px}
+.intro p{font-size:clamp(13px,3.6vw,14px);color:var(--muted);line-height:1.55;max-width:44ch}
+
+/* category label */
+.cat{display:flex;align-items:center;gap:8px;font-size:clamp(10.5px,2.9vw,11.5px);
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-d);
+  margin:calc(var(--pad) * .9) 0 calc(var(--gap) * .6)}
+.cat::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* store row: flexible text column + fixed action column */
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap);
+  align-items:center;padding:calc(var(--gap) * .9) var(--pad);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:calc(var(--gap) * .55)}
+.item--lead{border:1.5px solid var(--accent)}
+.item-body{min-width:0}
+.item-name{font-family:var(--font-body);font-size:clamp(13.5px,3.8vw,14.5px);font-weight:600;
+  letter-spacing:-.005em;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.item-desc{font-size:clamp(11.5px,3.2vw,12.5px);line-height:1.45;color:var(--muted);
+  margin-top:3px;overflow-wrap:anywhere}
+.item-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--accent-d);background:var(--accent-wash);
+  border:1px solid #eccfba;border-radius:4px;padding:1px 6px;margin-left:6px;
+  vertical-align:1px;white-space:nowrap}
+.item-act{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.price{font-family:var(--font-display);font-size:clamp(14px,3.9vw,15.5px);font-weight:600;
+  letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;
+  white-space:nowrap;line-height:1.2}
+.buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  min-width:72px;padding:0 16px;border-radius:8px;background:var(--accent);color:#fff;
+  font-size:clamp(12px,3.2vw,13px);font-weight:600;text-decoration:none;
+  transition:background-color var(--dur-short) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
+.buy:hover{background:var(--accent-d)}
+.buy:active{transform:scale(.97)}
+
+.note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--line-2);
+  border-radius:var(--radius);padding:calc(var(--gap) * .9) var(--pad);
+  margin:calc(var(--pad) * .8) 0}
+.note p{font-size:clamp(12px,3.3vw,12.5px);line-height:1.55;color:var(--ink-2)}
+/* inline citation link: 44px target without pushing the paragraph apart */
+.inlink{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;padding:0 4px;
+  color:var(--accent-d);text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:2px;border-radius:4px;
+  transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out)}
+.inlink:hover{background:var(--accent-wash);color:var(--ink)}
+
+/* closing CTA, in flow. A fixed bottom bar used to cover the price column. */
+.cta{background:var(--ink);color:#c9bbac;border-radius:var(--radius-lg);
+  padding:calc(var(--gap) * 1.1) var(--pad);display:grid;gap:var(--gap);
+  margin-top:calc(var(--pad) * 1.1)}
+.cta p{font-size:clamp(12px,3.3vw,13px);line-height:1.55}
+.cta-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:0 20px;border-radius:9px;background:var(--accent);color:#fff;
+  font-size:clamp(13px,3.5vw,14px);font-weight:600;text-decoration:none;justify-self:start;
+  transition:background-color var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
+.cta-cta:hover{background:var(--accent-d);transform:translateY(-1px)}
+.cta-cta:active{transform:none}
+.foot{margin-top:calc(var(--pad) * 1.2);padding:var(--pad) 0;border-top:1px solid var(--line);
+  font-size:clamp(11px,3vw,12px);color:var(--muted);line-height:1.6}
+.foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
+  color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
 </style>
+<link rel="stylesheet" href="/assets/motion.css">
 </head>
 <body>
 
-<div class="container">
-  <div class="header">
-    <a href="/lyid-scripts.html" style="color:var(--muted);text-decoration:none;font-size:.8rem;display:block;text-align:left;margin-bottom:8px">← Kembali ke LYID Scripts</a>
-    <div class="logo"><img src="/LYID_OG_LOGO.png" alt="LYID" style="height:32px;width:32px;border-radius:6px"><span class="logo-mark">LYID</span> Scripts Store</div>
-  </div>
-  
-  <div class="page-title">Pilih Bot</div>
-  <p class="page-desc">Klik "Tambah" untuk menambah ke keranjang. Bayar langsung dari Telegram.</p>
-  
-  <div class="cat-title">● Populer</div>
-  
-  <div class="bot-item">
-    <div class="bot-info">
-      <h3>PeakAI Bot <span class="badge-new">NEW</span></h3>
-      <p>Daily check-in, referral, Turnstile solver</p>
-    </div>
-    <div style="text-align:right">
-      <div class="bot-price">Rp 80K</div>
-      <a href="https://t.me/OG_LYID_bot?start=buy_peakai" class="btn-buy">Beli</a>
-    </div>
-  </div>
-  
-  <div class="bot-item">
-    <div class="bot-info">
-      <h3>MeyHub Bot</h3>
-      <p>LLM quiz engine, Base chain, auto-task</p>
-    </div>
-    <div style="text-align:right">
-      <div class="bot-price">Rp 80K</div>
-      <a href="https://t.me/OG_LYID_bot?start=buy_meyhub" class="btn-buy">Beli</a>
-    </div>
-  </div>
-  
-  <div class="bot-item">
-    <div class="bot-info">
-      <h3>Unicity Bot</h3>
-      <p>30 quests, ECDSA, GitHub automation</p>
-    </div>
-    <div style="text-align:right">
-      <div class="bot-price">Rp 95K</div>
-      <a href="https://t.me/OG_LYID_bot?start=buy_unicity" class="btn-buy">Beli</a>
-    </div>
-  </div>
-  
-  <div class="cat-title">🤖 Semua Bot</div>
-  
-  <div class="bot-item">
-    <div class="bot-info"><h3>Canopy Bot</h3><p>Daily mining, referral</p></div>
-    <div style="text-align:right"><div class="bot-price">Rp 80K</div><a href="https://t.me/OG_LYID_bot?start=buy_canopy" class="btn-buy">Beli</a></div>
-  </div>
-  <div class="bot-item">
-    <div class="bot-info"><h3>HertzFlow Bot</h3><p>Daily rewards, proxy</p></div>
-    <div style="text-align:right"><div class="bot-price">Rp 80K</div><a href="https://t.me/OG_LYID_bot?start=buy_hertzflow" class="btn-buy">Beli</a></div>
-  </div>
-  <div class="bot-item">
-    <div class="bot-info"><h3>Kiedex Bot</h3><p>DEX automation</p></div>
-    <div style="text-align:right"><div class="bot-price">Rp 80K</div><a href="https://t.me/OG_LYID_bot?start=buy_kiedex" class="btn-buy">Beli</a></div>
-  </div>
-  <div class="bot-item">
-    <div class="bot-info"><h3>Flpp Bot</h3><p>DEX aggregator</p></div>
-    <div style="text-align:right"><div class="bot-price">Rp 80K</div><a href="https://t.me/OG_LYID_bot?start=buy_flpp" class="btn-buy">Beli</a></div>
-  </div>
-  <div class="bot-item">
-    <div class="bot-info"><h3>SimpleChain Bot</h3><p>On-chain tasks</p></div>
-    <div style="text-align:right"><div class="bot-price">Rp 65K</div><a href="https://t.me/OG_LYID_bot?start=buy_simplechain" class="btn-buy">Beli</a></div>
-  </div>
-  <div class="bot-item">
-    <div class="bot-info"><h3>Watt2Trade Bot</h3><p>Trading automation</p></div>
-    <div style="text-align:right"><div class="bot-price">Rp 65K</div><a href="https://t.me/OG_LYID_bot?start=buy_watt2trade" class="btn-buy">Beli</a></div>
-  </div>
-  <div class="bot-item">
-    <div class="bot-info"><h3>Convallax Bot</h3><p>DeFi automation</p></div>
-    <div style="text-align:right"><div class="bot-price">Rp 65K</div><a href="https://t.me/OG_LYID_bot?start=buy_convallax" class="btn-buy">Beli</a></div>
-  </div>
-  <div class="bot-item">
-    <div class="bot-info"><h3>Afyniti Bot</h3><p>DeFi farming</p></div>
-    <div style="text-align:right"><div class="bot-price">Rp 65K</div><a href="https://t.me/OG_LYID_bot?start=buy_afyniti" class="btn-buy">Beli</a></div>
-  </div>
-  
-  <div class="cat-title">📦 Paket Hemat</div>
-  
-  <div class="bot-item" style="border-color:var(--purple)">
-    <div class="bot-info">
-      <h3 style="color:var(--purple)">Pro Bundle (Semua Bot)</h3>
-      <p>Semua 19+ bot + update gratis 3 bulan</p>
-    </div>
-    <div style="text-align:right">
-      <div class="bot-price">Rp 500K</div>
-      <a href="https://t.me/OG_LYID_bot?start=buy_bundle_pro" class="btn-buy">Beli</a>
-    </div>
-  </div>
-  
-  <div class="bot-item">
-    <div class="bot-info">
-      <h3>Starter Bundle (3 Bot)</h3>
-      <p>Pilih 3 bot favorit kamu</p>
-    </div>
-    <div style="text-align:right">
-      <div class="bot-price">Rp 200K</div>
-      <a href="https://t.me/OG_LYID_bot?start=buy_bundle_starter" class="btn-buy">Beli</a>
-    </div>
+<div class="top shell">
+  <div class="top-row">
+    <a href="/lyid-scripts.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span>LYID<small>Scripts Store</small></span>
+    </a>
+    <a href="/lyid-scripts.html" class="back">&larr; Katalog lengkap</a>
   </div>
 </div>
 
-<div class="cart">
-  <div class="cart-info">
-    <div style="color:var(--muted);font-size:.75rem">Butuh bantuan?</div>
-    <a href="https://t.me/rmndkyl" style="color:var(--blue);text-decoration:none;font-size:.85rem">Chat Admin</a>
+<div class="shell">
+  <div class="intro">
+    <h1>Pilih bot</h1>
+    <p>Tombol Beli membuka bot lisensi di Telegram dengan pesan yang sudah terisi. Pembayaran dan
+      aktivasi selesai di sana, bukan di halaman ini.</p>
   </div>
-  <a href="https://t.me/OG_LYID_bot" class="btn-checkout">🛒 Beli via Bot</a>
+
+  <div class="note">
+    <p><strong>Tidak ada keranjang di halaman ini.</strong> Dulu ada bilah "keranjang" di bawah,
+      padahal tidak ada isi keranjang yang tersimpan — tombolnya langsung membuka Telegram. Sekarang
+      tiap baris punya tombol sendiri, dan tidak ada yang berpura-pura jadi checkout.</p>
+  </div>
+
+  <div class="cat">Paling sering diambil</div>
+    <div class="item m-lift item--lead">
+      <div class="item-body">
+        <div class="item-name">PeakAI Bot<span class="item-tag">NEW</span></div>
+        <div class="item-desc">Daily check-in, referral, Turnstile solver</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 120K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_peakai">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">MeyHub Bot</div>
+        <div class="item-desc">LLM quiz engine, Base chain, auto-task</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 120K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_meyhub">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">Unicity Bot</div>
+        <div class="item-desc">30 quests, ECDSA, GitHub automation</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 150K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_unicity">Beli</a>
+      </div>
+    </div>
+
+  <div class="cat">Semua bot</div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">Canopy Bot</div>
+        <div class="item-desc">Daily mining, referral</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 120K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_canopy">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">HertzFlow Bot</div>
+        <div class="item-desc">Daily rewards, proxy</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 120K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_hertzflow">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">Kiedex Bot</div>
+        <div class="item-desc">DEX automation</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 120K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_kiedex">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">Flpp Bot</div>
+        <div class="item-desc">DEX aggregator</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 120K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_flpp">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">SimpleChain Bot</div>
+        <div class="item-desc">On-chain tasks</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 100K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_simplechain">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">Watt2Trade Bot</div>
+        <div class="item-desc">Trading automation</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 100K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_watt2trade">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">Convallax Bot</div>
+        <div class="item-desc">DeFi automation</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 100K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_convallax">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">Afyniti Bot</div>
+        <div class="item-desc">DeFi farming</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 100K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_afyniti">Beli</a>
+      </div>
+    </div>
+
+  <div class="cat">Paket hemat</div>
+    <div class="item m-lift item--lead">
+      <div class="item-body">
+        <div class="item-name">Pro Bundle (Semua Bot)</div>
+        <div class="item-desc">Semua 19 bot + update mengikuti project</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 1.250.000</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_bundle_pro">Beli</a>
+      </div>
+    </div>
+    <div class="item m-lift">
+      <div class="item-body">
+        <div class="item-name">Starter Bundle (3 Bot)</div>
+        <div class="item-desc">Pilih 3 bot favorit kamu</div>
+      </div>
+      <div class="item-act">
+        <span class="price">Rp 250K</span>
+        <a class="buy" href="https://t.me/OG_LYID_bot?start=buy_bundle_starter">Beli</a>
+      </div>
+    </div>
+
+  <div class="note">
+    <p>Harga di halaman ini sama dengan katalog di
+      <a class="inlink" href="/lyid-scripts.html">lyid-scripts</a>. Kalau berbeda, katalog yang berlaku.</p>
+  </div>
+
+  <div class="cta">
+    <p>Butuh bantuan memilih bot yang cocok? Bot lisensi bisa menjawab dan memproses pembayaran
+      dalam satu chat.</p>
+    <a class="cta-cta" href="https://t.me/OG_LYID_bot">Buka bot lisensi</a>
+  </div>
+
+  <div class="foot">
+    <span>LYID Scripts &copy; 2026 &middot;</span>
+    <a href="/lyid-scripts.html">Katalog</a>
+    <a href="/setup-guide.html">Panduan setup</a>
+    <a href="https://t.me/rmndkyl">Admin</a>
+  </div>
 </div>
+
 </body>
 </html>

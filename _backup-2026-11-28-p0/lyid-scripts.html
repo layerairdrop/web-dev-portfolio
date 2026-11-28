@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LYID Scripts — 19 Bot Airdrop Crypto, Kode Terbuka | Auto Farming</title>
+<meta name="description" content="19 bot airdrop crypto siap pakai, mulai Rp 65.000. Kode publik di GitHub, lisensi resmi, update mengikuti project, support prioritas. Multi-wallet + proxy.">
+<meta property="og:title" content="LYID Scripts — 19 Bot Airdrop, Kode Terbuka">
+<meta property="og:description" content="Kodenya publik, bisa kamu baca. Yang kamu bayar: lisensi, update, support, versi siap pakai.">
+<link rel="canonical" href="https://www.ralies.biz.id/lyid-scripts.html">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+a,button{transition:background-color .2s, border-color .2s, color .2s ease}
+:root{--bg:#09090b;--surface:#111113;--card:#18181b;--border:#27272a;--text:#e4e4e7;--muted:#71717a;--blue:#3b82f6;--purple:#8b5cf6;--cyan:#06b6d4;--green:#22c55e;--radius:16px;--shadow:0 8px 32px rgba(0,0,0,.5)}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.2}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(9,9,11,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:16px 0}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px}
+.logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:8px}
+.logo-mark{background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.btn-cta{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;padding:10px 24px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.85rem}
+.btn-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{padding:100px 0 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(59,130,246,.06) 0%,transparent 60%);pointer-events:none}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;margin-bottom:20px}
+.hero h1 .grad{color:var(--text);font-weight:800}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:620px;margin:0 auto 40px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;padding:14px 32px;border-radius:12px;text-decoration:none;font-weight:600}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,130,246,.3)}
+.btn-ghost{color:var(--muted);padding:14px 32px;text-decoration:none;font-weight:500;border:1px solid var(--border);border-radius:12px}
+.btn-ghost:hover{border-color:var(--blue);color:var(--text)}
+.badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.badge{background:var(--surface);border:1px solid var(--border);padding:8px 16px;border-radius:99px;font-size:.8rem;color:var(--muted)}
+.badge-gh{border-color:rgba(34,197,94,.4);color:#86efac}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 0;text-align:center}
+.stat-num{font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{color:var(--muted);font-size:.8rem;margin-top:4px}
+
+/* SECTIONS */
+.section{padding:60px 0}
+.section-title{font-size:2rem;font-weight:800;margin-bottom:12px}
+.section-sub{color:var(--muted);max-width:640px;margin:0 0 40px;font-size:.95rem}
+
+/* WHY PAY */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+.why-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.why-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.why-card p{color:var(--muted);font-size:.88rem}
+.why-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--blue);font-size:.78rem;font-weight:700;margin-bottom:12px}
+.gh-strip{margin-top:20px;background:var(--surface);border:1px dashed rgba(34,197,94,.35);border-radius:var(--radius);padding:20px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gh-strip p{color:var(--muted);font-size:.88rem;max-width:660px}
+.gh-strip strong{color:var(--text)}
+.btn-gh{background:transparent;border:1px solid rgba(34,197,94,.5);color:#86efac;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.85rem;white-space:nowrap}
+.btn-gh:hover{background:rgba(34,197,94,.08)}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:780px}
+thead th{text-align:left;padding:14px 16px;background:var(--card);color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:14px 16px;border-bottom:1px solid rgba(39,39,42,.6);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(24,24,27,.6)}
+.bot-name-cell{font-weight:700;color:var(--text);white-space:nowrap}
+.bot-fn{color:var(--muted)}
+.chain-tag{display:inline-block;background:var(--card);border:1px solid var(--border);padding:2px 8px;border-radius:6px;font-size:.72rem;color:var(--muted);white-space:nowrap}
+.price-cell{font-weight:700;color:var(--text);white-space:nowrap}
+.tbl-links{display:flex;gap:12px;white-space:nowrap}
+.tbl-links a{font-size:.78rem;text-decoration:none;font-weight:600}
+.a-code{color:#86efac}
+.a-buy{color:var(--blue)}
+.tbl-note{margin-top:12px;color:var(--muted);font-size:.78rem}
+
+/* BUNDLES */
+.bundle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bundle-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+.bundle-card.featured{border-color:rgba(59,130,246,.55);box-shadow:inset 0 0 0 1px rgba(59,130,246,.15)}
+.bundle-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bundle-price{font-size:2rem;font-weight:900;margin-bottom:4px}
+.bundle-per{color:var(--muted);font-size:.8rem;margin-bottom:18px}
+.bundle-card ul{list-style:none;margin:0 0 22px;flex:1}
+.bundle-card li{color:var(--muted);font-size:.86rem;padding:6px 0;border-bottom:1px solid rgba(39,39,42,.6)}
+.bundle-card li:last-child{border-bottom:none}
+.bundle-card li::before{content:'— ';color:var(--blue)}
+.bundle-btn{text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.86rem;background:var(--card);border:1px solid var(--border);color:var(--text)}
+.bundle-btn:hover{border-color:var(--blue)}
+.bundle-card.featured .bundle-btn{background:linear-gradient(135deg,var(--blue),var(--purple));border:none;color:#fff}
+
+/* HOW */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.how-step{padding:24px 0}
+.how-num{width:44px;height:44px;background:var(--card);border:1px solid var(--border);color:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:16px}
+.how-title{font-weight:700;margin-bottom:8px}
+.how-desc{color:var(--muted);font-size:.88rem}
+.how-desc a{color:var(--blue);text-decoration:none}
+
+/* FAQ */
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:12px}
+.faq-q{font-weight:600;margin-bottom:8px}
+.faq-a{color:var(--muted);font-size:.9rem}
+.faq-a strong{color:var(--text)}
+
+/* CTA */
+.cta-section{text-align:center;padding:60px 0}
+.cta-section h2{font-size:2rem;font-weight:800;margin-bottom:12px}
+.cta-section p{color:var(--muted);margin-bottom:32px;font-size:1.05rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--muted);font-size:.8rem}
+footer a{color:var(--blue);text-decoration:none}
+
+/* MOBILE */
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:10px;min-width:44px;min-height:44px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+@media(max-width:768px){
+  .hamburger{display:block}
+  .nav-inner{position:relative}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(9,9,11,.95);flex-direction:column;padding:16px 24px;border-bottom:1px solid var(--border)}
+  .nav-links.active{display:flex}
+  .nav-links li{padding:4px 0}
+  .nav-links a{display:flex;align-items:center;padding:8px 0;min-height:44px;font-size:.9rem}
+  .btn-cta{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .why-grid,.how-grid,.bundle-grid{grid-template-columns:1fr}
+  .hero{padding:56px 0 40px}
+  .hero h1{font-size:1.7rem}
+  .section{padding:40px 0}
+  .section-title{font-size:1.5rem}
+  footer{padding:24px 0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <a href="/" class="logo"><img src="/LYID_OG_LOGO.png" alt="LYID" style="height:32px;width:32px;border-radius:6px"><span class="logo-mark">LYID</span> Scripts</a>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#why">Kenapa Bayar</a></li>
+    <li><a href="#bots">Daftar Bot</a></li>
+    <li><a href="#bundle">Paket</a></li>
+    <li><a href="#how">Cara Beli</a></li>
+    <li><a href="/setup-guide.html">Setup Guide</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="https://t.me/OG_LYID_bot" class="btn-cta">Beli Bot</a>
+</div></nav>
+
+<section class="hero">
+<img src="/Mascot-Images/MASCOT-HOLDING-PACKAGE.png" alt="" style="position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:420px;opacity:0.08;pointer-events:none;z-index:0">
+<div class="container">
+  <h1>19 Bot Airdrop Crypto.<br><span class="grad">Kodenya Terbuka.</span></h1>
+  <p>Semua repository-nya publik di GitHub. Kamu bisa baca isinya sebelum percaya. Yang dibayar bukan kode rahasia, tapi lisensi, update saat project berubah, dan versi yang sudah siap jalan.</p>
+  <div class="hero-btns">
+    <a href="#bots" class="btn-primary">Lihat 19 Bot</a>
+    <a href="https://github.com/rmndkyl" class="btn-ghost">Cek Kode di GitHub</a>
+  </div>
+  <div class="badges">
+    <div class="badge badge-gh">● 19 repo publik</div>
+    <div class="badge">Mulai Rp 65.000</div>
+    <div class="badge">Multi-wallet + proxy</div>
+    <div class="badge">Lisensi 1 device</div>
+  </div>
+</div>
+</section>
+
+<section class="container">
+<div class="stats">
+  <div><div class="stat-num">19</div><div class="stat-label">Bot Siap Pakai</div></div>
+  <div><div class="stat-num">12+</div><div class="stat-label">Chain Didukung</div></div>
+  <div><div class="stat-num">100%</div><div class="stat-label">Kode Publik</div></div>
+  <div><div class="stat-num">1:1</div><div class="stat-label">Support ke Pembuat</div></div>
+</div>
+</section>
+
+<section id="why" class="section">
+<div class="container">
+  <h2 class="section-title">Kodenya Publik. Jadi Kamu Bayar Untuk Apa?</h2>
+  <p class="section-sub">Semua bot di halaman ini punya repository publik. Bisa kamu clone gratis hari ini, tanpa bertanya. Itu disengaja: di pasar yang penuh script abu-abu, satu-satunya cara membuktikan bot tidak menyentuh wallet kamu adalah membiarkan kodenya dibaca siapa saja.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>Lisensi Resmi</h3>
+      <p>Lisensi tercatat atas namamu, terkunci ke 1 device (HWID). Bukan file anonim yang berpindah tangan tanpa jejak.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>Update Mengikuti Project</h3>
+      <p>Project crypto ganti API, tombol, dan alur tiap beberapa minggu. Versi berlisensi dapat penyesuaian, bukan kamu patch sendiri tiap kali bot berhenti.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>Support Prioritas</h3>
+      <p>Mentok di config, proxy, atau captcha? Ada jalur tanya ke pembuatnya. Yang clone dari GitHub tidak dapat bagian ini.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h3>Versi Sudah Dikonfigurasi</h3>
+      <p>Sudah dites dan disesuaikan dengan alur project terkini. Yang kamu hemat: waktu ngoprek, bukan uang.</p>
+    </div>
+  </div>
+
+  <div class="gh-strip">
+    <p><strong>Clone gratis tetap boleh.</strong> Kalau kamu bisa baca kodenya dan paham cara patch sendiri, silakan pakai tanpa bayar. Kami cuma menyediakan jalan pintas buat yang tidak punya waktu.</p>
+    <a href="https://github.com/rmndkyl" class="btn-gh">Lihat 19 repo →</a>
+  </div>
+</div>
+</section>
+
+<section id="bots" class="section">
+<div class="container">
+  <h2 class="section-title">Daftar 19 Bot</h2>
+  <p class="section-sub">Harga per bot, chain, dan link kode. Mengikuti katalog resmi per November 2026.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Bot</th><th>Fungsi</th><th>Chain</th><th>Harga</th><th>Kode &amp; Beli</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="bot-name-cell">Canopy Bot</td><td class="bot-fn">Testnet farming, daily mining, quest</td><td><span class="chain-tag">Canopy EVM</span></td><td class="price-cell">Rp 120.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/canopy-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_canopy">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">UpOnly Bot</td><td class="bot-fn">On-chain volume automation</td><td><span class="chain-tag">Solana</span></td><td class="price-cell">Rp 150.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/uponly-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_uponly">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Unicity Bot</td><td class="bot-fn">SphereQuests, 30 quest, GitHub auto</td><td><span class="chain-tag">Unicity</span></td><td class="price-cell">Rp 150.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/unicity-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_unicity">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">SimpleChain Bot</td><td class="bot-fn">Testnet + faucet harian</td><td><span class="chain-tag">SimpleChain</span></td><td class="price-cell">Rp 100.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/simplechain-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_simplechain">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Watt2Trade Bot</td><td class="bot-fn">Testnet farming, task harian</td><td><span class="chain-tag">EVM</span></td><td class="price-cell">Rp 100.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/watt2trade-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_watt2trade">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Afyniti Bot</td><td class="bot-fn">XP social tasks</td><td><span class="chain-tag">Telos EVM</span></td><td class="price-cell">Rp 100.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/afyniti-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_afyniti">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Orbition Bot</td><td class="bot-fn">Mining + quest harian</td><td><span class="chain-tag">EVM</span></td><td class="price-cell">Rp 100.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/orbition-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_orbition">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">KieDex Bot</td><td class="bot-fn">Trade-to-earn, volume harian</td><td><span class="chain-tag">Base</span></td><td class="price-cell">Rp 120.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/kiedex-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_kiedex">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">FLPP Bot</td><td class="bot-fn">DEX aggregator volume</td><td><span class="chain-tag">Solana</span></td><td class="price-cell">Rp 120.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/flpp-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_flpp">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">HertzFlow Bot</td><td class="bot-fn">Perpetual DEX trading</td><td><span class="chain-tag">BNB Chain</span></td><td class="price-cell">Rp 120.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/hertzflow-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_hertzflow">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Convallax Bot</td><td class="bot-fn">Options trading, auto position</td><td><span class="chain-tag">Polygon</span></td><td class="price-cell">Rp 100.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/convallax-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_convallax">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">MeyHub Bot</td><td class="bot-fn">Quiz harian + referral</td><td><span class="chain-tag">Base</span></td><td class="price-cell">Rp 120.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/meyhub-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_meyhub">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">PeakAI Bot</td><td class="bot-fn">Daily check-in + referral</td><td><span class="chain-tag">EVM</span></td><td class="price-cell">Rp 120.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/peakai-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_peakai">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Inception Bot</td><td class="bot-fn">Testnet + badge + faucet</td><td><span class="chain-tag">DAC Chain</span></td><td class="price-cell">Rp 120.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/inception-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_inception">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Chesto Bot</td><td class="bot-fn">KARMA + USDC social tasks</td><td><span class="chain-tag">Base</span></td><td class="price-cell">Rp 120.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/chesto-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_chesto">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">AlloX Bot</td><td class="bot-fn">XP social + portfolio</td><td><span class="chain-tag">Multi-chain</span></td><td class="price-cell">Rp 80.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/allox-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_allox">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Luxa Bot</td><td class="bot-fn">Telegram mining (Type E)</td><td><span class="chain-tag">Cosmos L1</span></td><td class="price-cell">Rp 65.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/luxa-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_luxa">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Bull Games Bot</td><td class="bot-fn">Mining, quest, auto upgrade, humanisasi</td><td><span class="chain-tag">Base</span></td><td class="price-cell">Rp 95.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/bullgems-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_bullgems">Beli</a></td></tr>
+      <tr><td class="bot-name-cell">Tzero Bot</td><td class="bot-fn">Testnet launchpad (bonding curve)</td><td><span class="chain-tag">Base Sepolia</span></td><td class="price-cell">Rp 100.000</td><td class="tbl-links"><a class="a-code" href="https://github.com/rmndkyl/tzero-bot" target="_blank" rel="noopener">Kode</a><a class="a-buy" href="https://t.me/OG_LYID_bot?start=buy_tzero">Beli</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-note">Catatan: bot mengikuti project yang masih berjalan. Kalau project berhenti sebelum TGE, bot terkait ditandai berhenti di channel.</p>
+</div>
+</section>
+
+<section id="bundle" class="section">
+<div class="container">
+  <h2 class="section-title">Paket</h2>
+  <p class="section-sub">Kalau ikut lebih dari satu project, paket lebih masuk akal daripada beli satuan.</p>
+
+  <div class="bundle-grid">
+    <div class="bundle-card">
+      <div class="bundle-label">Starter</div>
+      <div class="bundle-price">Rp 250.000</div>
+      <div class="bundle-per">pilih 3 bot · hemat 20%</div>
+      <ul>
+        <li>3 bot pilihan sendiri</li>
+        <li>Lisensi 1 device per bot</li>
+        <li>Update selama versi berlaku</li>
+        <li>Support Telegram</li>
+      </ul>
+      <a href="https://t.me/OG_LYID_bot?start=bundle_starter" class="bundle-btn">Ambil Starter</a>
+    </div>
+
+    <div class="bundle-card featured">
+      <div class="bundle-label">VIP Bulanan</div>
+      <div class="bundle-price">Rp 300.000</div>
+      <div class="bundle-per">per bulan · akses semua bot</div>
+      <ul>
+        <li>Semua 19 bot selama langganan</li>
+        <li>Bot baru langsung masuk</li>
+        <li>Update mengikuti project</li>
+        <li>Support prioritas</li>
+        <li>Berhenti kapan saja</li>
+      </ul>
+      <a href="https://t.me/OG_LYID_bot?start=vip_monthly" class="bundle-btn">Langganan VIP</a>
+    </div>
+
+    <div class="bundle-card">
+      <div class="bundle-label">Pro</div>
+      <div class="bundle-price">Rp 1.250.000</div>
+      <div class="bundle-per">semua 19 bot · sekali bayar</div>
+      <ul>
+        <li>Semua 19 bot</li>
+        <li>Lisensi 1 device per bot</li>
+        <li>Update selama versi berlaku</li>
+        <li>Support prioritas</li>
+      </ul>
+      <a href="https://t.me/OG_LYID_bot?start=bundle_pro" class="bundle-btn">Ambil Pro</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="how" class="section" style="background:var(--surface)">
+<div class="container">
+  <h2 class="section-title">Cara Beli &amp; Pakai</h2>
+  <p class="section-sub">Dari bayar sampai bot jalan, biasanya di bawah 30 menit.</p>
+
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-title">Pilih Bot</div>
+      <p class="how-desc">Chat <a href="https://t.me/OG_LYID_bot">@OG_LYID_bot</a> atau langsung ke <a href="https://t.me/rmndkyl">@rmndkyl</a>. Bayar via DANA, GoPay, ShopeePay, BCA, Seabank, atau USDT.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-title">Terima Lisensi</div>
+      <p class="how-desc">Lisensi dan link download dikirim otomatis lewat bot. Masukkan wallet address, API key, dan proxy kalau ada. Ikuti <a href="/setup-guide.html">Setup Guide</a>.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-title">Jalankan</div>
+      <p class="how-desc">Jalankan bot, pantau log. Kalau project berubah dan bot berhenti, versi berlisensi dapat update tanpa biaya tambahan selama versi itu berlaku.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="faq" class="section">
+<div class="container">
+  <h2 class="section-title">FAQ</h2>
+
+  <div class="faq-item">
+    <div class="faq-q">Kodenya ada di GitHub gratis. Kenapa harus bayar?</div>
+    <div class="faq-a">Karena yang kamu beli bukan kode. Kamu beli lisensi resmi yang tercatat, update saat project berubah API atau alur, support langsung ke pembuatnya, dan versi yang sudah dikonfigurasi siap jalan. Clone-an dari GitHub tidak dapat satu pun dari itu.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Apakah bot ini aman? Bisa mencuri wallet?</div>
+    <div class="faq-a">Kodenya publik dan bisa kamu baca sendiri sebelum menjalankan apa pun. Bot memakai wallet kamu sendiri, berjalan lokal di komputer kamu, dan tidak mengirim private key ke mana pun. Ini alasan kami tidak menyembunyikan repository.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Berapa lama lisensi berlaku?</div>
+    <div class="faq-a">Lisensi terkunci ke <strong>1 device</strong> (HWID) dan tidak punya masa aktif untuk versi yang kamu beli. Update gratis selama versi itu masih dipakai project. Kalau mau akses semua bot plus update berkelanjutan, pakai <strong>VIP Rp 300.000/bulan</strong>.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Ada garansi?</div>
+    <div class="faq-a">Garansi kami mencakup konfigurasi dan troubleshooting hingga script berhasil berjalan di 1 device, termasuk bantuan remote untuk masalah environment. Kami tidak menyediakan refund jika kegagalan disebabkan oleh perubahan API, downtime, atau perubahan aturan mendadak dari pihak ketiga (proyek crypto). Sebagai gantinya, kami berkomitmen memberikan update script secara berkala mengikuti perubahan proyek, serta akses ke dokumentasi lengkap dan support prioritas.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Apakah butuh proxy?</div>
+    <div class="faq-a">Untuk multi-wallet, sangat disarankan. Untuk 1-3 wallet, tidak wajib. Yang kami rekomendasikan proxy residential, bukan datacenter.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Bot support chain apa saja?</div>
+    <div class="faq-a">Tergantung bot. Kebanyakan EVM (Ethereum, Base, BSC, Polygon, Arbitrum). Beberapa support Solana, Cosmos, dan chain lain. Kolom chain di tabel atas menunjukkan masing-masing.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Kalau project-nya tutup atau berhenti?</div>
+    <div class="faq-a">Bot mengikuti project, bukan sebaliknya. Kalau project berhenti sebelum TGE atau mengubah aturan secara drastis, bot terkait ditandai di channel. Untuk kasus ini tidak ada refund, tapi kamu tetap dapat akses ke bot lain sesuai paket yang dipakai.</div>
+  </div>
+</div>
+</section>
+
+<section class="cta-section">
+<div class="container">
+  <h2>Mau Lihat Kodenya Dulu?</h2>
+  <p>Buka repository-nya, baca sendiri, baru putuskan. Atau tanya langsung kalau ada yang belum jelas.</p>
+  <div class="hero-btns">
+    <a href="https://github.com/rmndkyl" class="btn-primary" style="font-size:1rem;padding:16px 40px">Buka GitHub →</a>
+    <a href="https://t.me/OG_LYID_bot" class="btn-ghost" style="font-size:1rem;padding:16px 40px">Chat @OG_LYID_bot</a>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+  <p><a href="/">LYID</a> — Layer Airdrop ID &copy; 2026</p>
+  <p style="margin-top:8px"><a href="https://t.me/layerairdrop">Telegram</a> · <a href="https://x.com/mandayXBT">Twitter</a> · <a href="https://github.com/rmndkyl">GitHub</a> · <a href="/community.html">Community</a> · <a href="/case-studies.html">Hasil</a></p>
+</div>
+</footer>
+
+<script>
+document.querySelector('.hamburger').addEventListener('click',function(){this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')});
+</script>
+</body>
+</html>

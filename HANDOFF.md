@@ -6,7 +6,7 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 
 ---
 
-## Status: 6 dari 13 halaman selesai
+## Status: 13 dari 13 halaman selesai
 
 | Halaman | Palet | Status | Audit |
 |---|---|---|---|
@@ -14,15 +14,15 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 | `pricing-card.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, motion |
 | `lyid-scripts.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, motion |
 | `lyid-academic.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, motion, testimoni palsu dibuang |
-| `order.html` | lama | ⬜ belum | form order |
-| `order-academic.html` | lama | ⬜ belum | form order akademik |
-| `blog.html` | lama | ⬜ belum | 10 artikel |
-| `case-studies.html` | lama | ⬜ belum | 3 case study |
-| `community.html` | lama | ⬜ belum | stats |
+| `order.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, 8 state form, motion |
+| `order-academic.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, 4 langkah + error per langkah |
+| `blog.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 10 artikel verbatim, newsletter palsu dibuang |
+| `case-studies.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 3 kutipan palsu dibuang, angka dari log |
+| `community.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, angka bersumber |
 | `company.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, CDN dicabut, motion |
 | `setup-guide.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, motion (tanpa lift) |
-| `waitlist.html` | lama | ⬜ belum | 1 layar penuh |
-| `mini-app.html` | lama | ⬜ belum | 0 media query |
+| `waitlist.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px, **muat 1 layar di 6 viewport** |
+| `mini-app.html` | Tanah Liat | ✅ LIVE | 7 lebar (280-1440), 0 overflow, 0 kontras gagal, 0 tap <44px, **0 media query** |
 | `04-toko-online.html` | setengah warm | ⚠️ P0 fixed, copy masih template restoran |
 
 ---
@@ -140,6 +140,102 @@ Halaman paling biru (12× `#3b82f6`) dan satu-satunya yang masih memuat **Tailwi
 - **Hitbox 44px yang tidak terlihat tetap terbaca sebagai target kecil.** Kalau target perlu besar, beri border/background supaya terlihat.
 - **`overflow-x:auto` pada `pre` bukan solusi** untuk kode panjang di mobile — `pre-wrap` lebih baik karena tidak menyembunyikan apa pun.
 - Halaman tanpa `<table>` akan membuat skrip tap-target crash (`getComputedStyle(null)`). Pakai `tap_any.js` dengan guard.
+
+---
+
+## Catatan halaman selesai — 7 halaman terakhir (28 Nov 2026)
+
+### Halaman order: temuan yang paling penting
+
+`order.html` **tidak pernah punya backend** dan tidak pernah mengaku punya — tapi panel
+"Order Terkirim!" palsu: handler-nya hanya `display:none`, sementara teksnya menjanjikan
+"Tim kami akan menghubungi Anda" seolah ada yang tercatat. `waitlist.html` sama, bahkan lebih
+parah: `submitForm()` cuma menyembunyikan form lalu mencetak "✓ Berhasil Daftar! Cek email
+untuk konfirmasi" tanpa menyimpan apa pun dan tanpa mengirim email.
+
+Yang diubah di `order.html` / `order-academic.html`:
+- Panel sukses diganti **hand-off panel** yang menyatakan order **belum masuk** sampai user
+  menekan Kirim di WhatsApp. Ada blok "Belum ada backend — dan kami tidak berpura-pura punya"
+  di atas form, plus `<noscript>` yang menyebut nomor WA kalau JS mati.
+- **8 state form** dibuktikan dengan pengukuran, bukan diklaim: default / hover / focus /
+  active / disabled / loading / error / success. Nilai computed-nya dicatat di
+  `order_states.log` (mis. hover border `rgb(90,79,72)`, focus `rgb(163,84,51)` + ring
+  `rgb(246,231,220) 0 0 0 3px`, loading `disabled=true aria-busy=true` + spinner).
+- Error menyebut **apa yang salah dan cara memperbaikinya**, dikumpulkan di ringkasan
+  `role="alert"` dengan tautan ke field; error hilang begitu field diperbaiki.
+- `order-academic.html` dapat validasi **per langkah** (deadline lewat ditolak, tier wajib),
+  ringkasan `<dl>`, dan tombol "Isi order baru" yang benar-benar mereset.
+- Semua harga & copy verbatim vs backup: `order` 13 token harga identik, `order-academic`
+  5 token identik. Satu-satunya perubahan teks adalah 9 baris yang memang palsu/menyesatkan
+  (daftar di `copycheck2.py`), bukan bagian harga.
+
+### Halaman bukti sosial: 3 kutipan palsu + angka karangan
+
+`case-studies.html` versi lama memuat tiga blok kutipan bergaya testimoni
+("Bot jalan sendiri, saya cuma monitor log sesekali") **tanpa sumber** — tidak ada pelanggan
+yang mengucapkannya. Angka PeakAI-nya juga tidak cocok dengan log: halaman menulis
+*13 wallet aktif, streak 7 hari, ~845 Genesis*; `peakai-bot/logs/peakai.log` mencatat
+**1 akun, 2 check-in berhasil, 35 Genesis**, lalu `Session invalid — re-login needed`.
+
+Struktur baru: tiap kasus jadi **record** (`Masalahnya / Yang dikerjakan / Bukti dari log /
+Yang tidak diklaim`) dan dibuka dengan blok **Koreksi** yang mencoret klaim lama secara
+eksplisit. Angka yang dipakai semuanya bisa ditunjuk balik:
+- PeakAI: 15 + 20 = 35 Genesis, dari `logs/peakai.log`
+- MeyHub: 6/6 benar, hari 26/38, pool 3.552 MEY, dari `data/last-run.txt`
+- Unicity: 2.649 pts (Lv13, #15529) dan 4.091 pts (Lv18, #8723), dari
+  `dashboard/runs/unicity-bot-1782829520946.json`
+
+`community.html` juga dibangun ulang dari "4 angka besar + 16 baris status palsu (semua
+`Active`) + timeline karangan" menjadi **status board** dengan kolom Sumber per baris:
+19 bot / 13 chain (dari katalog), 19 lisensi aktif dipegang 9 orang (dari `licenses.db`),
+13 demo, 169 repo publik & 813 subscriber & 527 member (dicek live). Angka yang tidak bisa
+diverifikasi dari luar (pendapatan, jumlah klien, testimoni) **tidak ditampilkan** dan
+alasannya ditulis.
+
+### mini-app.html: 0 media query, benar-benar jalan tanpa breakpoint
+
+Trik: satu kolom `width:min(100% - 2*var(--pad), 520px)`, semua gap & type pakai `clamp()`,
+`grid-template-columns:minmax(0,1fr) auto` supaya harga `Rp 1.250.000` tidak pernah
+mendorong baris melebar. Diuji di **280/300/320/360/375/390/414/768/1440** → 0 overflow.
+Bilah "keranjang" `position:fixed` dibuang: selain menutupi kolom harga saat screenshot,
+itu pola checkout palsu — tidak ada isi keranjang yang pernah tersimpan.
+
+### waitlist.html: "1 layar penuh" harus diukur, bukan dikira
+
+Versi pertama saya masih 1466px di 320×640. Diukur ulang dengan `h_page.js` dan dirapatkan
+sampai **pas di 6 viewport**: 320×640, 375×667, 390×844, 414×896, 768×1024, 1440×900
+(`docH == vh` di semuanya). Form email dipindah ke balik `<details>` supaya tingginya stabil.
+
+### Jebakan baru yang kena sesi ini (tambahkan ke daftar lama)
+
+1. **`.foot` di base CSS bertabrakan dengan footer lokal.** `waitlist` memakai class `.foot`
+   untuk footer terangnya, tapi base CSS punya `.foot{background:var(--ink)}` untuk footer
+   gelap → teks muted di atas ink = **2.11:1** (6 fail). Solusi: nama unik `.wfoot`.
+2. **Media query yang ditulis lebih awal kalah oleh rule base yang spesifisitasnya sama.**
+   Blok `@media(max-height:700px)` saya taruh sebelum `.wfoot p{...}` sehingga diabaikan dan
+   halaman tetap 671px. Media override harus **di akhir** stylesheet.
+3. **`<details>` tertutup tetap memberi layout box ke anaknya** → sampler kontras melaporkan
+   tombol "Kirim lewat WhatsApp" sebagai 1.08:1 (false positive; `elementFromPoint` = null,
+   `detailsOpen=false`). Fix yang sama seperti catatan lama:
+   `details:not([open]) > *:not(summary){display:none}`.
+4. **`playwright` menghitung `<input>` 18px di dalam `<label>` sebagai tap target kecil.**
+   Target sebenarnya adalah kotak label. `tap_any.js` sekarang mengukur `closest('label')`
+   kalau tinggi label ≥44px — kalau tidak, 24 false positive per halaman.
+5. **`window.open` bisa diblokir**, jadi panel sukses wajib punya tombol/link nyata
+   (`#waOpen`) dan tombol salin, bukan hanya `window.open`.
+6. **Maskot `position:absolute` di kanan bawah menyebabkan overflow 14px di 320px.**
+   Di bawah 600px maskot harus ikut flow (`position:relative` + `margin-left:auto`).
+7. **`text-align:center` di dalam tombol/pill itu wajar** — gate anti-slop hanya berlaku
+   untuk section. Grep mentah akan menghasilkan false fail; cek konteksnya.
+
+### Alat baru di folder audit
+- `gates.py` — scan 8 gate anti-slop + hitung pemakaian class motion per halaman
+- `h_page.js` — ukur `docH` vs `vh` (untuk syarat "1 layar penuh")
+- `h_block.js` — breakdown tinggi per blok kalau halaman kegedean
+- `ovf_page.js` — cari elemen yang melewati viewport (bukan cuma `scrollWidth`)
+- `copycheck2.py` — banding verbatim vs backup, dua lapis: exact + case-folded, plus
+  multiset harga; baris yang hilang harus dideklarasikan, kalau tidak jadi `UNDECLARED`
+- `order_states.js`, `acad_states.js` — bukti 8 state + alur submit per langkah
 
 ---
 
@@ -285,5 +381,8 @@ old=norm(open(BACKUP).read()); new=norm(open(LIVE_LOCAL).read())
 
 - `04-toko-online.html` masih copy restoran untuk toko batik: "Reservasi Meja", "booking meja untuk makan di tempat", "catering", `alt="Rendang"`, `alt="Soto"`, "Google Maps Embed Placeholder". **Butuh keputusan user** — jangan diubah sendiri.
 - Demo `sites/properti-premium/` juga kena bug yang sama (tombol "Reservasi Meja" di situs properti) — sekarang kelihatan besar di hero index.
+- **7 demo site pertama rusak dari halaman index.** `index.html` menautkan `sites/01-restoran` … `sites/07-wedding` (tanpa `.html`), tapi di disk file-nya `sites/01-restoran.html` dst — jadi 7 dari 13 kartu demo 404. Enam demo terakhir (`maju-bersama`, `properti-premium`, `edu-academy`, `yayasan-harapan`, `grand-hotel`, `hukum-pratama`) berupa direktori dan hidup. **Belum diperbaiki** — perlu keputusan: rename file jadi direktori, atau ubah 7 `href` itu.
+- `community.html` memakai Discord invite `discord.gg/h4mrYDdq9` (dari memory), sedangkan `company.html` memakai `discord.gg/layerairdrop`. Keduanya **tidak bisa diverifikasi** dari luar (Discord API balas 404 / 403 untuk invite & widget tanpa auth). Perlu dicek manual mana yang aktif.
 - 5 stub redirect (`all-demos`, `bot-scripts`, `harga`, `portofolio`, `proses`) masih ada di sitemap.
-- Belum ada testimonial/trust signal nyata — jangan dikarang.
+- Belum ada testimonial/trust signal nyata — jangan dikarang. Kalau nanti ada pelanggan yang setuju dikutip, tambahkan di `case-studies.html` bagian bawah.
+- `blog.html` menampilkan 10 artikel yang semuanya ada di `blog/`, tapi tanggalnya (15 Jun – 5 Jul 2026) tidak diverifikasi terhadap commit git. Kalau tanggal penting, cek `git log -- blog/`.
