@@ -134,6 +134,21 @@ Halaman paling biru (12× `#3b82f6`) dan satu-satunya yang masih memuat **Tailwi
 **Hasil audit keduanya:** 320/375/390/414/768/1024/1440 → `overflow=0 fails=0`, `smallTap=0`, `hScrollers=0`. Diulang di production: identik.
 **md5 production:** `setup-guide.html` `73e72b82…` · `company.html` `fb24daea…` — keduanya == local.
 
+### md5 production 7 halaman terakhir (28 Nov 2026, semuanya == local)
+| Halaman | md5 |
+|---|---|
+| `order.html` | `cc91d32d2135036b2d0b6a630e3f5976` |
+| `order-academic.html` | `4ba45667c19aa2ee62b71a9b6dbeeb52` |
+| `community.html` | `13522ae3aefae0abe4a9e0874f99bb56` |
+| `case-studies.html` | `89b81a95dff2596dcdee91da0120e216` |
+| `blog.html` | `afa6ed519a5bf46278bf9dd26c6879f8` |
+| `waitlist.html` | `eb2589ce2edac22b624846d465b7343f` |
+| `mini-app.html` | `a408ab8d16b7e15ad1315772fd00069c` |
+
+Verifikasi: `curl -sL https://www.ralies.biz.id/<nama-tanpa-.html>` lalu `md5sum` — hasilnya
+identik dengan file lokal untuk ketujuhnya. Audit production (320/390/768/1440) juga
+`overflow=0 fails=0` di semua halaman. Commit: `57068ee`.
+
 ### Pelajaran yang bisa dipakai ulang
 - **Komentar CSS sendiri bisa memicu gate anti-slop.** Menulis `blue #3b82f6 + purple #8b5cf6` di header komentar membuat grep menemukan hex terlarang. Tulis dalam kata, bukan hex, saat mendokumentasikan "sebelum".
 - **Jangan recycle tombol bertema gelap di atas kertas.** `.btn--line` dengan `color:var(--on-dark)` di section terang = 1.06:1. Butuh varian `.btn--outline`.
