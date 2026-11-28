@@ -146,9 +146,13 @@ Halaman paling biru (12× `#3b82f6`) dan satu-satunya yang masih memuat **Tailwi
 | `waitlist.html` | `eb2589ce2edac22b624846d465b7343f` |
 | `mini-app.html` | `a408ab8d16b7e15ad1315772fd00069c` |
 
-`company.html` `05d5e5323a3e50c0856c2ca2bf051050` dan `sites/hukum-pratama/index.html`
-`5d7d36f76913ec55b25e886f088d426b` juga == production setelah perbaikan Discord + judul.
+`company.html` `05d5e5323a3e50c0856c2ca2bf051050` juga == production setelah perbaikan Discord + judul.
 (`community.html` berubah dari `13522ae3…` ke `084da54d…` karena swap invite Discord.)
+
+> **`sites/hukum-pratama/index.html` md5 di baris ini sudah tidak berlaku.** Nilai lama
+> `5d7d36f76913ec55b25e886f088d426b` digantikan **`bc83135fcb7be21d3335d0fbefb750f0`** oleh copy fix
+> 28 Nov 2026 (kalimat "bahan-bahan segar", tombol hero, label form). Nilai terkini selalu di tabel
+> "md5 production setelah copy fix" di bagian bawah — jangan pakai angka di paragraf ini lagi.
 
 Verifikasi: `curl -sL https://www.ralies.biz.id/<nama-tanpa-.html>` lalu `md5sum` — hasilnya
 identik dengan file lokal untuk ketujuhnya. Audit production (320/390/768/1440) juga
@@ -531,7 +535,9 @@ Paragraf `<p>` #jadwal ditulis ulang per bidang (mis. hotel "Pilih tanggal mengi
 
 ### `04-toko-online.html` (+ `sites/04-toko-online.html`, dua-duanya live)
 
-Copy-nya ternyata **sudah bersih** (catatan lama di HANDOFF basi: tidak ada "Reservasi Meja"/"catering"/`alt="Rendang"` di file). Yang benar-benar ada cuma sisa visual:
+Copy-nya **sudah bersih sebelum sesi ini** — tapi bukan karena catatan lama "basi". `git log -S` menunjukkan `04-toko-online.html` dan `sites/04-toko-online.html` memang pernah memuat `Rendang`/`Soto`/`Reservasi Meja`, dan **seluruhnya dihapus di commit `a26cafb` hari yang sama (28 Nov, 15:13 WIB)** — sesi batik+properti sebelumnya, bukan sesi ini. Yang tersisa dan benar-benar ada sekarang cuma sisa visual:
+
+*(Catatan: butir "Google Maps Embed Placeholder" di HANDOFF lama **masih benar** — string itu masih ada 1× di ketujuh file termasuk `04-toko`. Sesi sebelumnya hanya memperbaiki copy produk dan form, bukan placeholder peta.)*
 
 - 4 emoji ikon kontak `📍📞📧🕐` → label teks **Alamat / Telepon / Email / Jam** di `<span class="icon">` yang sama, dengan `min-width:66px` supaya sejajar.
 - 2 gradient hero (`linear-gradient` plat + `radial-gradient` overlay) → `background:#2b1f18` solid; `.hero::before` dicabut.
@@ -574,6 +580,7 @@ Skrip: `gen/copyfix_apply.py` (ganti teks, assert tiap pola muncul tepat 1×), `
 ---
 
 ## Catatan konten yang belum dibereskan
+- **`Google Maps Embed Placeholder` masih ada 1× di ketujuh file** (`04-toko-online.html`, `sites/04-toko-online.html`, dan kelima template `sites/`: properti-premium, grand-hotel, hukum-pratama, edu-academy, yayasan-harapan). Diverifikasi 28 Nov 2026 dengan `grep -c`. Butir ini sempat **salah dihapus** dari daftar ini di sesi copy fix (karena keburu menyimpulkan "copy 04-toko sudah bersih"); copy produk/form memang sudah dibereskan di `a26cafb`, tapi placeholder peta tidak. Butuh embed asli atau keputusan untuk membuangnya — jangan dikarang.
 - **Semua 13 demo di index hidup (diverifikasi 28 Nov 2026).** Catatan sebelumnya di sesi ini sempat menyebut 7 kartu 404 karena di disk file-nya `sites/01-restoran.html` sedangkan href-nya `sites/01-restoran`. Itu **salah**: `vercel.json` berisi `{"cleanUrls": true}`, jadi `/sites/01-restoran` dipetakan ke `.html` oleh Vercel. Cek langsung: ke-13 URL (`01-restoran` … `hukum-pratama`, dengan dan tanpa `.html`) membalas **200**, dan judul aslinya muncul benar (Sajiku Kitchen, Everafter Studio, PT Maju Bersama, dst). **Tidak ada yang perlu diperbaiki** — jangan mengubah href atau me-rename file.
 - **Discord invite: satu URL untuk semua halaman → `https://discord.gg/ZK2NVkfSNn`.** Dua invite lama sudah mati: `discord.gg/h4mrYDdq9` dan `discord.gg/layerairdrop` sama-sama 404/Unknown Invite. Yang baru diverifikasi live via `GET https://discord.com/api/v10/invites/ZK2NVkfSNn?with_counts=true` → guild **LayerAirdrop ID**, 10 member, 4 online, channel `🖐️-welcome`. Sudah dipasang di `community.html` (1), `company.html` (3), `sites/company/index.html` (3), `sites/company.html` (3).
 - **`sites/hukum-pratama/index.html` judulnya rusak (sudah diperbaiki).** `<title>`, `og:title`, `og:description`, dan JSON-LD `name` berisi gabungan tiga string: *"Pratama Pratama Pratama & Rekan — Kain Batik Premium Indonesia Rekan — Firma Hukum Jakarta Rekan — Firma Hukum Jakarta"* — nama terduplikasi dan frasa dari demo batik ikut masuk. Diganti jadi **"Pratama & Rekan — Firma Hukum Jakarta"** (nama yang memang dipakai 11× di body), dan deskripsi JSON-LD ditulis ulang jadi kalimat sungguhan. Ini bug generik template demo, bukan dari redesign — **kalau bikin demo baru, cek `<title>` tidak terduplikasi** (bandingkan dengan `maju-bersama`, `grand-hotel`, `edu-academy` yang bersih).
