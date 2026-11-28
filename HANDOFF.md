@@ -504,7 +504,7 @@ kembalikan setelah sempat terlewat: `<title>` asli 4 demo, "Order via WhatsApp" 
 - `probe_css.js` — dump computed bg/color + rantai parent untuk satu selector
 - `gates_demos.py` — gate anti-slop untuk semua demo, dengan pengecualian eksplisit untuk
   `01ms` (reduced-motion) dan `overflow:hidden` di `.sr-only`
-- `prod_md5.py` — banding md5 lokal vs production untuk 18 file sekaligus
+- `prod_md5.py` — banding md5 lokal vs production untuk 20 file sekaligus (5 template + `04-toko-online` root & `sites/` + `maju-bersama` family). Ingat: demo folder pakai trailing slash, demo flat tanpa `.html`.
 - `gen/build_template_family.py` — generator 5 template (tiap demo satu makrostruktur)
 - `gen/fix_maju_css.py`, `gen/fix_pass2.py` — perbaikan `style.css` maju-bersama
 
