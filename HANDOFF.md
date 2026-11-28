@@ -6,7 +6,7 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 
 ---
 
-## Status: 3 dari 13 halaman selesai
+## Status: 5 dari 13 halaman selesai
 
 | Halaman | Palet | Status | Audit |
 |---|---|---|---|
@@ -19,8 +19,8 @@ Production: https://www.ralies.biz.id (Vercel `agenthubavax/lyid-web-dev-portfol
 | `blog.html` | lama | ⬜ belum | 10 artikel |
 | `case-studies.html` | lama | ⬜ belum | 3 case study |
 | `community.html` | lama | ⬜ belum | stats |
-| `company.html` | lama | ⬜ belum | 12× #3b82f6 — paling biru |
-| `setup-guide.html` | lama | ⬜ belum | panduan bot |
+| `company.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, Tailwind CDN dicabut |
+| `setup-guide.html` | Tanah Liat | ✅ LIVE | 7 lebar, 0 overflow, 0 kontras gagal, 0 tap <44px |
 | `waitlist.html` | lama | ⬜ belum | 1 layar penuh |
 | `mini-app.html` | lama | ⬜ belum | 0 media query |
 | `04-toko-online.html` | setengah warm | ⚠️ P0 fixed, copy masih template restoran |
@@ -104,6 +104,42 @@ Produk utama: 19 bot, tabel 5 kolom yang tadinya `min-width:780px` dengan scroll
 **Hasil audit:** 320/375/390/414/768/1024/1440 → `overflow=0 fails=0`. `smallTap=0` (semua target ≥44px), `hScrollers=0`, `tableMinW=0`. Audit yang sama diulang di production: identik.
 **Verifikasi konten:** 24 harga (multiset identik), 19 nama bot, 19 pasang link `Kode`+`Beli`, dan seluruh kalimat copy cocok verbatim vs `_backup-2026-11-28-p0/lyid-scripts.pre-redesign.html`.
 **Deploy:** `vercel --prod --yes`, md5 production `aebf33cf98f33bbcf7a375c0295106d5` == local.
+
+---
+
+## Catatan halaman selesai — `setup-guide.html` + `company.html` (28 Nov 2026)
+
+### `setup-guide.html`
+Panduan 5 langkah, sebelumnya 7 emoji + 2 `background-clip:text`.
+
+- Token Tanah Liat dari `index.html`. Hex biru/ungu/`#7db3fb`/`#22c55e` hilang semua.
+- Emoji jadi label teks: `💡` → blok `.note` berlabel **TIP**, `⚠️` → **PERINGATAN** (border kiri hitam, bukan kuning), `☐` ×5 → kotak CSS `border:1.5px solid accent`.
+- Ditambah **step index rail** (5 chip lompat ke langkah) karena halaman ini panjang dan linier — pola sama seperti `.filters` di index.
+- `pre` pakai `white-space:pre-wrap` + `overflow-wrap:anywhere` supaya URL proxy panjang tidak memaksa scroll horizontal.
+- Link inline di dalam prosa (`nodejs.org`) dapat hitbox 44px lewat `padding`+`margin` negatif, jadi ritme baris tidak berubah.
+- Copy + **6 blok kode verbatim** vs backup (dicek satu per satu, bukan cuma kata).
+
+### `company.html`
+Halaman paling biru (12× `#3b82f6`) dan satu-satunya yang masih memuat **Tailwind CDN**.
+
+- **Tailwind CDN dicabut total.** Utility class (`container mx-auto px-6`, `grid grid-cols-*`, `text-center`) diganti CSS sendiri. Ini menghapus satu request render-blocking ~300KB dan membuat halaman tidak lagi bergantung pada layanan luar.
+- 7 emoji: 4 ikon lini bisnis → rail bernomor **01–04**; 3 avatar tim → monogram `M`/`A`/`C` di kotak bergaris.
+- Hero `linear-gradient(135deg,…)` + logo overlay `opacity:.06` → plat ink rata + maskot nyata 186px di atas plat kertas.
+- 6 section `text-align:center` → rata kiri dengan `.sec-head` (max-width 62ch).
+- `transition:all` ×2 → properti eksplisit.
+- Link anggota tim (GitHub/X/Telegram) awalnya cuma teks kecil; hitbox 44px sudah ada tapi **tidak terlihat**, jadi vision benar melaporkannya sebagai target kecil. Diperbaiki jadi chip berbingkai.
+- `.line-foot` pakai grid `1fr auto` supaya tombol CTA keempat lini duduk di satu sumbu vertikal, bukan bergeser mengikuti panjang teks harga.
+- Anchor `#services` lama dipertahankan (`<span id="lines">`) supaya link masuk dari halaman lain tidak mati.
+
+**Hasil audit keduanya:** 320/375/390/414/768/1024/1440 → `overflow=0 fails=0`, `smallTap=0`, `hScrollers=0`. Diulang di production: identik.
+**md5 production:** `setup-guide.html` `73e72b82…` · `company.html` `fb24daea…` — keduanya == local.
+
+### Pelajaran yang bisa dipakai ulang
+- **Komentar CSS sendiri bisa memicu gate anti-slop.** Menulis `blue #3b82f6 + purple #8b5cf6` di header komentar membuat grep menemukan hex terlarang. Tulis dalam kata, bukan hex, saat mendokumentasikan "sebelum".
+- **Jangan recycle tombol bertema gelap di atas kertas.** `.btn--line` dengan `color:var(--on-dark)` di section terang = 1.06:1. Butuh varian `.btn--outline`.
+- **Hitbox 44px yang tidak terlihat tetap terbaca sebagai target kecil.** Kalau target perlu besar, beri border/background supaya terlihat.
+- **`overflow-x:auto` pada `pre` bukan solusi** untuk kode panjang di mobile — `pre-wrap` lebih baik karena tidak menyembunyikan apa pun.
+- Halaman tanpa `<table>` akan membuat skrip tap-target crash (`getComputedStyle(null)`). Pakai `tap_any.js` dengan guard.
 
 ---
 
